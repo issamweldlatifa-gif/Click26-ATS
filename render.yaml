@@ -2,6 +2,7 @@ services:
   - type: web
     name: click26-careers
     runtime: node
+    autoDeploy: false
     rootDir: .
     buildCommand: npm ci && npm run build -w @click26/careers
     startCommand: npm run start -w @click26/careers
@@ -19,6 +20,7 @@ services:
   - type: web
     name: click26-admin
     runtime: node
+    autoDeploy: false
     rootDir: .
     buildCommand: npm ci && npm run build -w @click26/admin
     startCommand: npm run start -w @click26/admin
