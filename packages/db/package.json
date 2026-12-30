@@ -9,8 +9,8 @@
     "typecheck": "tsc --noEmit -p ."
   },
   "dependencies": {
+    "@click26/shared": "*",
     "@supabase/ssr": "^0.5.2",
-    "@supabase/supabase-js": "^2.45.0",
-    "@click26/shared": "*"
+    "@supabase/supabase-js": "^2.45.0"
   }
 }

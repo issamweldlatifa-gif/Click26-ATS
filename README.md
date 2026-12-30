@@ -31,3 +31,15 @@ Set `SUPABASE_SECRET_KEY` only in local `.env.local` files and in Render env var
 
 - `npm run build` — build all workspaces
 - `npm run typecheck` — TypeScript check across workspaces
+
+## Supabase: première mise en service
+
+Les migrations sont déjà appliquées sur le projet `recruitment-service`. Pour créer le premier compte administrateur :
+
+1. Ouvrir le dashboard Supabase → **Authentication → Users → Add user** et créer le compte (e-mail + mot de passe, *Auto Confirm*).
+2. Le premier utilisateur reçoit automatiquement le rôle `admin` (trigger `handle_new_user`).
+3. Les autres membres de l'équipe sont ajoutés de la même façon, puis leur rôle (`recruiter` ou `viewer`) est ajusté dans la table `profiles`.
+
+L'inscription publique est **désactivée** (`disable_signup = true`) : sans cela, n'importe qui pourrait créer un compte `viewer` et lire les candidatures et les CV.
+
+Le site public utilise uniquement la clé publishable. Les règles RLS limitent les écritures au staff (`can_edit()`).

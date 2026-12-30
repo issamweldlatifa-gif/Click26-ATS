@@ -17,6 +17,7 @@ export const APPLY_COPY = {
     email: "البريد الإلكتروني",
     emailPh: "name@example.tn",
     s2: "2. الخبرة والالتزام الميداني والقانوني",
+    s2b: "3. أسئلة خاصة بالوظيفة",
     experience: "سنوات الخبرة في التسيير أو اللوجستيك",
     experiencePh: "اختر سنوات الخبرة",
     expOptions: [
@@ -38,7 +39,7 @@ export const APPLY_COPY = {
     ],
     summary: "نبذة مختصرة عن أهم تجربة أو إنجاز لك في إدارة المخازن أو الفرق الميدانية",
     summaryPh: "اكتب باختصار عن تجربتك السابقة في قيادة العمليات أو تنسيق نقاط التوزيع...",
-    s3: "3. المرفقات والمستندات",
+    s3: "4. المرفقات والمستندات",
     cv: "السيرة الذاتية (CV)",
     cvHint: "اسحب وألقِ ملف السيرة الذاتية هنا أو تصفح الملفات",
     cvLimit: "صيغة PDF فقط، بحد أقصى 5 ميغابايت",
@@ -57,6 +58,9 @@ export const APPLY_COPY = {
       cv: "ملف PDF فقط، بحد أقصى 5 ميغابايت",
       consent: "يجب الموافقة قبل الإرسال",
       generic: "تعذّر إرسال الطلب، حاول مرة أخرى",
+      rateLimited: "لقد أرسلت طلباً لهذه الوظيفة خلال آخر 24 ساعة.",
+      notPublished: "هذه الوظيفة لم تعد متاحة للتقديم.",
+      uploadFailed: "تعذّر رفع السيرة الذاتية، حاول مرة أخرى.",
     },
   },
   fr: {
@@ -74,6 +78,7 @@ export const APPLY_COPY = {
     email: "Adresse e-mail",
     emailPh: "name@example.tn",
     s2: "2. Expérience et engagements",
+    s2b: "3. Questions spécifiques au poste",
     experience: "Années d'expérience en gestion ou logistique",
     experiencePh: "Choisissez votre expérience",
     expOptions: [
@@ -95,7 +100,7 @@ export const APPLY_COPY = {
     ],
     summary: "Brève présentation de votre expérience ou réalisation majeure en gestion de stock ou d'équipes terrain",
     summaryPh: "Décrivez brièvement votre expérience de pilotage des opérations ou de coordination...",
-    s3: "3. Pièces jointes",
+    s3: "4. Pièces jointes",
     cv: "Curriculum vitae (CV)",
     cvHint: "Glissez-déposez votre CV ici ou parcourez vos fichiers",
     cvLimit: "Format PDF uniquement, 5 Mo maximum",
@@ -114,6 +119,9 @@ export const APPLY_COPY = {
       cv: "PDF uniquement, 5 Mo maximum",
       consent: "Vous devez accepter avant l'envoi",
       generic: "Impossible d'envoyer la candidature, réessayez",
+      rateLimited: "Vous avez déjà postulé à ce poste au cours des dernières 24 heures.",
+      notPublished: "Ce poste n'est plus ouvert aux candidatures.",
+      uploadFailed: "Impossible de téléverser le CV, réessayez.",
     },
   },
 } as const satisfies Record<Locale, unknown>;

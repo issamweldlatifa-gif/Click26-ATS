@@ -1,34 +1,45 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  getCopy,
-  isLocale,
-  JOB_CATEGORY_LABELS,
-  JOBS,
-  type JobCategory,
-  type Locale,
-} from "@click26/shared";
+import { createPublicClient, getHeroSettings, listPublishedJobs, type PublicJob } from "@click26/db";
+import { getCopy, isLocale, type Locale } from "@click26/shared";
 
-const CATEGORIES = Object.keys(JOB_CATEGORY_LABELS) as JobCategory[];
+export const dynamic = "force-dynamic";
 
 export default async function Home({
   params,
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ cat?: string }>;
+  searchParams: Promise<{ dept?: string }>;
 }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const typed: Locale = locale;
   const t = getCopy(typed);
-  const { cat = "" } = await searchParams;
-  const activeCat = CATEGORIES.includes(cat as JobCategory) ? (cat as JobCategory) : "";
-  const jobs = JOBS.filter((j) => !activeCat || j.category === activeCat);
+  const { dept = "" } = await searchParams;
+
+  let jobs: PublicJob[] = [];
+  let hero: { title?: string; subtitle?: string; image_url?: string } = {};
+  let unavailable = false;
+  try {
+    const supabase = createPublicClient();
+    [jobs, hero] = await Promise.all([listPublishedJobs(supabase), getHeroSettings(supabase)]);
+  } catch (err) {
+    console.error("Careers: Supabase unavailable", err);
+    unavailable = true;
+  }
+
+  const departments = Array.from(
+    new Map(jobs.filter((j) => j.department_id).map((j) => [j.department_id as string, j.department_name ?? ""])).entries(),
+  );
+  const visible: PublicJob[] = jobs.filter((j) => !dept || j.department_id === dept);
+  const heroTitle = hero.title || t.heroTitle;
+  const heroSubtitle = hero.subtitle || t.heroSubtitle;
+  const heroImage = hero.image_url || "/hero.jpeg";
 
   return (
     <>
-      <section className="hero">
+      <section className="hero" style={{ backgroundImage: `url("${heroImage}")` }}>
         <div className="container topbar">
           <Link href={`/${typed}`} className="logo-chip">
             <img src="/logo.jpg" alt="Click26" />
@@ -48,16 +59,14 @@ export default async function Home({
         <div className="container hero-body">
           <div className="hero-content">
             <span className="badge">{t.heroBadge}</span>
-            <h1>{t.heroTitle}</h1>
-            <p>{t.heroSubtitle}</p>
+            <h1>{heroTitle}</h1>
+            <p>{heroSubtitle}</p>
           </div>
         </div>
 
         <div className="container highlights">
           <div className="glass">
-            <Link className="btn btn-primary" href="#jobs">
-              {t.heroCta} ↓
-            </Link>
+            <Link className="btn btn-primary" href="#jobs">{t.heroCta} ↓</Link>
             <ul>
               {t.highlights.map((h, i) => (
                 <li key={h}>{String(t.highlights.length - i).padStart(2, "0")}. {h}</li>
@@ -74,33 +83,31 @@ export default async function Home({
           <p className="sub">{t.jobsSubtitle}</p>
 
           <div className="pills">
-            <Link className="pill" href={`/${typed}#jobs`} aria-current={!activeCat}>
-              {t.all} ({JOBS.length})
+            <Link className="pill" href={`/${typed}#jobs`} aria-current={!dept}>
+              {t.all} ({jobs.length})
             </Link>
-            {CATEGORIES.map((c) => (
-              <Link key={c} className="pill" href={`/${typed}?cat=${c}#jobs`} aria-current={activeCat === c}>
-                {JOB_CATEGORY_LABELS[c][typed]} ({JOBS.filter((j) => j.category === c).length})
+            {departments.map(([id, name]) => (
+              <Link key={id} className="pill" href={`/${typed}?dept=${id}#jobs`} aria-current={dept === id}>
+                {name} ({jobs.filter((j) => j.department_id === id).length})
               </Link>
             ))}
           </div>
 
-          {jobs.length === 0 && <p className="empty">{t.noResults}</p>}
+          {unavailable && <p className="empty">{t.unavailable}</p>}
+          {!unavailable && visible.length === 0 && <p className="empty">{t.noResults}</p>}
           <div className="list">
-            {jobs.map((job) => (
+            {visible.map((job) => (
               <article className="job" key={job.id}>
                 <div>
-                  <h3>{job.title[typed]}</h3>
+                  <h3>{job.title}</h3>
                   <div className="meta">
-                    <span>📍 {job.city[typed]}</span>
-                    <span>🕒 {job.contract[typed]}</span>
-                    <span>⭐ {job.experience[typed]}</span>
-                    <span>{JOB_CATEGORY_LABELS[job.category][typed]}</span>
+                    <span>📍 {job.location}</span>
+                    <span>🕒 {job.employment_type}</span>
+                    {job.department_name && <span>{job.department_name}</span>}
                   </div>
-                  <p>{job.summary[typed]}</p>
+                  <p>{job.description}</p>
                 </div>
-                <Link className="btn btn-primary" href={`/${typed}/jobs/${job.id}`}>
-                  {t.apply} ←
-                </Link>
+                <Link className="btn btn-primary" href={`/${typed}/jobs/${job.slug}`}>{t.apply} ←</Link>
               </article>
             ))}
           </div>
