@@ -23,18 +23,23 @@ export default async function LocaleLayout({
   return (
     <html lang={typed} dir={LOCALE_DIR[typed]}>
       <body>
-        <header className="header">
-          <div className="container" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", width: "100%" }}>
-            <Link href={`/${typed}`} style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              <img src="/logo.jpg" alt="Click26" />
-              <span className="nav-links" style={{ color: "#6b6b6b" }}>{t.brandTagline}</span>
-            </Link>
-            <nav className="nav-links">
-              <Link className="lang" href={`/${other}`}>{t.switchLocale}</Link>
-            </nav>
-          </div>
-        </header>
         <main>{children}</main>
+        <footer className="footer">
+          <div className="container">
+            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+              <img src="/logo.jpg" alt="Click26" />
+              <span>{t.tagline}</span>
+            </div>
+            <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
+              <span>{t.footerCity}</span>
+              <span>•</span>
+              <span>{t.footerCopy}</span>
+              <Link href={`/${other}`} style={{ marginInlineStart: 12, color: "#111", fontWeight: 600 }}>
+                {getCopy(other).nav.home}
+              </Link>
+            </div>
+          </div>
+        </footer>
       </body>
     </html>
   );
