@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: click26-careers
+    runtime: node
+    rootDir: .
+    buildCommand: npm ci && npm run build -w @click26/careers
+    startCommand: npm run start -w @click26/careers
+    healthCheckPath: /ar
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+
+  - type: web
+    name: click26-admin
+    runtime: node
+    rootDir: .
+    buildCommand: npm ci && npm run build -w @click26/admin
+    startCommand: npm run start -w @click26/admin
+    healthCheckPath: /ar
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
