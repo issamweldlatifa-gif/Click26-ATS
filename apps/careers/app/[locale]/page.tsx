@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getCopy, isLocale, type Locale } from "@click26/shared";
-import { DEPARTMENT_LABELS, JOBS, type Job } from "../../lib/jobs";
+import { DEPARTMENT_LABELS, getCopy, isLocale, JOBS, type Job, type Locale } from "@click26/shared";
 
 export default async function Home({
   params,

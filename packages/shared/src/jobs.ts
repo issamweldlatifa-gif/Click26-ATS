@@ -1,4 +1,4 @@
-import type { Locale } from "@click26/shared";
+import type { Locale } from "./locales";
 
 /** Temporary seed data. Replaced by a Supabase query once the jobs table is wired up. */
 export type Job = {
