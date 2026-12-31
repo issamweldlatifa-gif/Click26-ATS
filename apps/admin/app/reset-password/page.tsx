@@ -14,7 +14,7 @@ export default async function ResetPasswordPage() {
   return (
     <div className="centered">
       <div className="login-card">
-        <img src="/logo.jpg" alt="Click26" className="login-logo" />
+        <img src="/logo-light.png" alt="Click26" className="login-logo" />
         <h1>{d.reset.title}</h1>
         {user ? (
           <ResetForm d={d} />

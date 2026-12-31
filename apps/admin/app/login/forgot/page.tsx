@@ -11,7 +11,7 @@ export default async function ForgotPage({ searchParams }: { searchParams: Promi
   return (
     <div className="centered">
       <div className="login-card">
-        <img src="/logo.jpg" alt="Click26" className="login-logo" />
+        <img src="/logo-light.png" alt="Click26" className="login-logo" />
         <h1>{d.forgot.title}</h1>
         <p className="muted">{d.forgot.note}</p>
         {error === "link" && <p className="err">{d.forgot.linkError}</p>}

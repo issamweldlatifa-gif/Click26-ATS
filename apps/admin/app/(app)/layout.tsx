@@ -44,7 +44,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
     <div className="shell">
       <aside className="sidebar">
         <div className="brand">
-          <img src="/logo.jpg" alt="Click26" />
+          <img src="/logo-light.png" alt="Click26" />
           <small>{d.appTagline}</small>
         </div>
         <nav className="nav" aria-label={d.nav.menu}>

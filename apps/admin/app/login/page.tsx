@@ -9,7 +9,7 @@ export default async function LoginPage() {
   return (
     <div className="centered">
       <div className="login-card">
-        <img src="/logo.jpg" alt="Click26" className="login-logo" />
+        <img src="/logo-light.png" alt="Click26" className="login-logo" />
         <h1>{d.login.title}</h1>
         <p className="muted">{d.login.note}</p>
         <LoginForm d={d} lang={locale} />

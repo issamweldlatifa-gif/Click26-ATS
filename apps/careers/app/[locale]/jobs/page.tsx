@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createPublicClient, listPublishedJobs, type PublicJob } from "@click26/db";
 import { getCopy, isLocale, type Locale } from "@click26/shared";
+import { SiteFooter } from "../../../components/SiteFooter";
 
 export const dynamic = "force-dynamic";
 
@@ -36,8 +37,8 @@ export default async function JobsPage({
     <>
       <header className="page-top">
         <div className="container topbar">
-          <Link href={`/${typed}`} className="logo-chip-dark" aria-label="Click26">
-            <img src="/logo.jpg" alt="Click26" />
+          <Link href={`/${typed}`} className="logo-plain" aria-label="Click26">
+            <img src="/logo-dark.png" alt="Click26" />
           </Link>
           <Link className="back-link" href={`/${typed}`}>{typed === "ar" ? "→ الرئيسية" : "← Accueil"}</Link>
           <Link className="lang-switch-dark" href={`/${typed === "ar" ? "fr" : "ar"}/jobs`} lang={typed === "ar" ? "fr" : "ar"}>
@@ -83,6 +84,7 @@ export default async function JobsPage({
           </div>
         </div>
       </section>
+      <SiteFooter locale={typed} />
     </>
   );
 }

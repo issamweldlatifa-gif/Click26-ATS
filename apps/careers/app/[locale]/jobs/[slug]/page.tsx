@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { createPublicClient, getPublishedJobBySlug } from "@click26/db";
 import { APPLY_COPY, getCopy, isLocale, type Locale } from "@click26/shared";
 import { ApplyForm } from "./ApplyForm";
+import { SiteFooter } from "../../../../components/SiteFooter";
 
 export const dynamic = "force-dynamic";
 
@@ -37,7 +38,7 @@ export default async function ApplyPage({ params }: { params: Promise<{ locale: 
           </Link>
           <Link href={`/${typed}`} className="brand">
             <span>{getCopy(typed).tagline}</span>
-            <img src="/logo.jpg" alt="Click26" />
+            <img src="/logo-light.png" alt="Click26" className="brand-logo" />
           </Link>
         </div>
       </header>
@@ -55,6 +56,7 @@ export default async function ApplyPage({ params }: { params: Promise<{ locale: 
           />
         </article>
       </main>
+      <SiteFooter locale={typed} />
     </>
   );
 }

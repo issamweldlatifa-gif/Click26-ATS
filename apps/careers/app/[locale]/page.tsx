@@ -5,7 +5,7 @@ import { getCopy, isLocale, type Locale } from "@click26/shared";
 
 export const dynamic = "force-dynamic";
 
-/** Full-screen landing hero. The CTA opens the job list page. */
+/** Full-screen landing hero (approved reference). The CTA opens the job list page. */
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
@@ -26,13 +26,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   return (
     <section className="hero-screen" style={{ backgroundImage: `url("${heroImage}")` }}>
       <header className="hero-top">
-        <Link className="lang-switch" href={`/${other}`} lang={other}>
+        <Link href={`/${typed}`} className="hero-logo" aria-label="Click26">
+          <img src="/logo-dark.png" alt="Click26" />
+        </Link>
+        <Link className="lang-pill" href={`/${other}`} lang={other}>
           {other === "fr" ? "Français" : "العربية"}
         </Link>
-        <Link href={`/${typed}`} className="logo-chip" aria-label="Click26">
-          <img src="/logo.jpg" alt="Click26" />
-        </Link>
-        <span className="hero-badge">{t.heroBadge}</span>
       </header>
 
       <div className="hero-foot">
