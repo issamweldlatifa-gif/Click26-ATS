@@ -34,6 +34,38 @@ export async function updateScore(formData: FormData) {
   revalidatePath("/applications");
 }
 
+const CRITERIA = ["experience", "communication", "motivation", "fit"] as const;
+type CriteriaKey = (typeof CRITERIA)[number];
+
+/**
+ * Save the four-criteria evaluation grid and the internal note.
+ * The overall `score` is the average of the rated criteria, rounded to one decimal
+ * like the design model's average; an empty grid keeps the score at 0.
+ */
+export async function updateEvaluation(formData: FormData) {
+  const { supabase, canEdit } = await requireStaff();
+  if (!canEdit) throw new Error("FORBIDDEN");
+  const id = String(formData.get("id") ?? "");
+
+  const scores: Record<CriteriaKey, number> = { experience: 0, communication: 0, motivation: 0, fit: 0 };
+  for (const key of CRITERIA) {
+    const raw = Number(formData.get(key));
+    scores[key] = Number.isInteger(raw) && raw >= 1 && raw <= 5 ? raw : 0;
+  }
+  const note = String(formData.get("note") ?? "").trim().slice(0, 1000) || null;
+
+  const rated = CRITERIA.filter((k) => scores[k] > 0);
+  const avg = rated.length ? Math.round((rated.reduce((s, k) => s + scores[k], 0) / rated.length) * 10) / 10 : 0;
+
+  const { error } = await supabase
+    .from("applications")
+    .update({ scores: scores as unknown as Record<string, number>, note, score: avg })
+    .eq("id", id);
+  if (error) throw new Error(error.message);
+  revalidatePath(`/applications/${id}`);
+  revalidatePath("/applications");
+}
+
 export async function scheduleInterview(formData: FormData) {
   const { supabase, canEdit } = await requireStaff();
   if (!canEdit) throw new Error("FORBIDDEN");

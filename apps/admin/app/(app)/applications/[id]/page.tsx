@@ -10,9 +10,9 @@ import { requireStaff } from "../../../../lib/session";
 import { getAdminLocale } from "../../../../lib/locale";
 import { dictFor } from "../../../../lib/i18n";
 import { answerLabel, interviewStatusLabel, statusLabel } from "../../../../lib/labels";
-import { formatDateTime, initials, stars } from "../../../../lib/ui";
+import { formatDateTime, initials } from "../../../../lib/ui";
 import { STAGE_OF, STAGE_TAG } from "../../../../lib/stages";
-import { scheduleInterview, updateScore, updateStatus } from "./actions";
+import { scheduleInterview, updateEvaluation, updateStatus } from "./actions";
 import { ContactActions } from "../../../../components/ContactActions";
 import { telHref, whatsappHref } from "../../../../lib/contact";
 
@@ -21,6 +21,9 @@ export const dynamic = "force-dynamic";
 const BUILT_IN_ANSWERS = ["experience", "availableNow", "hasLicense", "residence"] as const;
 const TABS = ["form", "eval", "track"] as const;
 type Tab = (typeof TABS)[number];
+
+/** Evaluation grid keys, in display order. Each is rated 1–5 like the design model. */
+const CRITERIA = ["experience", "communication", "motivation", "fit"] as const;
 
 const ARROW = "M15 5l-7 7 7 7";
 const PHONE = "M5 3h4l2 5-3 2c1.5 3 3 4.5 6 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2";
@@ -175,17 +178,75 @@ export default async function ApplicationPage({
         <div className="two">
           <section className="card">
             <h2>{t.rateTitle} {app.score > 0 && <span className="tag">{app.score}/5</span>}</h2>
-            <p className="stars" aria-label={`${app.score}/5`}>{stars(app.score)}</p>
+            <p className="m" style={{ marginTop: -8, marginBottom: 12 }}>{t.scoreLabel}</p>
+            {(app.scores as Record<string, number> | null) &&
+            (Object.keys(app.scores as Record<string, number>).length > 0 ? (
+              t.criteria.map((label, i) => {
+                const key = CRITERIA[i];
+                const val = Number((app.scores as Record<string, number>)[key] ?? 0);
+                return (
+                  <div key={label} style={{ marginBottom: 16 }}>
+                    <strong>{label}</strong>
+                    {canEdit ? (
+                      // Each criterion is its own form; hidden inputs carry the other
+                      // criteria's current ratings so saving one never clears the rest.
+                      <form action={updateEvaluation} className="scale-row">
+                        <input type="hidden" name="id" value={id} />
+                        {CRITERIA.filter((k) => k !== key).map((other) => (
+                          <input key={other} type="hidden" name={other} value={Number((app.scores as Record<string, number> | null)?.[other] ?? 0)} />
+                        ))}
+                        {[1, 2, 3, 4, 5].map((n) => (
+                          <button
+                            key={n}
+                            type="submit"
+                            name={key}
+                            value={n}
+                            className={val === n ? "on" : ""}
+                            aria-label={`${label} — ${d.apps.outOf.replace("{n}", String(n))}`}
+                            aria-pressed={val === n}
+                          >
+                            {n}
+                          </button>
+                        ))}
+                      </form>
+                    ) : (
+                      <div className="scale" aria-label={`${label}: ${val}/5`}>
+                        {Array.from({ length: 5 }, (_, n) => (
+                          <span key={n} className={n < val ? "on" : ""} aria-hidden="true">★</span>
+                        ))}
+                        <span className="m" style={{ marginLeft: 8 }}>{val}/5</span>
+                      </div>
+                    )}
+                  </div>
+                );
+              })
+            ) : (
+              <p className="m">{t.noScores}</p>
+            ))}
+            {canEdit && (
+              <label htmlFor="note" style={{ display: "block", marginTop: 16, fontWeight: 600 }}>{t.evalNote}</label>
+            )}
             {canEdit ? (
-              <form action={updateScore}>
+              <form action={updateEvaluation} className="stack" style={{ marginTop: 8 }}>
                 <input type="hidden" name="id" value={id} />
-                <div className="scale" role="group" aria-label={t.scoreLabel}>
-                  {[1, 2, 3, 4, 5].map((n) => (
-                    <button key={n} type="submit" name="score" value={n} className={app.score === n ? "on" : ""} aria-label={d.apps.outOf.replace("{n}", String(n))}>{n}</button>
-                  ))}
+                {/* Hidden inputs carry the current ratings so submitting the note keeps them. */}
+                {CRITERIA.map((key) => (
+                  <input key={key} type="hidden" name={key} value={Number((app.scores as Record<string, number> | null)?.[key] ?? 0)} />
+                ))}
+                <textarea
+                  name="note"
+                  rows={3}
+                  maxLength={1000}
+                  placeholder={t.evalNote}
+                  defaultValue={(app.note as string | null) ?? ""}
+                />
+                <div className="row">
+                  <button className="btn pri" type="submit">{t.saveScore}</button>
                 </div>
               </form>
-            ) : null}
+            ) : (
+              <p className="m" style={{ marginTop: 8 }}>{(app.note as string | null) || "—"}</p>
+            )}
           </section>
 
           <section className="card">

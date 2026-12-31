@@ -432,6 +432,8 @@ h1{font-size:23px;letter-spacing:-.02em;line-height:1.25}h2{font-size:15px;margi
 .tabs{display:flex;margin-top:16px;border-bottom:1px solid var(--line)}.tabs button{flex:1;border:0;background:none;border-radius:0;border-bottom:3px solid transparent;color:var(--mute);padding:10px 2px}.tabs .on{color:var(--ink);border-bottom-color:var(--blue)}
 dl div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid var(--line)}dl div:first-child{border:0}dt{color:var(--mute)}dd{text-align:right;font-weight:600;overflow-wrap:anywhere}
 .scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0 14px}.scale button{padding:8px 0}.scale .on{background:var(--blue);border-color:var(--blue);color:var(--on)}
+.scale-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0 14px}.scale-row button{padding:8px 0;cursor:pointer}.scale-row .on{background:var(--blue);border-color:var(--blue);color:var(--on)}
+.eval-stars{color:#f59e0b;letter-spacing:1px}.eval-stars .on{color:#f59e0b}
 .two{display:grid;gap:0 14px}
 label{display:block;font-weight:600;font-size:13px;margin:10px 0 5px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.row>*{flex:1}
