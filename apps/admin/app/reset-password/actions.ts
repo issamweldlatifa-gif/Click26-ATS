@@ -8,7 +8,7 @@ export type ResetState = { error?: "short" | "mismatch" | "expired" | "update" }
 export async function setNewPassword(_prev: ResetState, formData: FormData): Promise<ResetState> {
   const password = String(formData.get("password") ?? "");
   const confirm = String(formData.get("confirm") ?? "");
-  if (password.length < 8) return { error: "short" };
+  if (password.length < 10) return { error: "short" };
   if (password !== confirm) return { error: "mismatch" };
 
   const supabase = await getSupabase();

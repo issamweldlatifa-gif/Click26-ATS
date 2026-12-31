@@ -32,5 +32,5 @@ export function formatDateTime(iso: string, locale: AdminLocale) {
 
 /** Strips characters that would break PostgREST filter syntax. */
 export function cleanSearch(q: string) {
-  return q.replace(/[,()*%\\]/g, "").trim().slice(0, 80);
+  return q.replace(/[,()*%_\\]/g, "").trim().slice(0, 80);
 }

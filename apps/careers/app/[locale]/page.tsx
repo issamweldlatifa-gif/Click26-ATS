@@ -25,7 +25,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   // Each language uses its own override text; empty means the built-in copy for that language.
   const heroTitle = (typed === "fr" ? hero.title_fr : hero.title) || t.heroTitle;
   const heroSubtitle = (typed === "fr" ? hero.subtitle_fr : hero.subtitle) || t.heroSubtitle;
-  const heroImage = hero.image_url || "/hero.jpeg";
+  // Only Supabase Storage URLs over https; anything else falls back to the default image.
+  const heroImage = hero.image_url && /^https:\/\/[a-z0-9-]+\.supabase\.co\/storage\//i.test(hero.image_url) ? hero.image_url : "/hero.jpeg";
 
   return (
     <section className="hero-screen" style={{ backgroundImage: `url("${heroImage}")` }}>

@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { STAFF_ROLES, type StaffRole } from "@click26/shared";
 import { getSupabase } from "../../../../lib/session";
 import { applyFilters, parseFilters } from "../../../../lib/applications-query";
 import { answerLabel, statusLabel } from "../../../../lib/labels";
@@ -12,11 +13,17 @@ const MAX_ROWS = 5000;
 
 /** CSV export of the applications list, honouring the current filters. Opens directly in Excel. */
 export async function GET(request: NextRequest) {
+  // Route handlers cannot use redirect(), so the check is explicit: 401 when logged out, 403 without a staff role.
   const supabase = await getSupabase();
   const {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
+  const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();
+  const role = (profile?.role ?? null) as StaffRole | null;
+  if (!role || !(STAFF_ROLES as readonly string[]).includes(role)) {
+    return NextResponse.json({ error: "FORBIDDEN" }, { status: 403 });
+  }
 
   const sp = Object.fromEntries(request.nextUrl.searchParams.entries());
   const locale = parseLocale(sp.lang);
@@ -32,7 +39,10 @@ export async function GET(request: NextRequest) {
     filters,
   );
   const { data, error } = await query;
-  if (error) return NextResponse.json({ error: error.message }, { status: 403 });
+  if (error) {
+    console.error("Export failed", error.message);
+    return NextResponse.json({ error: "EXPORT_FAILED" }, { status: 500 });
+  }
 
   type Row = {
     reference: string | null;

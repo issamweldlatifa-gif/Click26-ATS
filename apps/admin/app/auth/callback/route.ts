@@ -8,7 +8,9 @@ export async function GET(request: NextRequest) {
   const code = request.nextUrl.searchParams.get("code");
   const raw = request.nextUrl.searchParams.get("next") ?? "/";
   // Only same-site relative paths; blocks open redirects.
-  const next = raw.startsWith("/") && !raw.startsWith("//") ? raw : "/";
+  // Browsers treat "/\\host" like "//host", so backslashes and control characters are rejected too.
+  const safe = raw.startsWith("/") && !raw.startsWith("//") && !/[\\\u0000-\u001f]/.test(raw);
+  const next = safe ? raw : "/";
 
   if (code) {
     const supabase = await getSupabase();

@@ -16,11 +16,11 @@ export function ResetForm({ d }: { d: AdminDict }) {
     <form action={action} className="login-form">
       <label>
         {d.reset.newPass}
-        <input name="password" type="password" required minLength={8} dir="ltr" autoComplete="new-password" />
+        <input name="password" type="password" required minLength={10} dir="ltr" autoComplete="new-password" />
       </label>
       <label>
         {d.reset.confirm}
-        <input name="confirm" type="password" required minLength={8} dir="ltr" autoComplete="new-password" />
+        <input name="confirm" type="password" required minLength={10} dir="ltr" autoComplete="new-password" />
       </label>
       {state?.error && <p className="err">{messages[state.error]}</p>}
       <button className="btn btn-primary" type="submit" disabled={pending}>
