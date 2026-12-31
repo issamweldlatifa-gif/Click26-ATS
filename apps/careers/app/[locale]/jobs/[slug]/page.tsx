@@ -30,7 +30,7 @@ export default async function ApplyPage({ params }: { params: Promise<{ locale: 
   return (
     <>
       <header className="apply-top">
-        <Link className="back" href={`/${typed}#jobs`}>{copy.back} →</Link>
+        <Link className="back" href={`/${typed}/jobs`}>{copy.back} →</Link>
         <div className="apply-top-end">
           <Link className="lang-switch" href={`/${typed === "ar" ? "fr" : "ar"}/jobs/${job.slug}`} lang={typed === "ar" ? "fr" : "ar"}>
             {typed === "ar" ? "Français" : "العربية"}
