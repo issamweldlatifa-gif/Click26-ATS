@@ -16,7 +16,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
   return (
     <>
       <TopBar locale={typed} hrefFor={(l) => `/${l}/privacy`} />
-      <main className="dark-page">
+      <main className="content-page">
         <article className="container job-detail">
           <Link className="back-link" href={`/${typed}`}>{p.back}</Link>
           <h1>{p.title}</h1>

@@ -24,7 +24,7 @@ export default async function ApplyPage({ params }: { params: Promise<{ locale: 
     return (
       <>
         <TopBar locale={typed} hrefFor={(l) => `/${l}/jobs/${slug}/apply`} />
-        <main className="dark-page">
+        <main className="content-page">
           <div className="container apply-container">
             <p className="empty">{t.unavailable}</p>
           </div>
@@ -40,7 +40,7 @@ export default async function ApplyPage({ params }: { params: Promise<{ locale: 
   return (
     <>
       <TopBar locale={typed} hrefFor={(l) => `/${l}/jobs/${slug}/apply`} />
-      <main className="dark-page">
+      <main className="content-page">
         <div className="container apply-container">
           <Link className="back-link" href={`/${typed}/jobs/${slug}`}>{t.backToJob}</Link>
           <header className="apply-head">

@@ -23,9 +23,9 @@ export function Chevron() {
 }
 
 /** Language button: globe + current language + chevron. Opens a list of the other languages. Works without JavaScript. */
-export function LangMenu({ current, hrefFor, tone = "light" }: { current: Locale; hrefFor: (l: Locale) => string; tone?: "light" | "dark" }) {
+export function LangMenu({ current, hrefFor }: { current: Locale; hrefFor: (l: Locale) => string }) {
   return (
-    <details className={`lang-menu ${tone}`}>
+    <details className="lang-menu">
       <summary className="lang-btn" aria-label={NAMES[current]}>
         <GlobeIcon />
         <span lang={current}>{NAMES[current]}</span>

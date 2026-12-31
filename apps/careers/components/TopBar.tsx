@@ -9,9 +9,9 @@ export function TopBar({ locale, hrefFor }: { locale: Locale; hrefFor: (l: Local
     <header className="topbar-fixed">
       <div className="topbar-inner" dir={locale === "ar" ? "rtl" : "ltr"}>
         <Link href={`/${locale}`} className="hero-logo" aria-label="Click26">
-          <img src={logoSrc(locale, "dark")} alt="Click26" />
+          <img src={logoSrc(locale, "light")} alt="Click26" />
         </Link>
-        <LangMenu current={locale} tone="dark" hrefFor={hrefFor} />
+        <LangMenu current={locale} hrefFor={hrefFor} />
       </div>
     </header>
   );

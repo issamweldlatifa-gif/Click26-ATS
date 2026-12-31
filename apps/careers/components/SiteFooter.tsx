@@ -24,7 +24,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
     <footer className="footer">
       <div className="container footer-grid">
         <div className="footer-col footer-brand-col">
-          <img src={logoSrc(locale, "dark")} alt="Click26" className="footer-logo" />
+          <img src={logoSrc(locale, "light")} alt="Click26" className="footer-logo" />
           <p className="footer-tagline">{t.tagline}</p>
           <p className="footer-city">{t.footerCity}</p>
         </div>

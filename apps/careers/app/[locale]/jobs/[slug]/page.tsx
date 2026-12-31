@@ -7,7 +7,7 @@ import { TopBar, ChevronsArrow } from "../../../../components/TopBar";
 
 export const dynamic = "force-dynamic";
 
-/** Job details: plain text on the dark page, no cards. The yellow button opens the application form. */
+/** Job details: plain text on a white page, no cards. The yellow button opens the application form. */
 export default async function JobDetailPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();
@@ -22,7 +22,7 @@ export default async function JobDetailPage({ params }: { params: Promise<{ loca
     return (
       <>
         <TopBar locale={typed} hrefFor={(l) => `/${l}/jobs`} />
-        <main className="dark-page">
+        <main className="content-page">
           <div className="container job-detail">
             <p>{t.unavailable}</p>
           </div>
@@ -37,7 +37,7 @@ export default async function JobDetailPage({ params }: { params: Promise<{ loca
   return (
     <>
       <TopBar locale={typed} hrefFor={(l) => `/${l}/jobs/${slug}`} />
-      <main className="dark-page">
+      <main className="content-page">
         <article className="container job-detail">
           <Link className="back-link" href={`/${typed}/jobs`}>{t.backToJobs}</Link>
           <h1>{job.title}</h1>

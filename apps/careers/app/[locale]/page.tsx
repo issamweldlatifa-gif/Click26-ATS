@@ -32,9 +32,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     <section className="hero-screen" style={{ backgroundImage: `url("${heroImage}")` }}>
       <header className="hero-top">
         <Link href={`/${typed}`} className="hero-logo" aria-label="Click26">
-          <img src={logoSrc(typed, "dark")} alt="Click26" />
+          <img src={logoSrc(typed, "light")} alt="Click26" />
         </Link>
-        <LangMenu current={typed} tone="dark" hrefFor={(l) => `/${l}`} />
+        <LangMenu current={typed} hrefFor={(l) => `/${l}`} />
       </header>
 
       <div className="hero-foot">
