@@ -67,7 +67,7 @@ export default async function JobsPage({
                   </div>
                   <p>{job.description}</p>
                 </div>
-                <Link className="btn-yellow" href={`/${typed}/jobs/${job.slug}`}>
+                <Link className="btn-blue" href={`/${typed}/jobs/${job.slug}`}>
                   <span>{t.viewJob}</span>
                   <ChevronsArrow />
                 </Link>

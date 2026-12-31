@@ -3,11 +3,11 @@ import type { Locale } from "@click26/shared";
 import { LangMenu } from "./LangMenu";
 import { logoSrc } from "./logo";
 
-/** Fixed top bar shared by the job pages. Logo (links to home) on the left, language button on the right. */
+/** Fixed top bar shared by the job pages. Logo (links to home) at the start, language button at the end (right in Arabic, left in French). */
 export function TopBar({ locale, hrefFor }: { locale: Locale; hrefFor: (l: Locale) => string }) {
   return (
     <header className="topbar-fixed">
-      <div className="topbar-inner">
+      <div className="topbar-inner" dir={locale === "ar" ? "rtl" : "ltr"}>
         <Link href={`/${locale}`} className="hero-logo" aria-label="Click26">
           <img src={logoSrc(locale, "dark")} alt="Click26" />
         </Link>
