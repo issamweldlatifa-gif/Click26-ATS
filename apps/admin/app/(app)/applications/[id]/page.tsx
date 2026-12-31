@@ -9,7 +9,7 @@ import {
   type InterviewStatus,
 } from "@click26/shared";
 import { requireStaff } from "../../../../lib/session";
-import { ANSWER_LABELS, STATUS_CLASS } from "../../../../lib/labels";
+import { ANSWER_LABELS, STATUS_CLASS, answerLabel } from "../../../../lib/labels";
 import { PageHeader, formatDate, formatDateTime, initials, stars } from "../../../../lib/ui";
 import { scheduleInterview, updateScore, updateStatus } from "./actions";
 
@@ -37,10 +37,10 @@ export default async function ApplicationPage({ params }: { params: Promise<{ id
   const answerRows = [
     ...Object.entries(ANSWER_LABELS)
       .filter(([k]) => answers[k] !== undefined)
-      .map(([k, label]) => ({ label, value: String(answers[k]) })),
+      .map(([k, label]) => ({ label, value: answerLabel(k, String(answers[k])) })),
     ...questions
       .filter((q) => answers[q.id] !== undefined)
-      .map((q) => ({ label: q.label, value: String(answers[q.id]) })),
+      .map((q) => ({ label: q.label, value: answerLabel(q.id, String(answers[q.id])) })),
   ];
   const status = app.status as ApplicationStatus;
 
@@ -64,7 +64,7 @@ export default async function ApplicationPage({ params }: { params: Promise<{ id
           </div>
           <dl className="kv">
             <div className="kv-row"><dt>الهاتف</dt><dd className="ltr">{app.phone || "—"}</dd></div>
-            <div className="kv-row"><dt>التقييم</dt><dd><span className="stars">{stars(app.score)}</span> {app.score}/5</dd></div>
+            <div className="kv-row"><dt>التقييم</dt><dd><span className="stars">{stars(app.score)}</span> {app.score} من 5</dd></div>
           </dl>
 
           <h3>الإجابات</h3>
@@ -130,7 +130,7 @@ export default async function ApplicationPage({ params }: { params: Promise<{ id
                   <input type="hidden" name="id" value={id} />
                   <label>التقييم من 5
                     <select name="score" defaultValue={String(app.score)}>
-                      {[0, 1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n} / 5</option>)}
+                      {[0, 1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n} من 5</option>)}
                     </select>
                   </label>
                   <button className="btn" type="submit">حفظ التقييم</button>

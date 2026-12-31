@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { APPLICATION_STATUSES, STATUS_LABELS_AR, type ApplicationStatus } from "@click26/shared";
 import { requireStaff } from "../../../lib/session";
-import { GOVERNORATES, STATUS_CLASS, STATUS_LABELS } from "../../../lib/labels";
+import { GOVERNORATES, STATUS_CLASS, STATUS_LABELS, answerLabel } from "../../../lib/labels";
 import { PageHeader, cleanSearch, formatDate, initials, stars } from "../../../lib/ui";
 
 export const dynamic = "force-dynamic";
@@ -123,7 +123,7 @@ export default async function ApplicationsPage({ searchParams }: { searchParams:
               {rows.map((a) => {
                 const answers = a.answers ?? {};
                 const res = typeof answers.residence === "string" ? answers.residence : "—";
-                const exp = typeof answers.experience === "string" ? answers.experience : "—";
+                const exp = typeof answers.experience === "string" ? answerLabel("experience", answers.experience) : "—";
                 const cv = cvLinks.get(a.id);
                 return (
                   <tr key={a.id}>
@@ -139,7 +139,7 @@ export default async function ApplicationsPage({ searchParams }: { searchParams:
                     <td data-label="الوظيفة">{a.job?.title ?? "—"}</td>
                     <td data-label="الولاية">{res}</td>
                     <td data-label="سنوات الخبرة">{exp}</td>
-                    <td data-label="التقييم"><span className="stars" aria-label={`${a.score} من 5`}>{stars(a.score)}</span> <small className="muted">{a.score}/5</small></td>
+                    <td data-label="التقييم"><span className="stars" aria-label={`${a.score} من 5`}>{stars(a.score)}</span> <small className="muted">{a.score} من 5</small></td>
                     <td data-label="الحالة"><span className={`badge ${STATUS_CLASS[a.status]}`}>{STATUS_LABELS[a.status]}</span></td>
                     <td data-label="تاريخ الطلب">{formatDate(a.created_at)}</td>
                     <td className="cell-actions">

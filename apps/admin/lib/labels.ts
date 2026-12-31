@@ -38,3 +38,22 @@ export const ROLE_LABELS: Record<string, string> = {
   recruiter: "مسيّر التوظيف",
   viewer: "مشاهدة فقط",
 };
+
+import { APPLY_COPY, type FormQuestion } from "@click26/shared";
+
+/**
+ * Turns a stored answer value into the wording the candidate saw on the form.
+ * Answers are stored as keys (e.g. "local", "1-2"); recruiters should read the Arabic label.
+ */
+export function answerLabel(key: string, value: string): string {
+  const copy = APPLY_COPY.ar;
+  const fixed: Record<string, readonly { value: string; label: string }[] | undefined> = {
+    experience: copy.expOptions,
+    availableNow: copy.availableOptions,
+    hasLicense: copy.licenseOptions,
+  };
+  const builtIn = fixed[key];
+  if (builtIn) return builtIn.find((o) => o.value === value)?.label ?? value;
+  // Custom questions store the chosen option text itself, so the value is already readable.
+  return value;
+}
