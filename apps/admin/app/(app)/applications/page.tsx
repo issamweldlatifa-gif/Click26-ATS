@@ -3,7 +3,7 @@ import { APPLICATION_STATUSES, type ApplicationStatus } from "@click26/shared";
 import { requireStaff } from "../../../lib/session";
 import { getAdminLocale } from "../../../lib/locale";
 import { dictFor, fill } from "../../../lib/i18n";
-import { STATUS_CLASS, answerLabel, statusLabel } from "../../../lib/labels";
+import { STATUS_CLASS, answerLabel, governorateOptions, statusLabel } from "../../../lib/labels";
 import { applyFilters, parseFilters } from "../../../lib/applications-query";
 import { PageHeader, formatDate, initials, stars } from "../../../lib/ui";
 import { telHref } from "../../../lib/contact";
@@ -91,6 +91,7 @@ export default async function ApplicationsPage({ searchParams }: { searchParams:
         filters={filters}
         jobs={(jobs.data ?? []) as { id: string; title: string }[]}
         statuses={APPLICATION_STATUSES.map((s) => ({ value: s, label: statusLabel(locale, s) }))}
+        regions={governorateOptions(locale)}
       />
 
       {error && <p className="err">{fill(t.loadError, { msg: error.message })}</p>}

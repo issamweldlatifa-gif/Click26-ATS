@@ -53,3 +53,14 @@ export const GOVERNORATES = [
   "سليانة", "سوسة", "المنستير", "المهدية", "صفاقس", "القيروان", "القصرين", "سيدي بوزيد", "قابس",
   "مدنين", "توزر", "قبلي", "قفصة", "تطاوين",
 ] as const;
+
+/** French names for the same governorates. Stored values stay in Arabic; only the label changes. */
+export const GOVERNORATES_FR = [
+  "Tunis", "Ariana", "Ben Arous", "Manouba", "Nabeul", "Zaghouan", "Bizerte", "Béja", "Jendouba", "Le Kef",
+  "Siliana", "Sousse", "Monastir", "Mahdia", "Sfax", "Kairouan", "Kasserine", "Sidi Bouzid", "Gabès", "Médenine",
+  "Tozeur", "Kébili", "Gafsa", "Tataouine",
+] as const;
+
+export function governorateOptions(locale: "ar" | "fr"): { value: string; label: string }[] {
+  return GOVERNORATES.map((value, i) => ({ value, label: locale === "fr" ? GOVERNORATES_FR[i] : value }));
+}

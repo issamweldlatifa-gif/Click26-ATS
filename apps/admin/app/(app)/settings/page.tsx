@@ -19,7 +19,7 @@ export default async function SettingsPage() {
     supabase.from("profiles").select("id, email, full_name, role, created_at").order("created_at", { ascending: true }),
     supabase.auth.getUser(),
   ]);
-  const heroValue = (hero?.value ?? {}) as { title?: string; subtitle?: string; image_url?: string };
+  const heroValue = (hero?.value ?? {}) as { title?: string; subtitle?: string; title_fr?: string; subtitle_fr?: string; image_url?: string };
   const rows = (staff ?? []) as Staff[];
   const isAdmin = role === "admin";
 
@@ -41,6 +41,12 @@ export default async function SettingsPage() {
               </label>
               <label>{t.heroSub}
                 <textarea name="subtitle" rows={2} maxLength={400} defaultValue={heroValue.subtitle ?? ""} />
+              </label>
+              <label>{t.heroTitleFr}
+                <input name="title_fr" defaultValue={heroValue.title_fr ?? ""} maxLength={160} dir="ltr" lang="fr" />
+              </label>
+              <label>{t.heroSubFr}
+                <textarea name="subtitle_fr" rows={2} maxLength={400} defaultValue={heroValue.subtitle_fr ?? ""} dir="ltr" lang="fr" />
               </label>
               <div className="form-actions"><button className="btn btn-primary" type="submit">{d.save}</button></div>
             </form>

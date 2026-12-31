@@ -14,6 +14,8 @@ export async function saveHero(formData: FormData) {
   const value = { ...((current?.value as Record<string, string>) ?? {}) };
   value.title = String(formData.get("title") ?? "").trim();
   value.subtitle = String(formData.get("subtitle") ?? "").trim();
+  value.title_fr = String(formData.get("title_fr") ?? "").trim();
+  value.subtitle_fr = String(formData.get("subtitle_fr") ?? "").trim();
 
   const file = formData.get("image");
   if (file instanceof File && file.size > 0) {

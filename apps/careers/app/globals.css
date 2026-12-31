@@ -228,3 +228,22 @@ a { color: inherit; text-decoration: none; }
 .jobs-page .meta span { background: none; padding: 0; border-radius: 0; color: rgba(255,255,255,.55); font-size: 13px; }
 .jobs-page .meta span + span::before { content: "·"; margin: 0 10px; opacity: .6; }
 .jobs-page .empty { color: rgba(255,255,255,.7); }
+
+/* ---------- Footer layout ---------- */
+.footer { padding: 52px 0 0; font-size: 14px; color: rgba(255,255,255,.7); }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 36px; padding-bottom: 36px; }
+.footer-col { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.footer-col a, .footer-col span { color: rgba(255,255,255,.82); }
+.footer-col a:hover { color: #ffd814; }
+.footer-heading { font-size: 13px; font-weight: 700; letter-spacing: .04em; color: #fff; margin: 0 0 4px; text-transform: none; }
+.footer-brand-col .footer-logo { height: 30px; width: auto; display: block; }
+.footer-tagline { margin: 6px 0 0; font-size: 15px; color: rgba(255,255,255,.85); }
+.footer-city { margin: 0; color: rgba(255,255,255,.55); }
+.footer-social { display: inline-block; padding: 6px 12px; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; color: rgba(255,255,255,.85) !important; font-size: 13px; }
+.footer-social:hover { border-color: #ffd814; color: #ffd814 !important; }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,.1); padding: 20px 0 28px; font-size: 13px; color: rgba(255,255,255,.55); }
+.footer-bottom a { color: rgba(255,255,255,.85); }
+.footer-bottom a:hover { color: #ffd814; }
+@media (max-width: 760px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+}

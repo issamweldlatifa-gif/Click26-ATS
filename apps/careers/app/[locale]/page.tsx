@@ -16,14 +16,15 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const t = getCopy(typed);
   const other: Locale = typed === "ar" ? "fr" : "ar";
 
-  let hero: { title?: string; subtitle?: string; image_url?: string } = {};
+  let hero: { title?: string; subtitle?: string; title_fr?: string; subtitle_fr?: string; image_url?: string } = {};
   try {
     hero = await getHeroSettings(createPublicClient());
   } catch (err) {
     console.error("Careers: Supabase unavailable", err);
   }
-  const heroTitle = hero.title || t.heroTitle;
-  const heroSubtitle = hero.subtitle || t.heroSubtitle;
+  // Each language uses its own override text; empty means the built-in copy for that language.
+  const heroTitle = (typed === "fr" ? hero.title_fr : hero.title) || t.heroTitle;
+  const heroSubtitle = (typed === "fr" ? hero.subtitle_fr : hero.subtitle) || t.heroSubtitle;
   const heroImage = hero.image_url || "/hero.jpeg";
 
   return (

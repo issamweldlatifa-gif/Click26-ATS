@@ -61,7 +61,7 @@ export async function getPublishedJobBySlug(client: SupabaseClient, slug: string
   return data ? toPublicJob(data as unknown as JobRow) : null;
 }
 
-export type HeroSettings = { title?: string; subtitle?: string; image_url?: string };
+export type HeroSettings = { title?: string; subtitle?: string; title_fr?: string; subtitle_fr?: string; image_url?: string };
 
 export async function getHeroSettings(client: SupabaseClient): Promise<HeroSettings> {
   const { data, error } = await client.from("site_settings").select("value").eq("key", "hero").maybeSingle();

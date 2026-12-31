@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import type { AdminDict } from "../lib/i18n";
-import { GOVERNORATES } from "../lib/labels";
+
 import type { ApplicationFilters } from "../lib/applications-query";
 
 type Props = {
@@ -11,10 +11,11 @@ type Props = {
   filters: ApplicationFilters;
   jobs: { id: string; title: string }[];
   statuses: { value: string; label: string }[];
+  regions: { value: string; label: string }[];
 };
 
 /** Filters update the list through the router, so the user sees a pending state straight away. */
-export function FilterBar({ d, filters, jobs, statuses }: Props) {
+export function FilterBar({ d, filters, jobs, statuses, regions }: Props) {
   const t = d.apps;
   const router = useRouter();
   const [pending, startTransition] = useTransition();
@@ -49,7 +50,7 @@ export function FilterBar({ d, filters, jobs, statuses }: Props) {
       </select>
       <select name="wilaya" defaultValue={filters.wilaya} aria-label={t.allRegions}>
         <option value="">{t.allRegions}</option>
-        {GOVERNORATES.map((g) => <option key={g} value={g}>{g}</option>)}
+        {regions.map((g) => <option key={g.value} value={g.value}>{g.label}</option>)}
       </select>
       <select name="status" defaultValue={filters.status} aria-label={t.allStatuses}>
         <option value="">{t.allStatuses}</option>
