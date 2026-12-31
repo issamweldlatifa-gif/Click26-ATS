@@ -47,7 +47,8 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
           <img src="/logo.jpg" alt="Click26" />
           <small>{d.appTagline}</small>
         </div>
-        <nav className="nav" aria-label={d.nav.dashboard}>
+        <nav className="nav" aria-label={d.nav.menu}>
+          <div className="nav-label">{d.nav.menu}</div>
           <Link href="/">{d.nav.dashboard}</Link>
           <Link href="/applications">{d.nav.applications} <span className="count">{applications.count ?? 0}</span></Link>
           <Link href="/jobs">{d.nav.jobs} <span className="count">{openJobs.count ?? 0}</span></Link>
