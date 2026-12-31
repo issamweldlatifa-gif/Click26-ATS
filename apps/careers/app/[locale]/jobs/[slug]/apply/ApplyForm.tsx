@@ -1,6 +1,15 @@
 "use client";
 
-import { useMemo, useState, type FormEvent } from "react";
+import {
+  cloneElement,
+  isValidElement,
+  useId,
+  useMemo,
+  useState,
+  type FormEvent,
+  type ReactElement,
+  type ReactNode,
+} from "react";
 import { createPublicClient } from "@click26/db";
 import {
   APPLY_COPY,
@@ -11,10 +20,16 @@ import {
   type FormQuestion,
   type Locale,
 } from "@click26/shared";
+import { ChevronsArrow } from "../../../../../components/TopBar";
 
 type Copy = (typeof APPLY_COPY)["ar"] | (typeof APPLY_COPY)["fr"];
 type Errors = Record<string, string>;
+type Option = { value: string; label: string };
 
+/**
+ * Application form. Sections are cards; every control has a visible label, a required marker
+ * and an error linked to it. On a failed submit the page shows a summary and focuses the first bad field.
+ */
 export function ApplyForm({
   locale,
   copy,
@@ -34,6 +49,11 @@ export function ApplyForm({
   const [reference, setReference] = useState<string | null>(null);
 
   const errText = (key: string) => (errors[key] ? copy.errors[errors[key] as keyof Copy["errors"]] : null);
+  const errorCount = Object.keys(errors).length;
+
+  // Section numbers depend on whether the job has its own questions.
+  const hasQuestions = questions.length > 0;
+  const nCv = hasQuestions ? 4 : 3;
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -64,7 +84,11 @@ export function ApplyForm({
 
     setErrors(next);
     setFormError(null);
-    if (Object.keys(next).length > 0 || !(cv instanceof File)) return;
+    if (Object.keys(next).length > 0 || !(cv instanceof File)) {
+      // Move focus to the first invalid control so keyboard and screen-reader users land on the problem.
+      requestAnimationFrame(() => form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
+      return;
+    }
 
     setPending(true);
     try {
@@ -110,86 +134,194 @@ export function ApplyForm({
 
   if (reference) {
     return (
-      <div className="success">
+      <section className="fcard success-card" role="status">
         <h2>{copy.successTitle}</h2>
         <p>{copy.successBody.replace("{ref}", reference)}</p>
-      </div>
+      </section>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate>
+    <form className="apply-form" onSubmit={onSubmit} noValidate>
       {/* Honeypot: hidden from people, filled by bots. */}
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: -9999 }} />
 
-      <h3 className="sec">{copy.s1}</h3>
-      <div className="grid2">
-        <Field label={copy.fullName} error={errText("fullName")}>
-          <input name="fullName" placeholder={copy.fullNamePh} />
-        </Field>
-        <Field label={copy.phone} error={errText("phone")}>
-          <input name="phone" type="tel" placeholder={copy.phonePh} dir="ltr" />
-        </Field>
-        <Field label={copy.residence} error={errText("residence")}>
-          <input name="residence" placeholder={copy.residencePh} />
-        </Field>
-        <Field label={copy.email} error={errText("email")}>
-          <input name="email" type="email" placeholder={copy.emailPh} dir="ltr" />
-        </Field>
-      </div>
+      {errorCount > 0 && (
+        <p className="err-summary" role="alert">
+          {copy.errorSummary}
+        </p>
+      )}
 
-      <h3 className="sec">{copy.s2}</h3>
-      <Field label={copy.experience} error={errText("experience")}>
-        <select name="experience" defaultValue="">
-          <option value="" disabled>{copy.experiencePh}</option>
-          {copy.expOptions.map((o) => (
-            <option key={o.value} value={o.value}>{o.label}</option>
-          ))}
-        </select>
-      </Field>
-      <Radio name="availableNow" label={copy.availableNow} options={copy.availableOptions} error={errText("availableNow")} />
-      <Radio name="hasLicense" label={copy.hasLicense} options={copy.licenseOptions} error={errText("hasLicense")} />
+      <Section n={1} title={copy.s1}>
+        <div className="grid2">
+          <Field label={copy.fullName} error={errText("fullName")} required>
+            <input name="fullName" autoComplete="name" placeholder={copy.fullNamePh} />
+          </Field>
+          <Field label={copy.phone} error={errText("phone")} required>
+            <input name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder={copy.phonePh} dir="ltr" />
+          </Field>
+          <Field label={copy.email} error={errText("email")} required>
+            <input name="email" type="email" inputMode="email" autoComplete="email" placeholder={copy.emailPh} dir="ltr" />
+          </Field>
+          <Field label={copy.residence} error={errText("residence")} required>
+            <input name="residence" autoComplete="address-level2" placeholder={copy.residencePh} />
+          </Field>
+        </div>
+      </Section>
 
-      {questions.length > 0 && (
-        <>
-          <h3 className="sec">{copy.s2b}</h3>
+      <Section n={2} title={copy.s2}>
+        <Field label={copy.experience} error={errText("experience")} required>
+          <select name="experience" defaultValue="">
+            <option value="" disabled>
+              {copy.experiencePh}
+            </option>
+            {copy.expOptions.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <ChoiceGroup name="availableNow" label={copy.availableNow} options={copy.availableOptions} error={errText("availableNow")} required />
+        <ChoiceGroup name="hasLicense" label={copy.hasLicense} options={copy.licenseOptions} error={errText("hasLicense")} required />
+        <Field label={copy.summary} error={errText("summary")} required>
+          <textarea name="summary" rows={4} placeholder={copy.summaryPh} />
+        </Field>
+      </Section>
+
+      {hasQuestions && (
+        <Section n={3} title={copy.s2b}>
           {questions.map((q) => (
             <DynamicField key={q.id} q={q} error={errText(`q_${q.id}`)} />
           ))}
-        </>
+        </Section>
       )}
 
-      <Field label={copy.summary} error={errText("summary")}>
-        <textarea name="summary" rows={4} placeholder={copy.summaryPh} />
-      </Field>
+      <Section n={nCv} title={copy.s3}>
+        <CvField label={copy.cv} error={errText("cv")} hint={copy.cvHint} limit={copy.cvLimit} chosen={cvName} chosenLabel={copy.cvChosen} onPick={setCvName} />
+      </Section>
 
-      <h3 className="sec">{copy.s3}</h3>
-      <Field label={copy.cv} error={errText("cv")}>
-        <label className="drop">
-          <input
-            type="file"
-            name="cv"
-            accept="application/pdf"
-            onChange={(e) => setCvName(e.target.files?.[0]?.name ?? "")}
-            hidden
-          />
-          <span>{cvName ? `${copy.cvChosen} ${cvName}` : copy.cvHint}</span>
-          <small>{copy.cvLimit}</small>
+      <section className="fcard">
+        <label className="consent">
+          <input type="checkbox" name="consent" aria-invalid={!!errText("consent")} aria-describedby={errText("consent") ? "consent-err" : undefined} />
+          <span>
+            {copy.consent} <span className="req" aria-hidden="true">*</span>
+          </span>
         </label>
-      </Field>
+        {errText("consent") && (
+          <p className="err" id="consent-err">
+            {errText("consent")}
+          </p>
+        )}
+      </section>
 
-      <label className="consent">
-        <input type="checkbox" name="consent" />
-        <span>{copy.consent}</span>
-      </label>
-      {errText("consent") && <p className="err">{errText("consent")}</p>}
-      {formError && <p className="err">{formError}</p>}
+      {formError && (
+        <p className="err-summary" role="alert">
+          {formError}
+        </p>
+      )}
 
-      <button className="submit" type="submit" disabled={pending}>
-        {copy.submit} {pending ? "…" : "←"}
-      </button>
-      <p className="secure">{copy.secure}</p>
+      <div className="submit-row">
+        <button className="btn-blue submit-btn" type="submit" disabled={pending}>
+          <span>{pending ? copy.sending : copy.submit}</span>
+          {!pending && <ChevronsArrow />}
+        </button>
+        <p className="hint">{copy.requiredNote}</p>
+        <p className="secure">{copy.secure}</p>
+      </div>
     </form>
+  );
+}
+
+function Section({ n, title, children }: { n: number; title: string; children: ReactNode }) {
+  return (
+    <section className="fcard">
+      <header className="fcard-head">
+        <span className="fcard-num" aria-hidden="true">{n}</span>
+        <h2>{title}</h2>
+      </header>
+      <div className="fcard-body">{children}</div>
+    </section>
+  );
+}
+
+/**
+ * Wraps one control with a label and error. The control gets id, required, aria-invalid and
+ * aria-describedby through cloneElement, so the label and error are programmatically linked.
+ */
+function Field({
+  label,
+  error,
+  required,
+  children,
+}: {
+  label: string;
+  error: string | null | undefined;
+  required?: boolean;
+  children: ReactNode;
+}) {
+  const id = useId();
+  const errId = `${id}-err`;
+  const control = isValidElement(children)
+    ? cloneElement(children as ReactElement<Record<string, unknown>>, {
+        id,
+        required: !!required,
+        "aria-invalid": !!error,
+        "aria-describedby": error ? errId : undefined,
+      })
+    : children;
+  return (
+    <div className={`field${error ? " has-error" : ""}`}>
+      <label htmlFor={id}>
+        {label}
+        {required && <span className="req" aria-hidden="true"> *</span>}
+      </label>
+      {control}
+      {error && (
+        <p className="err" id={errId}>
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** Radio choices shown as selectable tiles. Each tile is a real radio input, so keyboard and screen readers work. */
+function ChoiceGroup({
+  name,
+  label,
+  options,
+  error,
+  required,
+}: {
+  name: string;
+  label: string;
+  options: readonly Option[];
+  error: string | null | undefined;
+  required?: boolean;
+}) {
+  const id = useId();
+  const errId = `${id}-err`;
+  return (
+    <fieldset className={`field fieldset${error ? " has-error" : ""}`} aria-describedby={error ? errId : undefined}>
+      <legend>
+        {label}
+        {required && <span className="req" aria-hidden="true"> *</span>}
+      </legend>
+      <div className="choices">
+        {options.map((o) => (
+          <label key={o.value} className="choice">
+            <input type="radio" name={name} value={o.value} />
+            <span>{o.label}</span>
+          </label>
+        ))}
+      </div>
+      {error && (
+        <p className="err" id={errId}>
+          {error}
+        </p>
+      )}
+    </fieldset>
   );
 }
 
@@ -197,26 +329,26 @@ function DynamicField({ q, error }: { q: FormQuestion; error: string | null | un
   const name = `q_${q.id}`;
   if (q.type === "radio") {
     return (
-      <div className="field">
-        <label>{q.label}{q.required ? " *" : ""}</label>
-        <div className="radios">
-          {(q.options ?? []).map((o) => (
-            <label key={o}>
-              <input type="radio" name={name} value={o} /> {o}
-            </label>
-          ))}
-        </div>
-        {error && <p className="err">{error}</p>}
-      </div>
+      <ChoiceGroup
+        name={name}
+        label={q.label}
+        options={(q.options ?? []).map((o) => ({ value: o, label: o }))}
+        error={error}
+        required={q.required}
+      />
     );
   }
   if (q.type === "select") {
     return (
-      <Field label={q.required ? `${q.label} *` : q.label} error={error}>
+      <Field label={q.label} error={error} required={q.required}>
         <select name={name} defaultValue="">
-          <option value="" disabled>—</option>
+          <option value="" disabled>
+            —
+          </option>
           {(q.options ?? []).map((o) => (
-            <option key={o} value={o}>{o}</option>
+            <option key={o} value={o}>
+              {o}
+            </option>
           ))}
         </select>
       </Field>
@@ -224,50 +356,64 @@ function DynamicField({ q, error }: { q: FormQuestion; error: string | null | un
   }
   if (q.type === "textarea") {
     return (
-      <Field label={q.required ? `${q.label} *` : q.label} error={error}>
+      <Field label={q.label} error={error} required={q.required}>
         <textarea name={name} rows={3} />
       </Field>
     );
   }
   return (
-    <Field label={q.required ? `${q.label} *` : q.label} error={error}>
+    <Field label={q.label} error={error} required={q.required}>
       <input name={name} />
     </Field>
   );
 }
 
-function Field({ label, error, children }: { label: string; error: string | null | undefined; children: React.ReactNode }) {
-  return (
-    <div className="field">
-      <label>{label}</label>
-      {children}
-      {error && <p className="err">{error}</p>}
-    </div>
-  );
-}
-
-function Radio({
-  name,
+/** CV picker: a visible drop area that is also a real file input. */
+function CvField({
   label,
-  options,
   error,
+  hint,
+  limit,
+  chosen,
+  chosenLabel,
+  onPick,
 }: {
-  name: string;
   label: string;
-  options: readonly { value: string; label: string }[];
   error: string | null | undefined;
+  hint: string;
+  limit: string;
+  chosen: string;
+  chosenLabel: string;
+  onPick: (name: string) => void;
 }) {
+  const id = useId();
+  const errId = `${id}-err`;
   return (
-    <div className="field">
-      <label>{label}</label>
-      <div className="radios">
-        {options.map((o) => (
-          <label key={o.value}>
-            <input type="radio" name={name} value={o.value} /> {o.label}
-          </label>
-        ))}
-      </div>
-      {error && <p className="err">{error}</p>}
+    <div className={`field${error ? " has-error" : ""}`}>
+      <label htmlFor={id}>
+        {label}
+        <span className="req" aria-hidden="true"> *</span>
+      </label>
+      <label className="drop" htmlFor={id}>
+        <input
+          id={id}
+          type="file"
+          name="cv"
+          accept="application/pdf"
+          required
+          aria-invalid={!!error}
+          aria-describedby={error ? errId : undefined}
+          className="visually-hidden"
+          onChange={(e) => onPick(e.target.files?.[0]?.name ?? "")}
+        />
+        <span className="drop-main">{chosen ? `${chosenLabel} ${chosen}` : hint}</span>
+        <small>{limit}</small>
+      </label>
+      {error && (
+        <p className="err" id={errId}>
+          {error}
+        </p>
+      )}
     </div>
   );
 }

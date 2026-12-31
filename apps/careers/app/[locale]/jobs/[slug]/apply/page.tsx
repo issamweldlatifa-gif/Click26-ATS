@@ -8,6 +8,7 @@ import { TopBar } from "../../../../../components/TopBar";
 
 export const dynamic = "force-dynamic";
 
+/** Application page: job summary header, then the form as cards. */
 export default async function ApplyPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();
@@ -23,8 +24,10 @@ export default async function ApplyPage({ params }: { params: Promise<{ locale: 
     return (
       <>
         <TopBar locale={typed} hrefFor={(l) => `/${l}/jobs/${slug}/apply`} />
-        <main className="apply-wrap">
-          <p className="empty">{t.unavailable}</p>
+        <main className="dark-page">
+          <div className="container apply-container">
+            <p className="empty">{t.unavailable}</p>
+          </div>
         </main>
       </>
     );
@@ -32,18 +35,22 @@ export default async function ApplyPage({ params }: { params: Promise<{ locale: 
   if (!job) notFound();
 
   const fullTitle = `${job.title} - ${job.location}`;
+  const meta = [job.location, job.employment_type, job.department_name].filter(Boolean).join(" · ");
 
   return (
     <>
       <TopBar locale={typed} hrefFor={(l) => `/${l}/jobs/${slug}/apply`} />
-      <main className="apply-wrap">
-        <article className="apply-card">
-          <Link className="back-link-dark" href={`/${typed}/jobs/${slug}`}>{t.backToJob}</Link>
-          <h1>{copy.title.replace("{title}", fullTitle)}</h1>
-          <p className="sub">{copy.subtitle}</p>
-          <p className="cat">{job.employment_type}</p>
+      <main className="dark-page">
+        <div className="container apply-container">
+          <Link className="back-link" href={`/${typed}/jobs/${slug}`}>{t.backToJob}</Link>
+          <header className="apply-head">
+            <span className="apply-badge">{copy.badge}</span>
+            <h1>{copy.title.replace("{title}", fullTitle)}</h1>
+            <p className="apply-meta">{meta}</p>
+            <p className="sub">{copy.subtitle}</p>
+          </header>
           <ApplyForm locale={typed} copy={copy} jobId={job.id} questions={job.form_schema} />
-        </article>
+        </div>
       </main>
       <SiteFooter locale={typed} />
     </>
