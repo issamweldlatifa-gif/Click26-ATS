@@ -19,6 +19,7 @@ export function LoginForm() {
       <button className="btn btn-primary" type="submit" disabled={pending}>
         {pending ? "…" : "دخول"}
       </button>
+      <a className="muted" href="/login/forgot">نسيت كلمة المرور؟</a>
     </form>
   );
 }

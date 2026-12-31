@@ -31,6 +31,8 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "22"
+      - key: APP_PUBLIC_URL
+        value: https://click26-ats-1.onrender.com
       - key: NEXT_PUBLIC_SUPABASE_URL
         value: https://odvqyajmtijxkfbgmhpa.supabase.co
       - key: NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
