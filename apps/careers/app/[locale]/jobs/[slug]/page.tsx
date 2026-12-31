@@ -1,18 +1,18 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createPublicClient, getPublishedJobBySlug } from "@click26/db";
-import { APPLY_COPY, getCopy, isLocale, type Locale } from "@click26/shared";
-import { ApplyForm } from "./ApplyForm";
+import { getCopy, isLocale, type Locale } from "@click26/shared";
 import { SiteFooter } from "../../../../components/SiteFooter";
-import { LangMenu } from "../../../../components/LangMenu";
+import { TopBar, ForwardArrow } from "../../../../components/TopBar";
 
 export const dynamic = "force-dynamic";
 
-export default async function ApplyPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
+/** Job details: plain text on the dark page, no cards. The yellow button opens the application form. */
+export default async function JobDetailPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();
   const typed: Locale = locale;
-  const copy = APPLY_COPY[typed];
+  const t = getCopy(typed);
 
   let job: Awaited<ReturnType<typeof getPublishedJobBySlug>> = null;
   try {
@@ -20,39 +20,39 @@ export default async function ApplyPage({ params }: { params: Promise<{ locale: 
   } catch (err) {
     console.error("Careers: Supabase unavailable", err);
     return (
-      <main className="apply-wrap">
-        <p className="empty">{getCopy(typed).unavailable}</p>
-      </main>
+      <>
+        <TopBar locale={typed} hrefFor={(l) => `/${l}/jobs`} />
+        <main className="dark-page">
+          <div className="container job-detail">
+            <p>{t.unavailable}</p>
+          </div>
+        </main>
+      </>
     );
   }
   if (!job) notFound();
 
-  const fullTitle = `${job.title} - ${job.location}`;
+  const meta = [job.location, job.employment_type, job.department_name].filter(Boolean).join(" · ");
 
   return (
     <>
-      <header className="apply-top">
-        <Link className="back" href={`/${typed}/jobs`}>{copy.back} →</Link>
-        <div className="apply-top-end">
-          <LangMenu current={typed} hrefFor={(l) => `/${l}/jobs/${job.slug}`} />
-          <Link href={`/${typed}`} className="brand">
-            <span>{getCopy(typed).tagline}</span>
-            <img src="/logo-light.png" alt="Click26" className="brand-logo" />
+      <TopBar locale={typed} hrefFor={(l) => `/${l}/jobs/${slug}`} />
+      <main className="dark-page">
+        <article className="container job-detail">
+          <Link className="back-link" href={`/${typed}/jobs`}>{t.backToJobs}</Link>
+          <h1>{job.title}</h1>
+          <p className="job-meta">{meta}</p>
+
+          <h2>{t.jobDescription}</h2>
+          <p className="job-text">{job.description}</p>
+
+          <h2>{t.jobRequirements}</h2>
+          <p className="job-text">{job.requirements}</p>
+
+          <Link className="btn-yellow" href={`/${typed}/jobs/${slug}/apply`}>
+            <span>{t.fillForm}</span>
+            <ForwardArrow />
           </Link>
-        </div>
-      </header>
-      <main className="apply-wrap">
-        <article className="apply-card">
-          <span className="badge">{copy.badge}</span>
-          <h1>{copy.title.replace("{title}", fullTitle)}</h1>
-          <p className="sub">{copy.subtitle}</p>
-          <p className="cat">{job.employment_type}</p>
-          <ApplyForm
-            locale={typed}
-            copy={copy}
-            jobId={job.id}
-            questions={job.form_schema}
-          />
         </article>
       </main>
       <SiteFooter locale={typed} />

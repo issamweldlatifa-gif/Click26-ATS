@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { createPublicClient, listPublishedJobs, type PublicJob } from "@click26/db";
 import { getCopy, isLocale, type Locale } from "@click26/shared";
 import { SiteFooter } from "../../../components/SiteFooter";
-import { LangMenu } from "../../../components/LangMenu";
+import { TopBar, ForwardArrow } from "../../../components/TopBar";
 
 export const dynamic = "force-dynamic";
 
@@ -36,19 +36,9 @@ export default async function JobsPage({
 
   return (
     <>
-      <header className="page-top">
-        <div className="container topbar">
-          <Link href={`/${typed}`} className="logo-plain" aria-label="Click26">
-            <img src="/logo-dark.png" alt="Click26" />
-          </Link>
-          <Link className="back-link" href={`/${typed}`}>{typed === "ar" ? "→ الرئيسية" : "← Accueil"}</Link>
-          <LangMenu current={typed} tone="dark" hrefFor={(l) => `/${l}/jobs`} />
-        </div>
-      </header>
-
-      <section className="jobs" id="jobs">
+      <TopBar locale={typed} hrefFor={(l) => `/${l}/jobs`} />
+      <section className="jobs-page" id="jobs">
         <div className="container">
-          <span className="badge">{t.jobsBadge}</span>
           <h1 className="jobs-title">{t.jobsTitle}</h1>
           <p className="sub">{t.jobsSubtitle}</p>
 
@@ -71,13 +61,16 @@ export default async function JobsPage({
                 <div>
                   <h2 className="job-title">{job.title}</h2>
                   <div className="meta">
-                    <span>📍 {job.location}</span>
-                    <span>🕒 {job.employment_type}</span>
+                    <span>{job.location}</span>
+                    <span>{job.employment_type}</span>
                     {job.department_name && <span>{job.department_name}</span>}
                   </div>
                   <p>{job.description}</p>
                 </div>
-                <Link className="btn btn-primary" href={`/${typed}/jobs/${job.slug}`}>{t.apply} ←</Link>
+                <Link className="btn-yellow" href={`/${typed}/jobs/${job.slug}`}>
+                  <span>{t.viewJob}</span>
+                  <ForwardArrow />
+                </Link>
               </article>
             ))}
           </div>
