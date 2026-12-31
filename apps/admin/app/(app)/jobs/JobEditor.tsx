@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { EMPLOYMENT_TYPES, JOB_STATUSES, QUESTION_TYPES, type FormQuestion, type QuestionType } from "@click26/shared";
 import { saveJob } from "./actions";
+import type { AdminDict, AdminLocale } from "../../../lib/i18n";
 
 type Job = {
   id: string;
@@ -17,22 +18,18 @@ type Job = {
   form_schema: FormQuestion[];
 };
 
-const TYPE_LABELS: Record<QuestionType, string> = {
-  text: "نص قصير",
-  textarea: "نص طويل",
-  radio: "اختيار واحد (أزرار)",
-  select: "قائمة منسدلة",
-};
-
-const JOB_STATUS_LABELS: Record<string, string> = { draft: "مسودة", published: "منشورة", closed: "مغلقة" };
-
 export function JobEditor({
   job,
   departments,
+  d,
+  locale,
 }: {
   job: Job | null;
   departments: { id: string; name: string }[];
+  d: AdminDict;
+  locale: AdminLocale;
 }) {
+  const t = d.jobs;
   const [questions, setQuestions] = useState<FormQuestion[]>(job?.form_schema ?? []);
 
   const update = (i: number, patch: Partial<FormQuestion>) =>
@@ -47,71 +44,73 @@ export function JobEditor({
   const remove = (i: number) => setQuestions((qs) => qs.filter((_, idx) => idx !== i));
 
   return (
-    <form action={saveJob} className="job-form">
+    <form action={saveJob} className="job-form" lang={locale}>
       {job && <input type="hidden" name="id" value={job.id} />}
       <input type="hidden" name="form_schema" value={JSON.stringify(questions)} />
 
       <section className="card pad">
-        <h2>معلومات الوظيفة</h2>
+        <h2>{t.infoSection}</h2>
         <div className="grid2">
-          <label>العنوان *
+          <label>{t.fTitle}
             <input name="title" required defaultValue={job?.title ?? ""} />
           </label>
-          <label>الرابط (slug)
-            <input name="slug" dir="ltr" defaultValue={job?.slug ?? ""} placeholder="يُنشأ تلقائياً إن تُرك فارغاً" />
+          <label>{t.fSlug}
+            <input name="slug" dir="ltr" defaultValue={job?.slug ?? ""} placeholder={t.slugHint} />
           </label>
-          <label>القسم
+          <label>{t.fDept}
             <select name="department_id" defaultValue={job?.department_id ?? ""}>
-              <option value="">بدون قسم</option>
-              {departments.map((d) => (
-                <option key={d.id} value={d.id}>{d.name}</option>
+              <option value="">{t.noDept}</option>
+              {departments.map((dep) => (
+                <option key={dep.id} value={dep.id}>{dep.name}</option>
               ))}
             </select>
           </label>
-          <label>المكان *
+          <label>{t.fLocation}
             <input name="location" required defaultValue={job?.location ?? "المنستير"} />
           </label>
-          <label>نوع العقد *
+          <label>{t.fContract}
             <select name="employment_type" defaultValue={job?.employment_type ?? "CDI"}>
-              {EMPLOYMENT_TYPES.map((t) => (
-                <option key={t} value={t}>{t}</option>
+              {EMPLOYMENT_TYPES.map((et) => (
+                <option key={et} value={et}>{et}</option>
               ))}
             </select>
           </label>
-          <label>الحالة *
+          <label>{t.fStatus}
             <select name="status" defaultValue={job?.status ?? "draft"}>
               {JOB_STATUSES.map((s) => (
-                <option key={s} value={s}>{JOB_STATUS_LABELS[s]}</option>
+                <option key={s} value={s}>{d.jobStatuses[s]}</option>
               ))}
             </select>
           </label>
         </div>
-        <label>الوصف *
+        <label>{t.fDesc}
           <textarea name="description" rows={4} required defaultValue={job?.description ?? ""} />
         </label>
-        <label>المتطلبات *
+        <label>{t.fReq}
           <textarea name="requirements" rows={3} required defaultValue={job?.requirements ?? ""} />
         </label>
       </section>
 
       <section className="card pad">
-        <h2>أسئلة الاستمارة الخاصة بالوظيفة</h2>
-        <p className="muted">تظهر هذه الأسئلة للمترشح بعد الأسئلة الأساسية.</p>
+        <h2>{t.formSection}</h2>
+        <p className="muted">{t.formNote}</p>
         {questions.map((q, i) => (
           <div className="builder-row" key={q.id}>
             <input
-              placeholder="نص السؤال"
+              placeholder={t.qPlaceholder}
+              aria-label={t.qPlaceholder}
               value={q.label}
               onChange={(e) => update(i, { label: e.target.value })}
             />
-            <select value={q.type} onChange={(e) => update(i, { type: e.target.value as QuestionType })}>
-              {QUESTION_TYPES.map((t) => (
-                <option key={t} value={t}>{TYPE_LABELS[t]}</option>
+            <select aria-label={t.qPlaceholder} value={q.type} onChange={(e) => update(i, { type: e.target.value as QuestionType })}>
+              {QUESTION_TYPES.map((qt) => (
+                <option key={qt} value={qt}>{t.qTypes[qt]}</option>
               ))}
             </select>
             {(q.type === "radio" || q.type === "select") && (
               <input
-                placeholder="الخيارات مفصولة بفاصلة"
+                placeholder={t.optionsHint}
+                aria-label={t.optionsHint}
                 value={(q.options ?? []).join(", ")}
                 onChange={(e) =>
                   update(i, { options: e.target.value.split(",").map((o) => o.trim()).filter(Boolean) })
@@ -120,16 +119,16 @@ export function JobEditor({
             )}
             <label className="inline">
               <input type="checkbox" checked={q.required} onChange={(e) => update(i, { required: e.target.checked })} />
-              إجباري
+              {t.required}
             </label>
-            <button type="button" className="btn btn-soft" onClick={() => remove(i)}>حذف</button>
+            <button type="button" className="btn btn-soft" onClick={() => remove(i)}>{t.remove}</button>
           </div>
         ))}
-        <button type="button" className="btn" onClick={add}>+ إضافة سؤال</button>
+        <button type="button" className="btn" onClick={add}>{t.addQ}</button>
       </section>
 
       <div className="actions-bar">
-        <button className="btn btn-primary" type="submit">حفظ الوظيفة</button>
+        <button className="btn btn-primary" type="submit">{t.saveJob}</button>
       </div>
     </form>
   );

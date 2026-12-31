@@ -1,12 +1,13 @@
 import Link from "next/link";
-import { INTERVIEW_STATUS_LABELS_AR, INTERVIEW_STATUSES, type InterviewStatus } from "@click26/shared";
+import { INTERVIEW_STATUSES, type InterviewStatus } from "@click26/shared";
 import { requireStaff } from "../../../lib/session";
+import { getAdminLocale } from "../../../lib/locale";
+import { dictFor } from "../../../lib/i18n";
+import { INTERVIEW_CLASS, interviewStatusLabel } from "../../../lib/labels";
 import { PageHeader, formatDateTime, initials } from "../../../lib/ui";
 import { setInterviewStatus } from "./actions";
 
 export const dynamic = "force-dynamic";
-
-const BADGE: Record<InterviewStatus, string> = { scheduled: "review", done: "hired", cancelled: "rejected" };
 
 type Row = {
   id: string;
@@ -17,6 +18,9 @@ type Row = {
 };
 
 export default async function InterviewsPage() {
+  const locale = await getAdminLocale();
+  const d = dictFor(locale);
+  const t = d.interviews;
   const { supabase, canEdit } = await requireStaff();
   const { data } = await supabase
     .from("interviews")
@@ -27,18 +31,18 @@ export default async function InterviewsPage() {
 
   return (
     <>
-      <PageHeader title="المقابلات المجدولة" subtitle="المواعيد القادمة والمقابلات السابقة" />
+      <PageHeader title={t.title} subtitle={t.subtitle} />
       <div className="card">
         <div className="table-wrap">
           <table className="cards-mobile">
             <thead>
               <tr>
-                <th>المترشح</th>
-                <th>الوظيفة</th>
-                <th>التاريخ والوقت</th>
-                <th>المكان</th>
-                <th>الحالة</th>
-                <th>الإجراءات</th>
+                <th>{t.colCandidate}</th>
+                <th>{t.colJob}</th>
+                <th>{t.colWhen}</th>
+                <th>{t.colPlace}</th>
+                <th>{t.colStatus}</th>
+                <th>{t.colActions}</th>
               </tr>
             </thead>
             <tbody>
@@ -46,22 +50,22 @@ export default async function InterviewsPage() {
                 <tr key={i.id}>
                   <td className="cell-main">
                     <div className="person">
-                      <span className="avatar">{initials(i.application?.full_name ?? "؟")}</span>
+                      <span className="avatar">{initials(i.application?.full_name ?? "?")}</span>
                       <div><b>{i.application?.full_name ?? "—"}</b></div>
                     </div>
                   </td>
-                  <td data-label="الوظيفة">{i.application?.job?.title ?? "—"}</td>
-                  <td data-label="الموعد">{formatDateTime(i.scheduled_at)}</td>
-                  <td data-label="المكان">{i.location || "—"}</td>
-                  <td data-label="الحالة"><span className={`badge ${BADGE[i.status]}`}>{INTERVIEW_STATUS_LABELS_AR[i.status]}</span></td>
+                  <td data-label={t.colJob}>{i.application?.job?.title ?? "—"}</td>
+                  <td data-label={t.colWhen}>{formatDateTime(i.scheduled_at, locale)}</td>
+                  <td data-label={t.colPlace}>{i.location || "—"}</td>
+                  <td data-label={t.colStatus}><span className={`badge ${INTERVIEW_CLASS[i.status]}`}>{interviewStatusLabel(locale, i.status)}</span></td>
                   <td className="cell-actions">
                     <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                      <Link className="btn btn-sm" href={`/applications/${i.application?.id}`}>عرض الملف</Link>
+                      <Link className="btn btn-sm" href={`/applications/${i.application?.id}`}>{d.apps.viewFile}</Link>
                       {canEdit && INTERVIEW_STATUSES.filter((s) => s !== i.status).map((s) => (
                         <form key={s} action={setInterviewStatus}>
                           <input type="hidden" name="id" value={i.id} />
                           <input type="hidden" name="status" value={s} />
-                          <button className="btn btn-sm" type="submit">{INTERVIEW_STATUS_LABELS_AR[s]}</button>
+                          <button className="btn btn-sm" type="submit">{interviewStatusLabel(locale, s)}</button>
                         </form>
                       ))}
                     </div>
@@ -71,7 +75,7 @@ export default async function InterviewsPage() {
             </tbody>
           </table>
         </div>
-        {rows.length === 0 && <div className="empty">لا توجد مقابلات بعد. حدّد موعداً من صفحة أي مترشح.</div>}
+        {rows.length === 0 && <div className="empty">{t.empty}</div>}
       </div>
     </>
   );

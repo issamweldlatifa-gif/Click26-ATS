@@ -1,25 +1,28 @@
 "use client";
 
 import { useActionState } from "react";
+import Link from "next/link";
 import { signIn, type LoginState } from "./actions";
+import type { AdminDict } from "../../lib/i18n";
 
-export function LoginForm() {
+export function LoginForm({ d, lang }: { d: AdminDict; lang: "ar" | "fr" }) {
   const [state, action, pending] = useActionState<LoginState, FormData>(signIn, null);
+  const error = state?.error === "missing" ? d.login.errMissing : state?.error === "invalid" ? d.login.errInvalid : null;
   return (
     <form action={action} className="login-form">
       <label>
-        البريد الإلكتروني
+        {d.login.email}
         <input name="email" type="email" required dir="ltr" autoComplete="email" />
       </label>
       <label>
-        كلمة المرور
+        {d.login.password}
         <input name="password" type="password" required dir="ltr" autoComplete="current-password" />
       </label>
-      {state?.error && <p className="err">{state.error}</p>}
+      {error && <p className="err">{error}</p>}
       <button className="btn btn-primary" type="submit" disabled={pending}>
-        {pending ? "…" : "دخول"}
+        {pending ? "…" : d.login.signIn}
       </button>
-      <a className="muted" href="/login/forgot">نسيت كلمة المرور؟</a>
+      <Link className="muted" href="/login/forgot" lang={lang}>{d.login.forgot}</Link>
     </form>
   );
 }

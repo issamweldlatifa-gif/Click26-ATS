@@ -1,12 +1,17 @@
 import Link from "next/link";
 import { requireStaff } from "../../lib/session";
-import { STATUS_CLASS, STATUS_LABELS } from "../../lib/labels";
-import { PageHeader, formatDate, formatDateTime, initials, stars } from "../../lib/ui";
+import { getAdminLocale } from "../../lib/locale";
+import { dictFor, fill } from "../../lib/i18n";
+import { STATUS_CLASS, statusLabel } from "../../lib/labels";
+import { PageHeader, formatDate, formatDateTime, initials } from "../../lib/ui";
 import type { ApplicationStatus } from "@click26/shared";
 
 export const dynamic = "force-dynamic";
 
 export default async function Dashboard() {
+  const locale = await getAdminLocale();
+  const d = dictFor(locale).dash;
+  const common = dictFor(locale);
   const { supabase, name, role } = await requireStaff();
   const weekAgo = new Date(Date.now() - 7 * 24 * 3600 * 1000).toISOString();
   const now = new Date().toISOString();
@@ -39,32 +44,29 @@ export default async function Dashboard() {
 
   return (
     <>
-      <PageHeader
-        title="لوحة التحكم"
-        subtitle={`مرحباً ${name || ""}، هذه نظرة عامة على التوظيف في المنستير وتونس`}
-      />
+      <PageHeader title={d.title} subtitle={fill(d.greet, { name: name || "" })} />
 
       <section className="stats">
-        <div className="stat"><span>إجمالي المترشحين</span><b>{total}</b><small className="up">+{thisWeek} هذا الأسبوع</small></div>
-        <div className="stat"><span>بانتظار المراجعة</span><b>{pending}</b><small className="blue">بانتظار الفرز</small></div>
-        <div className="stat"><span>مرشحون للمقابلة</span><b>{shortlisted}</b><small>{scheduled} مجدولون</small></div>
-        <div className="stat"><span>مقبولون نهائياً</span><b>{hired}</b><small>من كل الوظائف</small></div>
+        <div className="stat"><span>{d.total}</span><b>{total}</b><small className="up">{fill(d.thisWeek, { n: thisWeek })}</small></div>
+        <div className="stat"><span>{d.pending}</span><b>{pending}</b><small className="blue">{d.pendingSub}</small></div>
+        <div className="stat"><span>{d.shortlisted}</span><b>{shortlisted}</b><small>{fill(d.scheduled, { n: scheduled })}</small></div>
+        <div className="stat"><span>{d.hired}</span><b>{hired}</b><small>{d.hiredSub}</small></div>
       </section>
 
       <div className="two-col">
         <section className="card">
           <div className="card-head">
-            <h2>المقابلات القادمة</h2>
-            <Link className="btn btn-sm" href="/interviews">كل المقابلات</Link>
+            <h2>{d.upcoming}</h2>
+            <Link className="btn btn-sm" href="/interviews">{d.allInterviews}</Link>
           </div>
           {upcomingRows.length === 0 ? (
-            <div className="empty">لا توجد مقابلات مجدولة.</div>
+            <div className="empty">{d.noUpcoming}</div>
           ) : (
             <ul className="timeline list-pad">
               {upcomingRows.map((i) => (
                 <li key={i.id}>
                   <b>{i.application?.full_name ?? "—"}</b>
-                  <small className="muted">{formatDateTime(i.scheduled_at)} · {i.location || "بدون مكان"}</small>
+                  <small className="muted">{formatDateTime(i.scheduled_at, locale)} · {i.location || d.noLocation}</small>
                   <small className="muted">{i.application?.job?.title ?? ""}</small>
                 </li>
               ))}
@@ -74,11 +76,11 @@ export default async function Dashboard() {
 
         <section className="card">
           <div className="card-head">
-            <h2>آخر الطلبات</h2>
-            <Link className="btn btn-sm" href="/applications">كل الطلبات</Link>
+            <h2>{d.recent}</h2>
+            <Link className="btn btn-sm" href="/applications">{d.allApps}</Link>
           </div>
           {recentRows.length === 0 ? (
-            <div className="empty">لا توجد طلبات بعد.</div>
+            <div className="empty">{d.noApps}</div>
           ) : (
             <table className="cards-mobile">
               <tbody>
@@ -90,9 +92,9 @@ export default async function Dashboard() {
                         <div><b>{a.full_name}</b><small>{a.job?.title ?? "—"}</small></div>
                       </div>
                     </td>
-                    <td data-label="الحالة"><span className={`badge ${STATUS_CLASS[a.status]}`}>{STATUS_LABELS[a.status]}</span></td>
-                    <td data-label="التاريخ">{formatDate(a.created_at)}</td>
-                    <td className="cell-actions"><Link className="btn btn-sm" href={`/applications/${a.id}`}>عرض</Link></td>
+                    <td data-label={common.apps.colStatus}><span className={`badge ${STATUS_CLASS[a.status]}`}>{statusLabel(locale, a.status)}</span></td>
+                    <td data-label={common.apps.colDate}>{formatDate(a.created_at, locale)}</td>
+                    <td className="cell-actions"><Link className="btn btn-sm" href={`/applications/${a.id}`}>{common.view}</Link></td>
                   </tr>
                 ))}
               </tbody>
@@ -100,7 +102,7 @@ export default async function Dashboard() {
           )}
         </section>
       </div>
-      {role === "viewer" && <p className="muted" style={{ marginTop: 16 }}>وضع العرض فقط: دورك لا يسمح بتعديل البيانات.</p>}
+      {role === "viewer" && <p className="muted" style={{ marginTop: 16 }}>{common.viewOnlyNote}</p>}
     </>
   );
 }

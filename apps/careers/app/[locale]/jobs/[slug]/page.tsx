@@ -31,10 +31,15 @@ export default async function ApplyPage({ params }: { params: Promise<{ locale: 
     <>
       <header className="apply-top">
         <Link className="back" href={`/${typed}#jobs`}>{copy.back} →</Link>
-        <Link href={`/${typed}`} className="brand">
-          <span>{getCopy(typed).tagline}</span>
-          <img src="/logo.jpg" alt="Click26" />
-        </Link>
+        <div className="apply-top-end">
+          <Link className="lang-switch" href={`/${typed === "ar" ? "fr" : "ar"}/jobs/${job.slug}`} lang={typed === "ar" ? "fr" : "ar"}>
+            {typed === "ar" ? "Français" : "العربية"}
+          </Link>
+          <Link href={`/${typed}`} className="brand">
+            <span>{getCopy(typed).tagline}</span>
+            <img src="/logo.jpg" alt="Click26" />
+          </Link>
+        </div>
       </header>
       <main className="apply-wrap">
         <article className="apply-card">

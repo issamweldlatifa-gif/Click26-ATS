@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { dateLocale, type AdminLocale } from "./i18n";
 
 export function initials(name: string) {
   return name.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]).join("").toUpperCase() || "•";
@@ -9,15 +10,7 @@ export function stars(score: number) {
   return "★".repeat(n) + "☆".repeat(5 - n);
 }
 
-export function PageHeader({
-  title,
-  subtitle,
-  actions,
-}: {
-  title: string;
-  subtitle?: string;
-  actions?: ReactNode;
-}) {
+export function PageHeader({ title, subtitle, actions }: { title: string; subtitle?: string; actions?: ReactNode }) {
   return (
     <header className="header">
       <div>
@@ -29,12 +22,12 @@ export function PageHeader({
   );
 }
 
-export function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("ar-TN", { day: "2-digit", month: "2-digit", year: "numeric" });
+export function formatDate(iso: string, locale: AdminLocale) {
+  return new Date(iso).toLocaleDateString(dateLocale(locale), { day: "2-digit", month: "2-digit", year: "numeric" });
 }
 
-export function formatDateTime(iso: string) {
-  return new Date(iso).toLocaleString("ar-TN", { dateStyle: "medium", timeStyle: "short" });
+export function formatDateTime(iso: string, locale: AdminLocale) {
+  return new Date(iso).toLocaleString(dateLocale(locale), { dateStyle: "medium", timeStyle: "short" });
 }
 
 /** Strips characters that would break PostgREST filter syntax. */

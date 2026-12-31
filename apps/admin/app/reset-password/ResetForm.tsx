@@ -2,22 +2,29 @@
 
 import { useActionState } from "react";
 import { setNewPassword, type ResetState } from "./actions";
+import type { AdminDict } from "../../lib/i18n";
 
-export function ResetForm() {
+export function ResetForm({ d }: { d: AdminDict }) {
   const [state, action, pending] = useActionState<ResetState, FormData>(setNewPassword, null);
+  const messages: Record<string, string> = {
+    short: d.reset.errShort,
+    mismatch: d.reset.errMismatch,
+    expired: d.reset.errExpired,
+    update: d.reset.errUpdate,
+  };
   return (
     <form action={action} className="login-form">
       <label>
-        كلمة المرور الجديدة
+        {d.reset.newPass}
         <input name="password" type="password" required minLength={8} dir="ltr" autoComplete="new-password" />
       </label>
       <label>
-        تأكيد كلمة المرور
+        {d.reset.confirm}
         <input name="confirm" type="password" required minLength={8} dir="ltr" autoComplete="new-password" />
       </label>
-      {state?.error && <p className="err">{state.error}</p>}
+      {state?.error && <p className="err">{messages[state.error]}</p>}
       <button className="btn btn-primary" type="submit" disabled={pending}>
-        {pending ? "…" : "حفظ كلمة المرور"}
+        {pending ? "…" : d.reset.save}
       </button>
     </form>
   );

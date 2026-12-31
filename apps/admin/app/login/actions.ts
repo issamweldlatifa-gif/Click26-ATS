@@ -3,16 +3,16 @@
 import { redirect } from "next/navigation";
 import { getSupabase } from "../../lib/session";
 
-export type LoginState = { error?: string } | null;
+export type LoginState = { error?: "missing" | "invalid" } | null;
 
 export async function signIn(_prev: LoginState, formData: FormData): Promise<LoginState> {
   const email = String(formData.get("email") ?? "").trim();
   const password = String(formData.get("password") ?? "");
-  if (!email || !password) return { error: "أدخل البريد الإلكتروني وكلمة المرور" };
+  if (!email || !password) return { error: "missing" };
 
   const supabase = await getSupabase();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error) return { error: "بيانات الدخول غير صحيحة" };
+  if (error) return { error: "invalid" };
   redirect("/");
 }
 

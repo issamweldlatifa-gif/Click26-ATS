@@ -1,13 +1,19 @@
 import { LoginForm } from "./LoginForm";
+import { getAdminLocale } from "../../lib/locale";
+import { dictFor } from "../../lib/i18n";
+import { LangSwitch } from "../../lib/lang-switch";
 
-export default function LoginPage() {
+export default async function LoginPage() {
+  const locale = await getAdminLocale();
+  const d = dictFor(locale);
   return (
     <div className="centered">
       <div className="login-card">
         <img src="/logo.jpg" alt="Click26" className="login-logo" />
-        <h1>تسجيل دخول الموظفين</h1>
-        <p className="muted">هذه الصفحة مخصّصة لفريق التوظيف فقط.</p>
-        <LoginForm />
+        <h1>{d.login.title}</h1>
+        <p className="muted">{d.login.note}</p>
+        <LoginForm d={d} lang={locale} />
+        <div style={{ marginTop: 18 }}><LangSwitch locale={locale} /></div>
       </div>
     </div>
   );

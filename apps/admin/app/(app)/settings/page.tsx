@@ -1,5 +1,7 @@
 import { requireStaff } from "../../../lib/session";
-import { ROLE_LABELS } from "../../../lib/labels";
+import { getAdminLocale } from "../../../lib/locale";
+import { dictFor, fill } from "../../../lib/i18n";
+import { roleLabel } from "../../../lib/labels";
 import { PageHeader, formatDate, initials } from "../../../lib/ui";
 import { saveHero, setStaffRole } from "./actions";
 
@@ -8,6 +10,9 @@ export const dynamic = "force-dynamic";
 type Staff = { id: string; email: string | null; full_name: string | null; role: string; created_at: string };
 
 export default async function SettingsPage() {
+  const locale = await getAdminLocale();
+  const d = dictFor(locale);
+  const t = d.settings;
   const { supabase, canEdit, role, name } = await requireStaff();
   const [{ data: hero }, { data: staff }, { data: me }] = await Promise.all([
     supabase.from("site_settings").select("value").eq("key", "hero").maybeSingle(),
@@ -20,39 +25,39 @@ export default async function SettingsPage() {
 
   return (
     <>
-      <PageHeader title="الإعدادات والصلاحيات" subtitle="الواجهة الرئيسية للموقع المهني، وفريق العمل وأدوارهم" />
+      <PageHeader title={t.title} subtitle={t.subtitle} />
 
       <div className="stack">
         <section className="card section">
-          <h2>الواجهة الرئيسية للموقع المهني</h2>
+          <h2>{t.heroTitle}</h2>
           {canEdit ? (
             <form action={saveHero} className="stack">
               <div className="hero-preview" style={{ backgroundImage: `url("${heroValue.image_url || "/hero.jpeg"}")` }} />
-              <label>صورة الخلفية (JPG, PNG, WebP، 5 MB كحد أقصى)
+              <label>{t.heroImage}
                 <input type="file" name="image" accept="image/jpeg,image/png,image/webp" />
               </label>
-              <label>العنوان الرئيسي
-                <input name="title" defaultValue={heroValue.title ?? ""} maxLength={160} placeholder="شريكك الموثوق في اللوجستيك والتجارة الإلكترونية." />
+              <label>{t.heroTitleLabel}
+                <input name="title" defaultValue={heroValue.title ?? ""} maxLength={160} />
               </label>
-              <label>النص الفرعي
+              <label>{t.heroSub}
                 <textarea name="subtitle" rows={2} maxLength={400} defaultValue={heroValue.subtitle ?? ""} />
               </label>
-              <div className="form-actions"><button className="btn btn-primary" type="submit">حفظ</button></div>
+              <div className="form-actions"><button className="btn btn-primary" type="submit">{d.save}</button></div>
             </form>
           ) : (
-            <p className="muted">وضع العرض فقط: دورك لا يسمح بتعديل الواجهة.</p>
+            <p className="muted">{t.heroViewOnly}</p>
           )}
         </section>
 
         <section className="card">
           <div className="card-head">
-            <h2>فريق العمل والصلاحيات</h2>
-            <span className="muted">{rows.length} حساب</span>
+            <h2>{t.staffTitle}</h2>
+            <span className="muted">{fill(t.accounts, { n: rows.length })}</span>
           </div>
           <div className="table-wrap">
             <table className="cards-mobile">
               <thead>
-                <tr><th>العضو</th><th>الدور</th><th>تاريخ الإضافة</th><th>تغيير الدور</th></tr>
+                <tr><th>{t.colMember}</th><th>{t.colRole}</th><th>{t.colAdded}</th><th>{t.colChange}</th></tr>
               </thead>
               <tbody>
                 {rows.map((p) => {
@@ -61,25 +66,25 @@ export default async function SettingsPage() {
                     <tr key={p.id}>
                       <td className="cell-main">
                         <div className="person">
-                          <span className="avatar">{initials(p.full_name || p.email || "؟")}</span>
+                          <span className="avatar">{initials(p.full_name || p.email || "?")}</span>
                           <div>
-                            <b>{p.full_name || "—"} {isMe && <span className="badge muted">أنت</span>}</b>
+                            <b>{p.full_name || "—"} {isMe && <span className="badge muted">{t.you}</span>}</b>
                             <small className="ltr">{p.email}</small>
                           </div>
                         </div>
                       </td>
-                      <td data-label="الدور"><span className={`badge ${p.role === "admin" ? "hired" : p.role === "recruiter" ? "review" : "muted"}`}>{ROLE_LABELS[p.role] ?? p.role}</span></td>
-                      <td data-label="تاريخ الإضافة">{formatDate(p.created_at)}</td>
+                      <td data-label={t.colRole}><span className={`badge ${p.role === "admin" ? "hired" : p.role === "recruiter" ? "review" : "muted"}`}>{roleLabel(locale, p.role)}</span></td>
+                      <td data-label={t.colAdded}>{formatDate(p.created_at, locale)}</td>
                       <td className="cell-actions">
                         {isAdmin && !isMe ? (
-                          <form action={setStaffRole} style={{ display: "flex", gap: 6 }}>
+                          <form action={setStaffRole} className="inline-form">
                             <input type="hidden" name="id" value={p.id} />
-                            <select name="role" defaultValue={p.role} aria-label="الدور" style={{ width: "auto" }}>
-                              <option value="admin">مدير النظام</option>
-                              <option value="recruiter">مسيّر التوظيف</option>
-                              <option value="viewer">مشاهدة فقط</option>
+                            <select name="role" defaultValue={p.role} aria-label={t.colRole} style={{ width: "auto" }}>
+                              <option value="admin">{roleLabel(locale, "admin")}</option>
+                              <option value="recruiter">{roleLabel(locale, "recruiter")}</option>
+                              <option value="viewer">{roleLabel(locale, "viewer")}</option>
                             </select>
-                            <button className="btn btn-sm" type="submit">حفظ</button>
+                            <button className="btn btn-sm" type="submit">{d.save}</button>
                           </form>
                         ) : (
                           <span className="muted">—</span>
@@ -92,10 +97,10 @@ export default async function SettingsPage() {
             </table>
           </div>
           <div className="footer">
-            <span>لإضافة موظف جديد: أنشئ حسابه من Supabase Dashboard ← Authentication ← Add user، ثم حدّد دوره هنا.</span>
+            <span>{t.addStaffNote}</span>
           </div>
         </section>
-        <p className="muted">مسجّل الدخول: {name}</p>
+        <p className="muted">{fill(t.loggedIn, { name })}</p>
       </div>
     </>
   );

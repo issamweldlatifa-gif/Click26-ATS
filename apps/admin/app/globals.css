@@ -191,3 +191,11 @@ textarea { resize: vertical; }
 .job-form .card { display: flex; flex-direction: column; gap: 14px; }
 .job-form h2 { font-size: 16px; margin: 0 0 4px; }
 .job-form label { font-weight: 600; }
+.foot-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.sidebar-foot .btn-sm { padding: 6px 10px; }
+
+/* ---------- Layout helpers added for the admin rewrite ---------- */
+.actions-bar { position: sticky; bottom: 0; display: flex; justify-content: flex-end; gap: 8px; padding: 14px 0; background: linear-gradient(to top, var(--paper) 70%, transparent); }
+.inline-form { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.inline { display: inline-flex; align-items: center; gap: 6px; width: auto; }
+@media (max-width: 640px) { .header-actions { width: 100%; } .actions-bar .btn { flex: 1; } }

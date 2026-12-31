@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createCookieClient } from "@click26/db";
+export { getAdminLocale } from "./locale";
 import { STAFF_ROLES, type StaffRole } from "@click26/shared";
 
 export async function getSupabase() {

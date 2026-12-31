@@ -117,3 +117,9 @@ a { color: inherit; text-decoration: none; }
   .apply-wrap { padding: 20px 12px; }
   .apply-card h1 { font-size: 20px; }
 }
+
+/* Language switch (AR / FR) */
+.lang-switch { display: inline-flex; align-items: center; padding: 8px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,.4); color: #fff; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.lang-switch:hover { background: rgba(255,255,255,.14); }
+.apply-top .lang-switch { color: var(--ink); border-color: var(--line); }
+.apply-top-end { display: flex; align-items: center; gap: 12px; }

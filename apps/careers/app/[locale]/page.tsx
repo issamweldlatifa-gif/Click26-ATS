@@ -49,6 +49,9 @@ export default async function Home({
             <Link href={`/${typed}`} aria-current={!dept ? "page" : undefined}>{t.nav.home}</Link>
             <Link href={`/${typed}#jobs`}>{t.nav.jobs}</Link>
           </nav>
+          <Link className="lang-switch" href={`/${typed === "ar" ? "fr" : "ar"}`} lang={typed === "ar" ? "fr" : "ar"}>
+            {typed === "ar" ? "Français" : "العربية"}
+          </Link>
         </div>
 
         <div className="container hero-body">
