@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { requireStaff } from "../../lib/session";
 import { getAdminLocale } from "../../lib/locale";
-import { dictFor } from "../../lib/i18n";
+import { dictFor, logoSrc } from "../../lib/i18n";
 import { roleLabel } from "../../lib/labels";
 import { initials } from "../../lib/ui";
 import { LangSwitch } from "../../lib/lang-switch";
@@ -44,7 +44,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
     <div className="shell">
       <aside className="sidebar">
         <div className="brand">
-          <img src="/logo-light.png" alt="Click26" />
+          <img src={logoSrc(locale, "light")} alt="Click26" />
           <small>{d.appTagline}</small>
         </div>
         <nav className="nav" aria-label={d.nav.menu}>

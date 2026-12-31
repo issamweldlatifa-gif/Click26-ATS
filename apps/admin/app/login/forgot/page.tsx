@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ForgotForm } from "./ForgotForm";
 import { getAdminLocale } from "../../../lib/locale";
-import { dictFor } from "../../../lib/i18n";
+import { dictFor, logoSrc } from "../../../lib/i18n";
 import { LangSwitch } from "../../../lib/lang-switch";
 
 export default async function ForgotPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
@@ -11,7 +11,7 @@ export default async function ForgotPage({ searchParams }: { searchParams: Promi
   return (
     <div className="centered">
       <div className="login-card">
-        <img src="/logo-light.png" alt="Click26" className="login-logo" />
+        <img src={logoSrc(locale, "light")} alt="Click26" className="login-logo" />
         <h1>{d.forgot.title}</h1>
         <p className="muted">{d.forgot.note}</p>
         {error === "link" && <p className="err">{d.forgot.linkError}</p>}

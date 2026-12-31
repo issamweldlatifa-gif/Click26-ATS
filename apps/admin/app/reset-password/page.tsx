@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getSupabase } from "../../lib/session";
 import { ResetForm } from "./ResetForm";
 import { getAdminLocale } from "../../lib/locale";
-import { dictFor } from "../../lib/i18n";
+import { dictFor, logoSrc } from "../../lib/i18n";
 import { LangSwitch } from "../../lib/lang-switch";
 
 export default async function ResetPasswordPage() {
@@ -14,7 +14,7 @@ export default async function ResetPasswordPage() {
   return (
     <div className="centered">
       <div className="login-card">
-        <img src="/logo-light.png" alt="Click26" className="login-logo" />
+        <img src={logoSrc(locale, "light")} alt="Click26" className="login-logo" />
         <h1>{d.reset.title}</h1>
         {user ? (
           <ResetForm d={d} />

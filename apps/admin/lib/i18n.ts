@@ -3,6 +3,11 @@ export const ADMIN_LOCALES = ["ar", "fr"] as const;
 export type AdminLocale = (typeof ADMIN_LOCALES)[number];
 export const ADMIN_LOCALE_COOKIE = "click26_admin_lang";
 
+/** Arabic UI shows the Arabic wordmark; French shows the Latin one. */
+export function logoSrc(locale: AdminLocale, tone: "dark" | "light"): string {
+  return locale === "ar" ? `/logo-ar-${tone}.png` : `/logo-${tone}.png`;
+}
+
 export function parseLocale(v: string | undefined | null): AdminLocale {
   return v === "fr" ? "fr" : "ar";
 }

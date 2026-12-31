@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getCopy, type Locale } from "@click26/shared";
+import { logoSrc } from "./logo";
 
 /** Site footer. Shown on every page except the full-screen home hero. */
 export function SiteFooter({ locale }: { locale: Locale }) {
@@ -9,7 +10,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
     <footer className="footer">
       <div className="container">
         <div className="footer-brand">
-          <img src="/logo-dark.png" alt="Click26" className="footer-logo" />
+          <img src={logoSrc(locale, "dark")} alt="Click26" className="footer-logo" />
           <span>{t.tagline}</span>
         </div>
         <div className="footer-meta">
