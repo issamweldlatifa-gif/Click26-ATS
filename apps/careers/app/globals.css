@@ -75,7 +75,10 @@ h1, h2, h3 { color: var(--ink); }
 .brand-day, .brand-night { height: 30px; width: auto; display: block; }
 /* Header row: logo, theme switch and language button share one height (--ctrl-h). */
 .hero-logo { display: inline-flex; align-items: center; height: var(--ctrl-h); }
-.hero-logo .brand-day, .hero-logo .brand-night { height: 36px; }
+.hero-logo .brand-day, .hero-logo .brand-night { height: 31px; }
+/* The Latin wordmark has a wider artwork; a slightly taller box makes both logos look the same size. */
+.hero-logo .brand-latin { height: 33px; }
+.lang-code { display: none; }
 .brand-night { display: none; }
 :root[data-theme="dark"] .brand-day { display: none; }
 :root[data-theme="dark"] .brand-night { display: block; }
@@ -142,6 +145,7 @@ h1, h2, h3 { color: var(--ink); }
 .footer-cta .btn-blue { background: #fff; color: var(--blue); border-color: #fff; }
 .footer-cta .btn-blue:hover { background: var(--blue-soft); border-color: var(--blue-soft); color: var(--blue-deep); }
 .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1.2fr 1fr; gap: 36px; padding-top: 48px; padding-bottom: 36px; }
+.footer-grid > :last-child { grid-column: auto; }
 .footer-col { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 .footer-col a, .footer-col span { color: var(--ink-2); }
 .footer-col a:hover { color: var(--blue); }
@@ -249,7 +253,16 @@ h1, h2, h3 { color: var(--ink); }
   .job .btn-blue { width: 100%; }
   .pills { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding: 0 16px 4px; }
   .pill { white-space: nowrap; flex-shrink: 0; }
-  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px 20px; padding-top: 32px; padding-bottom: 24px; }
+  .footer-brand-col { grid-column: 1 / -1; }
+  .footer-grid > :last-child { grid-column: 1 / -1; }
+  .footer-bottom { flex-direction: column; text-align: center; justify-content: center; padding: 16px 0 24px; }
+}
+@media (max-width: 480px) {
+  .lang-name { display: none; }
+  .lang-code { display: inline; }
+  .lang-btn { padding: 0 12px; }
+  .topbar-inner, .hero-top { gap: 8px; }
 }
 @media (max-width: 640px) {
   .hero-foot h1 { font-size: 38px; }

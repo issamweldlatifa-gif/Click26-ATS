@@ -2,6 +2,7 @@ import Link from "next/link";
 import { LOCALES, type Locale } from "@click26/shared";
 
 const NAMES: Record<Locale, string> = { ar: "العربية", fr: "Français" };
+const CODES: Record<Locale, string> = { ar: "AR", fr: "FR" };
 
 /** Globe icon, same style as the approved language button. */
 export function GlobeIcon() {
@@ -28,7 +29,8 @@ export function LangMenu({ current, hrefFor }: { current: Locale; hrefFor: (l: L
     <details className="lang-menu">
       <summary className="lang-btn" aria-label={NAMES[current]}>
         <GlobeIcon />
-        <span lang={current}>{NAMES[current]}</span>
+        <span lang={current} className="lang-name">{NAMES[current]}</span>
+        <span className="lang-code" aria-hidden="true">{CODES[current]}</span>
         <Chevron />
       </summary>
       <ul className="lang-list">

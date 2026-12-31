@@ -39,8 +39,6 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         <div className="footer-col footer-brand-col">
           <BrandLogo locale={locale} className="footer-logo" />
           <p className="footer-tagline">{t.tagline}</p>
-          <p className="footer-about">{f.about}</p>
-          <p className="footer-city">{t.footerCity}</p>
         </div>
 
         <nav className="footer-col" aria-label={f.quickLinks}>
