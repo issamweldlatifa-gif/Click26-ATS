@@ -4,6 +4,7 @@ import { createPublicClient, getPublishedJobBySlug } from "@click26/db";
 import { APPLY_COPY, getCopy, isLocale, type Locale } from "@click26/shared";
 import { ApplyForm } from "./ApplyForm";
 import { SiteFooter } from "../../../../components/SiteFooter";
+import { LangMenu } from "../../../../components/LangMenu";
 
 export const dynamic = "force-dynamic";
 
@@ -33,9 +34,7 @@ export default async function ApplyPage({ params }: { params: Promise<{ locale: 
       <header className="apply-top">
         <Link className="back" href={`/${typed}/jobs`}>{copy.back} →</Link>
         <div className="apply-top-end">
-          <Link className="lang-switch" href={`/${typed === "ar" ? "fr" : "ar"}/jobs/${job.slug}`} lang={typed === "ar" ? "fr" : "ar"}>
-            {typed === "ar" ? "Français" : "العربية"}
-          </Link>
+          <LangMenu current={typed} hrefFor={(l) => `/${l}/jobs/${job.slug}`} />
           <Link href={`/${typed}`} className="brand">
             <span>{getCopy(typed).tagline}</span>
             <img src="/logo-light.png" alt="Click26" className="brand-logo" />

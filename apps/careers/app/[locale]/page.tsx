@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createPublicClient, getHeroSettings } from "@click26/db";
 import { getCopy, isLocale, type Locale } from "@click26/shared";
+import { LangMenu } from "../../components/LangMenu";
 
 export const dynamic = "force-dynamic";
 
@@ -29,9 +30,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <Link href={`/${typed}`} className="hero-logo" aria-label="Click26">
           <img src="/logo-dark.png" alt="Click26" />
         </Link>
-        <Link className="lang-pill" href={`/${other}`} lang={other}>
-          {other === "fr" ? "Français" : "العربية"}
-        </Link>
+        <LangMenu current={typed} tone="dark" hrefFor={(l) => `/${l}`} />
       </header>
 
       <div className="hero-foot">

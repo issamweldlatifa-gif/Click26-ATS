@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { createPublicClient, listPublishedJobs, type PublicJob } from "@click26/db";
 import { getCopy, isLocale, type Locale } from "@click26/shared";
 import { SiteFooter } from "../../../components/SiteFooter";
+import { LangMenu } from "../../../components/LangMenu";
 
 export const dynamic = "force-dynamic";
 
@@ -41,9 +42,7 @@ export default async function JobsPage({
             <img src="/logo-dark.png" alt="Click26" />
           </Link>
           <Link className="back-link" href={`/${typed}`}>{typed === "ar" ? "→ الرئيسية" : "← Accueil"}</Link>
-          <Link className="lang-switch-dark" href={`/${typed === "ar" ? "fr" : "ar"}/jobs`} lang={typed === "ar" ? "fr" : "ar"}>
-            {typed === "ar" ? "Français" : "العربية"}
-          </Link>
+          <LangMenu current={typed} tone="dark" hrefFor={(l) => `/${l}/jobs`} />
         </div>
       </header>
 

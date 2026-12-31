@@ -1,13 +1,45 @@
 import { setAdminLocale } from "./locale-actions";
-import { dictFor, type AdminLocale } from "./i18n";
+import { ADMIN_LOCALES, type AdminLocale } from "./i18n";
 
-/** Small form that flips the admin UI language. Works without JavaScript. */
-export function LangSwitch({ locale }: { locale: AdminLocale }) {
-  const next: AdminLocale = locale === "ar" ? "fr" : "ar";
+const NAMES: Record<AdminLocale, string> = { ar: "العربية", fr: "Français" };
+
+function GlobeIcon() {
   return (
-    <form action={setAdminLocale}>
-      <input type="hidden" name="locale" value={next} />
-      <button className="btn btn-sm" type="submit" lang={next}>{dictFor(locale).switchTo}</button>
-    </form>
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      <circle cx="12" cy="12" r="9.5" />
+      <ellipse cx="12" cy="12" rx="4" ry="9.5" />
+      <path d="M2.5 12h19M4.5 7.5h15M4.5 16.5h15" />
+    </svg>
+  );
+}
+
+function Chevron() {
+  return (
+    <svg className="lang-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M6 9l6 6 6-6" />
+    </svg>
+  );
+}
+
+/** Language button for the admin: globe + current language + chevron. Each choice is a form that saves the cookie. */
+export function LangSwitch({ locale }: { locale: AdminLocale }) {
+  return (
+    <details className="lang-menu light">
+      <summary className="lang-btn" aria-label={NAMES[locale]}>
+        <GlobeIcon />
+        <span lang={locale}>{NAMES[locale]}</span>
+        <Chevron />
+      </summary>
+      <ul className="lang-list">
+        {ADMIN_LOCALES.map((l) => (
+          <li key={l}>
+            <form action={setAdminLocale}>
+              <input type="hidden" name="locale" value={l} />
+              <button type="submit" lang={l} aria-current={l === locale ? "true" : undefined}>{NAMES[l]}</button>
+            </form>
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }
