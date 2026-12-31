@@ -12,10 +12,12 @@ type Props = {
   jobs: { id: string; title: string }[];
   statuses: { value: string; label: string }[];
   regions: { value: string; label: string }[];
+  /** Values that must survive a filter change (the list view and the stage). */
+  keep?: Record<string, string>;
 };
 
 /** Filters update the list through the router, so the user sees a pending state straight away. */
-export function FilterBar({ d, filters, jobs, statuses, regions }: Props) {
+export function FilterBar({ d, filters, jobs, statuses, regions, keep }: Props) {
   const t = d.apps;
   const router = useRouter();
   const [pending, startTransition] = useTransition();
@@ -56,6 +58,9 @@ export function FilterBar({ d, filters, jobs, statuses, regions }: Props) {
         <option value="">{t.allStatuses}</option>
         {statuses.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
       </select>
+      {Object.entries(keep ?? {}).map(([k, v]) => (
+        <input key={k} type="hidden" name={k} value={v} />
+      ))}
       <button className="btn btn-primary" type="submit" disabled={pending}>
         {pending ? d.actions.loading : t.apply}
       </button>

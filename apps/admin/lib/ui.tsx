@@ -12,7 +12,7 @@ export function stars(score: number) {
 
 export function PageHeader({ title, subtitle, actions }: { title: string; subtitle?: ReactNode; actions?: ReactNode }) {
   return (
-    <header className="header">
+    <header className="page-head">
       <div>
         <h1>{title}</h1>
         {subtitle && <p>{subtitle}</p>}
@@ -27,7 +27,8 @@ export function formatDate(iso: string, locale: AdminLocale) {
 }
 
 export function formatDateTime(iso: string, locale: AdminLocale) {
-  return new Date(iso).toLocaleString(dateLocale(locale), { dateStyle: "medium", timeStyle: "short" });
+  // Interviews are always shown in Tunisia time, whatever the server timezone is.
+  return new Date(iso).toLocaleString(dateLocale(locale), { dateStyle: "medium", timeStyle: "short", timeZone: "Africa/Tunis" });
 }
 
 /** Strips characters that would break PostgREST filter syntax. */

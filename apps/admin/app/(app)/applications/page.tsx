@@ -3,29 +3,26 @@ import { APPLICATION_STATUSES, type ApplicationStatus } from "@click26/shared";
 import { requireStaff } from "../../../lib/session";
 import { getAdminLocale } from "../../../lib/locale";
 import { dictFor, fill } from "../../../lib/i18n";
-import { STATUS_CLASS, answerLabel, governorateOptions, statusLabel } from "../../../lib/labels";
+import { answerLabel, governorateOptions, statusLabel } from "../../../lib/labels";
 import { applyFilters, parseFilters } from "../../../lib/applications-query";
-import { PageHeader, formatDate, initials, stars } from "../../../lib/ui";
-import { telHref } from "../../../lib/contact";
+import { PageHeader } from "../../../lib/ui";
+import { STAGE_OF, STAGE_TAG } from "../../../lib/stages";
 import { FilterBar } from "../../../components/FilterBar";
+import { PersonRow } from "../../../components/PersonRow";
 
 export const dynamic = "force-dynamic";
 
 const PAGE_SIZE = 20;
+const BOARD_LIMIT = 200;
 
 type SearchParams = Record<string, string | undefined> & { page?: string };
 
 type Row = {
   id: string;
-  reference: string | null;
   full_name: string;
-  phone: string | null;
-  email: string | null;
   status: ApplicationStatus;
   score: number;
-  created_at: string;
   answers: Record<string, unknown> | null;
-  cv_path: string | null;
   job: { id: string; title: string } | null;
 };
 
@@ -33,50 +30,66 @@ export default async function ApplicationsPage({ searchParams }: { searchParams:
   const locale = await getAdminLocale();
   const d = dictFor(locale);
   const t = d.apps;
+  const k = d.kit;
   const sp = await searchParams;
   const filters = parseFilters(sp);
+  const view = sp.view === "board" ? "board" : "list";
   const page = Math.max(1, Number.parseInt(sp.page ?? "1", 10) || 1);
   const from = (page - 1) * PAGE_SIZE;
 
-  const { supabase, canEdit } = await requireStaff();
+  const { supabase } = await requireStaff();
+  const select = "id, full_name, status, score, answers, job:jobs(id, title)";
 
-  const query = applyFilters(
-    supabase
-      .from("applications")
-      .select("id, reference, full_name, phone, email, status, score, created_at, answers, cv_path, job:jobs(id, title)", { count: "exact" })
-      .order("created_at", { ascending: false })
-      .range(from, from + PAGE_SIZE - 1),
+  const listQuery = applyFilters(
+    supabase.from("applications").select(select, { count: "exact" }).order("created_at", { ascending: false }).range(from, from + PAGE_SIZE - 1),
+    filters,
+  );
+  const boardQuery = applyFilters(
+    supabase.from("applications").select(select).order("created_at", { ascending: false }).limit(BOARD_LIMIT),
     filters,
   );
 
-  const [{ data, count, error }, jobs] = await Promise.all([query, supabase.from("jobs").select("id, title").order("title")]);
+  const [listRes, boardRes, jobs] = await Promise.all([
+    view === "list" ? listQuery : Promise.resolve(null),
+    view === "board" ? boardQuery : Promise.resolve(null),
+    supabase.from("jobs").select("id, title").order("title"),
+  ]);
 
-  const rows = (data ?? []) as unknown as Row[];
-  const total = count ?? 0;
+  const rows = ((view === "list" ? listRes?.data : boardRes?.data) ?? []) as unknown as Row[];
+  const total = listRes?.count ?? rows.length;
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
-  const shownFrom = total === 0 ? 0 : from + 1;
-  const shownTo = from + rows.length;
-
-  // Signed CV links for this page only (5 minutes each).
-  const cvLinks = new Map<string, string>();
-  await Promise.all(
-    rows.filter((r) => r.cv_path).map(async (r) => {
-      const { data: signed } = await supabase.storage.from("cvs").createSignedUrl(r.cv_path as string, 300);
-      if (signed?.signedUrl) cvLinks.set(r.id, signed.signedUrl);
-    }),
-  );
 
   const qs = (overrides: Record<string, string | number>) => {
     const p = new URLSearchParams();
-    const base: Record<string, string | number> = { ...filters, ...overrides };
-    for (const [k, v] of Object.entries(base)) {
-      if (v === "" || (k === "page" && v === 1)) continue;
-      p.set(k, String(v));
+    const base: Record<string, string | number> = { ...filters, view, ...overrides };
+    for (const [key, v] of Object.entries(base)) {
+      if (v === "" || (key === "page" && v === 1) || (key === "view" && v === "list")) continue;
+      p.set(key, String(v));
     }
     const s = p.toString();
     return s ? `/applications?${s}` : "/applications";
   };
   const exportHref = `/api/export/applications?${new URLSearchParams({ ...filters, lang: locale }).toString()}`;
+  const keep = { view, stage: filters.stage };
+
+  const meta = (r: Row) => {
+    const a = r.answers ?? {};
+    return [
+      r.job?.title,
+      typeof a.experience === "string" ? answerLabel(locale, "experience", a.experience) : null,
+      typeof a.residence === "string" ? a.residence : null,
+    ]
+      .filter(Boolean)
+      .join(" · ");
+  };
+  const rowProps = (r: Row) => ({
+    href: `/applications/${r.id}`,
+    name: r.full_name,
+    meta: meta(r),
+    tag: k.st[STAGE_OF[r.status]] ?? statusLabel(locale, r.status),
+    tagClass: STAGE_TAG[STAGE_OF[r.status]],
+    score: r.score,
+  });
 
   return (
     <>
@@ -89,75 +102,49 @@ export default async function ApplicationsPage({ searchParams }: { searchParams:
       <FilterBar
         d={d}
         filters={filters}
+        keep={keep}
         jobs={(jobs.data ?? []) as { id: string; title: string }[]}
         statuses={APPLICATION_STATUSES.map((s) => ({ value: s, label: statusLabel(locale, s) }))}
         regions={governorateOptions(locale)}
       />
 
-      {error && <p className="err">{fill(t.loadError, { msg: error.message })}</p>}
+      <div className="chips" role="group" aria-label={t.allStatuses}>
+        <Link className={filters.stage === "" ? "on" : ""} href={qs({ stage: "", page: 1 })}>{k.all}</Link>
+        {k.st.map((label, i) => (
+          <Link key={label} className={filters.stage === String(i) ? "on" : ""} href={qs({ stage: i, page: 1 })}>{label}</Link>
+        ))}
+      </div>
+      <div className="chips" role="group" aria-label={k.viewList}>
+        <Link className={view === "list" ? "on" : ""} href={qs({ view: "list" })}>{k.viewList}</Link>
+        <Link className={view === "board" ? "on" : ""} href={qs({ view: "board" })}>{k.viewBoard}</Link>
+      </div>
 
-      <div className="card">
-        <div className="table-wrap">
-          <table className="cards-mobile">
-            <thead>
-              <tr>
-                <th>{t.colCandidate}</th>
-                <th>{t.colJob}</th>
-                <th>{t.colRegion}</th>
-                <th>{t.colExp}</th>
-                <th>{t.colRating}</th>
-                <th>{t.colStatus}</th>
-                <th>{t.colDate}</th>
-                <th>{t.colActions}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((a) => {
-                const answers = a.answers ?? {};
-                const res = typeof answers.residence === "string" ? answers.residence : "—";
-                const exp = typeof answers.experience === "string" ? answerLabel(locale, "experience", answers.experience) : "—";
-                const cv = cvLinks.get(a.id);
-                return (
-                  <tr key={a.id}>
-                    <td className="cell-main">
-                      <div className="person">
-                        <span className="avatar">{initials(a.full_name)}</span>
-                        <div>
-                          <Link className="name-link" href={`/applications/${a.id}`}><b>{a.full_name}</b></Link>
-                          {a.phone ? <a className="ltr small-link" href={telHref(a.phone)} dir="ltr">{a.phone}</a> : <small className="ltr">—</small>}
-                          {a.email && <a className="ltr small-link" href={`mailto:${a.email}`} dir="ltr">{a.email}</a>}
-                        </div>
-                      </div>
-                    </td>
-                    <td data-label={t.colJob}>{a.job?.title ?? "—"}</td>
-                    <td data-label={t.colRegion}>{res}</td>
-                    <td data-label={t.colExp}>{exp}</td>
-                    <td data-label={t.colRating}><span className="stars" aria-label={fill(t.outOf, { n: a.score })}>{stars(a.score)}</span> <small className="muted">{fill(t.outOf, { n: a.score })}</small></td>
-                    <td data-label={t.colStatus}><span className={`badge ${STATUS_CLASS[a.status]}`}>{statusLabel(locale, a.status)}</span></td>
-                    <td data-label={t.colDate}>{formatDate(a.created_at, locale)}</td>
-                    <td className="cell-actions">
-                      <div className="row-actions">
-                        <Link className="btn btn-sm" href={`/applications/${a.id}`}>{t.viewFile}</Link>
-                        {cv && <a className="btn btn-sm btn-soft" href={cv} target="_blank" rel="noreferrer">{t.cv}</a>}
-                        {canEdit && <Link className="btn btn-sm" href={`/applications/${a.id}#interview`}>{t.schedule}</Link>}
-                      </div>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-        {rows.length === 0 && <div className="empty">{t.noMatch}</div>}
-        <div className="footer">
-          <span>{fill(t.showing, { from: shownFrom, to: shownTo, total })}</span>
+      {view === "list" ? (
+        <section className="list-block">
+          {rows.map((r) => <PersonRow key={r.id} {...rowProps(r)} />)}
+          {rows.length === 0 && <p className="m">{k.noCandidates}</p>}
           <nav className="pager" aria-label={t.colActions}>
             <Link className="btn btn-sm" aria-disabled={page <= 1} href={qs({ page: page - 1 })}>{d.prev}</Link>
-            <span className="muted">{fill(d.pageOf, { page, pages })}</span>
+            <span className="m">{fill(d.pageOf, { page, pages })}</span>
             <Link className="btn btn-sm" aria-disabled={page >= pages} href={qs({ page: page + 1 })}>{d.next}</Link>
           </nav>
+        </section>
+      ) : (
+        <div className="board">
+          {k.st.map((label, i) => {
+            const col = rows.filter((r) => STAGE_OF[r.status] === i);
+            return (
+              <section key={label} className="col">
+                <h2>{label}<span>{col.length}</span></h2>
+                {col.map((r) => <PersonRow key={r.id} {...rowProps(r)} />)}
+                {col.length === 0 && <p className="m">{k.noCandidates}</p>}
+              </section>
+            );
+          })}
         </div>
-      </div>
+      )}
+      {view === "board" && rows.length >= BOARD_LIMIT && <p className="m">{fill(t.showing, { from: 1, to: BOARD_LIMIT, total: BOARD_LIMIT })}</p>}
     </>
   );
 }
+

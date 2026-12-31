@@ -4,6 +4,8 @@ import { dictFor, fill } from "../../../lib/i18n";
 import { roleLabel } from "../../../lib/labels";
 import { PageHeader, formatDate, initials } from "../../../lib/ui";
 import { saveHero, setStaffRole } from "./actions";
+import { signOut } from "../../login/actions";
+import { LangSwitch } from "../../../lib/lang-switch";
 
 export const dynamic = "force-dynamic";
 
@@ -107,6 +109,12 @@ export default async function SettingsPage() {
           </div>
         </section>
         <p className="muted">{fill(t.loggedIn, { name })}</p>
+        <section className="card section account">
+          <LangSwitch locale={locale} />
+          <form action={signOut}>
+            <button className="btn logout-btn" type="submit">{d.logout}</button>
+          </form>
+        </section>
       </div>
     </>
   );

@@ -24,31 +24,25 @@ export default async function JobsPage() {
         subtitle={t.subtitle}
         actions={canEdit ? <Link className="btn btn-primary" href="/jobs/new">{t.newJob}</Link> : undefined}
       />
-      <div className="card">
-        <div className="table-wrap">
-          <table className="cards-mobile">
-            <thead>
-              <tr><th>{t.colJob}</th><th>{t.colDept}</th><th>{t.colPlace}</th><th>{t.colContract}</th><th>{t.colStatus}</th><th></th></tr>
-            </thead>
-            <tbody>
-              {(jobs ?? []).map((j) => {
-                const dept = (j.department as unknown as { name: string } | null)?.name;
-                return (
-                  <tr key={j.id}>
-                    <td className="cell-main"><b>{j.title}</b><small className="muted ltr">/jobs/{j.slug}</small></td>
-                    <td data-label={t.colDept}>{dept ?? t.noDept}</td>
-                    <td data-label={t.colPlace}>{j.location}</td>
-                    <td data-label={t.colContract}>{j.employment_type}</td>
-                    <td data-label={t.colStatus}><span className={`badge ${j.status === "published" ? "hired" : "review"}`}>{jobStatusLabel(locale, j.status)}</span></td>
-                    <td className="cell-actions"><Link className="btn btn-sm" href={`/jobs/${j.id}`}>{canEdit ? d.edit : d.view}</Link></td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-        {(jobs ?? []).length === 0 && <div className="empty">{t.empty}</div>}
-      </div>
+      <section className="list-block">
+        {(jobs ?? []).map((j) => {
+          const dept = (j.department as unknown as { name: string } | null)?.name;
+          const open = j.status === "published";
+          return (
+            <Link key={j.id} className="person" href={`/jobs/${j.id}`}>
+              <span className="grow">
+                <strong>{j.title}</strong>
+                <br />
+                <span className="m">{[dept ?? t.noDept, j.location, j.employment_type].filter(Boolean).join(" · ")}</span>
+                <br />
+                <span className={`tag ${open ? "g" : "a"}`}>{jobStatusLabel(locale, j.status)}</span>
+              </span>
+              <span className="btn btn-sm">{canEdit ? d.edit : d.view}</span>
+            </Link>
+          );
+        })}
+        {(jobs ?? []).length === 0 && <p className="m">{t.empty}</p>}
+      </section>
     </>
   );
 }
