@@ -1,17 +1,22 @@
 import Link from "next/link";
-import type { Locale } from "@click26/shared";
+import { getCopy, type Locale } from "@click26/shared";
 import { LangMenu } from "./LangMenu";
-import { logoSrc } from "./logo";
+import { ThemeToggle } from "./ThemeToggle";
+import { BrandLogo } from "./logo";
 
-/** Fixed top bar shared by the job pages. Logo (links to home) at the start, language button at the end (right in Arabic, left in French). */
+/** Fixed top bar shared by the job pages. Logo at the start, theme switch and language button at the end. */
 export function TopBar({ locale, hrefFor }: { locale: Locale; hrefFor: (l: Locale) => string }) {
+  const t = getCopy(locale);
   return (
     <header className="topbar-fixed">
       <div className="topbar-inner" dir={locale === "ar" ? "rtl" : "ltr"}>
         <Link href={`/${locale}`} className="hero-logo" aria-label="Click26">
-          <img src={logoSrc(locale, "light")} alt="Click26" />
+          <BrandLogo locale={locale} />
         </Link>
-        <LangMenu current={locale} hrefFor={hrefFor} />
+        <div className="top-actions">
+          <ThemeToggle label={t.themeLabel} />
+          <LangMenu current={locale} hrefFor={hrefFor} />
+        </div>
       </div>
     </header>
   );

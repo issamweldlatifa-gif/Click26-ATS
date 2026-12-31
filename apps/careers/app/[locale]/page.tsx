@@ -3,8 +3,9 @@ import { notFound } from "next/navigation";
 import { createPublicClient, getHeroSettings } from "@click26/db";
 import { getCopy, isLocale, type Locale } from "@click26/shared";
 import { LangMenu } from "../../components/LangMenu";
+import { ThemeToggle } from "../../components/ThemeToggle";
 import { ChevronsArrow } from "../../components/TopBar";
-import { logoSrc } from "../../components/logo";
+import { BrandLogo } from "../../components/logo";
 
 export const dynamic = "force-dynamic";
 
@@ -32,9 +33,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     <section className="hero-screen" style={{ backgroundImage: `url("${heroImage}")` }}>
       <header className="hero-top">
         <Link href={`/${typed}`} className="hero-logo" aria-label="Click26">
-          <img src={logoSrc(typed, "light")} alt="Click26" />
+          <BrandLogo locale={typed} />
         </Link>
-        <LangMenu current={typed} hrefFor={(l) => `/${l}`} />
+        <div className="top-actions">
+          <ThemeToggle label={t.themeLabel} />
+          <LangMenu current={typed} hrefFor={(l) => `/${l}`} />
+        </div>
       </header>
 
       <div className="hero-foot">
