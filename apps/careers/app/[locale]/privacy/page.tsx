@@ -4,7 +4,7 @@ import { getCopy, isLocale, type Locale } from "@click26/shared";
 import { SiteFooter } from "../../../components/SiteFooter";
 import { TopBar } from "../../../components/TopBar";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 86400; // static text, cached one day
 
 export default async function PrivacyPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

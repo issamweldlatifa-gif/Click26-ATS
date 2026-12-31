@@ -144,7 +144,7 @@ export function ApplyForm({
   return (
     <form className="apply-form" onSubmit={onSubmit} noValidate>
       {/* Honeypot: hidden from people, filled by bots. */}
-      <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: -9999 }} />
+      <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="visually-hidden" />
 
       {errorCount > 0 && (
         <p className="err-summary" role="alert">

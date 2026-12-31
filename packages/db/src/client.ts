@@ -14,6 +14,18 @@ export function createPublicClient(): SupabaseClient {
   return createClient(url, key);
 }
 
+/**
+ * Anonymous client for server rendering. GET requests are cached by Next.js for `seconds`,
+ * so a visit does not query Supabase again until the cache expires. Publishing a job or
+ * changing the hero shows up within that many seconds.
+ */
+export function createCachedPublicClient(seconds: number): SupabaseClient {
+  const { url, key } = publicEnv();
+  const cachedFetch: typeof fetch = (input, init) =>
+    fetch(input, { ...init, next: { revalidate: seconds } } as RequestInit);
+  return createClient(url, key, { global: { fetch: cachedFetch } });
+}
+
 /** Browser client that keeps the staff session in cookies. */
 export function createBrowserSupabase(): SupabaseClient {
   const { url, key } = publicEnv();

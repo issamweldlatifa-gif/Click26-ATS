@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { createPublicClient, getPublishedJobBySlug } from "@click26/db";
+import { createCachedPublicClient, getPublishedJobBySlug } from "@click26/db";
 import { getCopy, isLocale, type Locale } from "@click26/shared";
 import { SiteFooter } from "../../../../components/SiteFooter";
 import { TopBar, ChevronsArrow } from "../../../../components/TopBar";
 
-export const dynamic = "force-dynamic";
+// Cached for 60s: repeat visits are served from the cache instead of re-reading Supabase.
+export const revalidate = 60;
 
 /** Job details: plain text on a white page, no cards. The yellow button opens the application form. */
 export default async function JobDetailPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
@@ -16,7 +17,7 @@ export default async function JobDetailPage({ params }: { params: Promise<{ loca
 
   let job: Awaited<ReturnType<typeof getPublishedJobBySlug>> = null;
   try {
-    job = await getPublishedJobBySlug(createPublicClient(), slug);
+    job = await getPublishedJobBySlug(createCachedPublicClient(60), slug);
   } catch (err) {
     console.error("Careers: Supabase unavailable", err);
     return (

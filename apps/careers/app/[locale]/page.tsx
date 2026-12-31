@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { createPublicClient, getHeroSettings } from "@click26/db";
+import { createCachedPublicClient, getHeroSettings } from "@click26/db";
 import { getCopy, isLocale, type Locale } from "@click26/shared";
 import { LangMenu } from "../../components/LangMenu";
 import { ThemeToggle } from "../../components/ThemeToggle";
 import { ChevronsArrow } from "../../components/TopBar";
 import { BrandLogo } from "../../components/logo";
 
-export const dynamic = "force-dynamic";
+// Cached for 60s: repeat visits are served from the cache instead of re-reading Supabase.
+export const revalidate = 60;
 
 /** Full-screen landing hero (approved reference). The CTA opens the job list page. */
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
@@ -19,7 +20,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   let hero: { title?: string; subtitle?: string; title_fr?: string; subtitle_fr?: string; image_url?: string } = {};
   try {
-    hero = await getHeroSettings(createPublicClient());
+    hero = await getHeroSettings(createCachedPublicClient(60));
   } catch (err) {
     console.error("Careers: Supabase unavailable", err);
   }

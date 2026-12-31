@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { createPublicClient, listPublishedJobs, type PublicJob } from "@click26/db";
+import { createCachedPublicClient, listPublishedJobs, type PublicJob } from "@click26/db";
 import { getCopy, isLocale, type Locale } from "@click26/shared";
 import { SiteFooter } from "../../../components/SiteFooter";
 import { TopBar, ChevronsArrow } from "../../../components/TopBar";
 
-export const dynamic = "force-dynamic";
+// Cached for 60s: repeat visits are served from the cache instead of re-reading Supabase.
+export const revalidate = 60;
 
 export default async function JobsPage({
   params,
@@ -23,7 +24,7 @@ export default async function JobsPage({
   let jobs: PublicJob[] = [];
   let unavailable = false;
   try {
-    jobs = await listPublishedJobs(createPublicClient());
+    jobs = await listPublishedJobs(createCachedPublicClient(60));
   } catch (err) {
     console.error("Careers: Supabase unavailable", err);
     unavailable = true;

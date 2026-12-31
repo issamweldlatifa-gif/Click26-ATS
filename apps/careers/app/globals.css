@@ -223,6 +223,14 @@ h1, h2, h3 { color: var(--ink); }
 .success-card h2 { color: var(--success); font-size: 22px; margin: 0 0 10px; }
 .success-card p { color: var(--ink-2); margin: 0; }
 
+/* ---------- Loading indicator ---------- */
+.page-loader { min-height: 70vh; display: grid; place-items: center; }
+.spinner { width: 36px; height: 36px; border-radius: 50%; border: 3px solid var(--line-strong); border-top-color: var(--blue); animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.4s; } }
+/* Immediate press feedback on buttons and links */
+.btn-blue:active, .btn-yellow:active, .hero-cta:active, .pill:active { transform: scale(.98); }
+
 /* ---------- Phone and tablet ---------- */
 @media (max-width: 760px) {
   .container { padding: 0 16px; }
