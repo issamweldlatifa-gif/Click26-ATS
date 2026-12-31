@@ -8,9 +8,12 @@
    ===================================================================== */
 
 :root {
-  --ink: #0f172a;
+  --ink: #111827;
+  --charcoal: #111827;
+  --accent: #0088ff;
+  --emerald: #059669;
   --ink-2: #334155;
-  --paper: #f5f7fb;
+  --paper: #f8fafc;
   --surface: #ffffff;
   --muted: #64748b;
   --line: #e2e8f0;
@@ -62,8 +65,8 @@ img { max-width: 100%; }
 }
 .nav a .lbl { flex: 1; min-width: 0; }
 .nav a:hover { background: #f1f5f9; }
-.nav a[aria-current="page"], .nav a.active { background: var(--blue); color: #fff; font-weight: 600; }
-.nav a[aria-current="page"] .count, .nav a.active .count { background: #fff; color: var(--blue); }
+.nav a[aria-current="page"], .nav a.active { background: var(--charcoal); color: #fff; font-weight: 600; }
+.nav a[aria-current="page"] .count, .nav a.active .count { background: #fff; color: var(--charcoal); }
 .count { background: var(--blue-soft); color: var(--blue); font-size: 12px; font-weight: 700; padding: 1px 9px; border-radius: 999px; min-width: 28px; text-align: center; }
 .sidebar-foot { margin-top: auto; display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--line); padding-top: 16px; }
 .sidebar-foot .person small { color: var(--muted); }
@@ -95,8 +98,8 @@ img { max-width: 100%; }
 }
 .btn:hover { border-color: #94a3b8; }
 .btn:focus-visible, .nav a:focus-visible, .burger:focus-visible, .logout:focus-visible { outline: 3px solid var(--blue-line); outline-offset: 2px; }
-.btn-primary { background: var(--blue); color: #fff; border-color: var(--blue); }
-.btn-primary:hover { background: var(--blue-deep); border-color: var(--blue-deep); }
+.btn-primary { background: var(--charcoal); color: #fff; border-color: var(--charcoal); }
+.btn-primary:hover { background: #1f2937; border-color: #1f2937; }
 .btn-soft { color: var(--blue-deep); background: var(--blue-soft); border-color: var(--blue-line); }
 .btn-soft:hover { background: #e0ecff; }
 .btn-danger { color: var(--bad); }
@@ -125,15 +128,12 @@ img { max-width: 100%; }
 
 /* ---------- Stats ---------- */
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
-.stat { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
 .stat b { font-size: 30px; line-height: 1.1; }
 .stat small { font-size: 12px; color: var(--muted); }
 .stat-label { color: var(--ink-2); font-weight: 600; font-size: 13px; }
-.stat-ico { position: absolute; top: 16px; inset-inline-end: 16px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: #fff; }
-.stat-ico.blue { background: var(--blue); }
-.stat-ico.green { background: var(--ok); }
-.stat-ico.amber { background: #d97706; }
-.stat-ico.red { background: #dc2626; }
+.stat-ico { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: #f1f5f9; color: var(--charcoal); }
+.stat-ico .ico { width: 18px; height: 18px; }
 .up { color: var(--ok) !important; }
 .blue { color: var(--blue) !important; }
 .amber-text { color: var(--warn); }
@@ -172,7 +172,8 @@ tr:last-child td { border-bottom: 0; }
 .ref { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 12.5px; color: var(--muted); }
 .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #f1f5f9; color: var(--muted); }
 .badge.review, .badge.blue { background: #e0ecff; color: #1d4ed8; }
-.badge.interview, .badge.green { background: var(--ok-soft); color: var(--ok); }
+.badge.interview { background: #fef3c7; color: #92400e; }
+.badge.green { background: var(--ok-soft); color: var(--ok); }
 .badge.hired, .badge.violet { background: var(--violet-soft); color: var(--violet); }
 .badge.rejected, .badge.red { background: var(--bad-soft); color: var(--bad); }
 .badge.warn, .badge.amber { background: var(--warn-soft); color: var(--warn); }
@@ -310,3 +311,48 @@ textarea { resize: vertical; min-height: 110px; }
 .spinner { width: 18px; height: 18px; border: 2px solid var(--line); border-top-color: var(--blue); border-radius: 50%; animation: spin .7s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.4s; } .sidebar { transition: none; } }
+
+/* ---------- Dashboard header and KPI cards ---------- */
+.role-badge { display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 999px; background: #f1f5f9; color: var(--ink-2); font-size: 12px; font-weight: 600; }
+.stat b { font-variant-numeric: tabular-nums; }
+
+/* ---------- Candidate page: sticky header, tabs, quick bar ---------- */
+.cand-head { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--paper); padding: 10px 0 12px; }
+.cand-id { display: flex; gap: 12px; align-items: center; min-width: 0; }
+.cand-avatar { width: 46px; height: 46px; font-size: 15px; }
+.cand-title { min-width: 0; }
+.cand-title h1 { margin: 0; font-size: 19px; overflow-wrap: anywhere; }
+.cand-title p { margin: 2px 0 0; color: var(--muted); font-size: 13px; display: flex; gap: 10px; flex-wrap: wrap; }
+.cand-tools { display: flex; gap: 8px; align-items: center; }
+.status-pill { font-size: 13px; padding: 6px 12px; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin: 6px 0 20px; overflow-x: auto; }
+.tab { display: inline-flex; align-items: center; min-height: var(--touch); padding: 0 14px; color: var(--muted); font-weight: 600; white-space: nowrap; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tab:hover { color: var(--ink); }
+.tab[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+.btn-block { width: 100%; }
+.next-interview { display: flex; flex-direction: column; gap: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.rate-group { border: 0; padding: 0; margin: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+.rate-opt { position: relative; display: inline-flex; flex-direction: row; align-items: center; gap: 6px; min-height: var(--touch); padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); cursor: pointer; font-weight: 600; color: var(--ink); }
+.rate-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.rate-opt > span[aria-hidden="true"]:first-of-type { color: #f59e0b; letter-spacing: 1px; }
+.rate-opt:has(input:checked) { background: var(--charcoal); border-color: var(--charcoal); color: #fff; }
+.rate-opt:has(input:checked) > span[aria-hidden="true"]:first-of-type { color: #fbbf24; }
+.rate-opt:has(input:focus-visible) { outline: 3px solid var(--blue-line); outline-offset: 2px; }
+.quick-bar { display: none; }
+@media (max-width: 900px) {
+  .cand-head { top: 62px; }
+  .no-mobile { display: none; }
+  .content:has(.quick-bar) { padding-bottom: 104px; }
+  .quick-bar {
+    position: fixed; inset-inline: 0; bottom: 0; z-index: 35; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line);
+  }
+  .quick { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 10px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font-weight: 700; font-size: 14px; white-space: nowrap; }
+  .quick-call { background: var(--charcoal); border-color: var(--charcoal); color: #fff; }
+  .quick-wa { color: var(--emerald); border-color: #6ee7b7; background: #ecfdf5; }
+}
+@media (max-width: 640px) {
+  .cand-title h1 { font-size: 17px; }
+  .cand-avatar { width: 40px; height: 40px; font-size: 13px; }
+}

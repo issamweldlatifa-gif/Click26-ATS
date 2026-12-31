@@ -2,7 +2,7 @@ import Link from "next/link";
 import { requireStaff } from "../../lib/session";
 import { getAdminLocale } from "../../lib/locale";
 import { dictFor, fill } from "../../lib/i18n";
-import { STATUS_CLASS, statusLabel } from "../../lib/labels";
+import { STATUS_CLASS, roleLabel, statusLabel } from "../../lib/labels";
 import { PageHeader, formatDate, formatDateTime, initials } from "../../lib/ui";
 import { telHref, mailto } from "../../lib/contact";
 import type { ApplicationStatus } from "@click26/shared";
@@ -31,7 +31,9 @@ export default async function Dashboard() {
   const locale = await getAdminLocale();
   const d = dictFor(locale);
   const t = d.dash;
-  const { supabase, name, role } = await requireStaff();
+  const { supabase, name, fullName, role } = await requireStaff();
+  // Greet with the first name only. The e-mail address is never shown in the greeting.
+  const firstName = (fullName ?? "").trim().split(/\s+/)[0] ?? "";
   const weekAgo = new Date(Date.now() - 7 * 24 * 3600 * 1000).toISOString();
   const dayAgo = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
   const now = new Date().toISOString();
@@ -64,8 +66,8 @@ export default async function Dashboard() {
   return (
     <>
       <PageHeader
-        title={t.title}
-        subtitle={fill(t.greet, { name: name || "" })}
+        title={firstName ? fill(t.hello, { name: firstName }) : t.helloAnon}
+        subtitle={<span className="role-badge">{roleLabel(locale, role ?? "")} • {t.city}</span>}
         actions={
           <span className="avatar head-avatar" aria-label={name}>{initials(name || "?")}</span>
         }

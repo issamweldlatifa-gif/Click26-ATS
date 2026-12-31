@@ -10,7 +10,7 @@ export function stars(score: number) {
   return "★".repeat(n) + "☆".repeat(5 - n);
 }
 
-export function PageHeader({ title, subtitle, actions }: { title: string; subtitle?: string; actions?: ReactNode }) {
+export function PageHeader({ title, subtitle, actions }: { title: string; subtitle?: ReactNode; actions?: ReactNode }) {
   return (
     <header className="header">
       <div>

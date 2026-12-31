@@ -28,6 +28,7 @@ export async function requireStaff() {
     supabase,
     role: isStaff ? role : null,
     canEdit: role === "admin" || role === "recruiter",
+    fullName: profile?.full_name ?? "",
     name: profile?.full_name || profile?.email || user.email || "",
   };
 }
