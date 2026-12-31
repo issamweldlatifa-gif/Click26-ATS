@@ -36,6 +36,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <div className="hero-foot">
         <h1>{heroTitle}</h1>
         <p>{heroSubtitle}</p>
+        <p className="hero-desc">{t.heroDescription}</p>
         <Link className="hero-cta" href={`/${typed}/jobs`}>
           <span>{t.heroCta}</span>
           <svg className="hero-cta-arrow" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
