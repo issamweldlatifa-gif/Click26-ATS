@@ -97,7 +97,8 @@ export function ApplyForm({
       if (error) throw error;
       setReference(String(data));
     } catch (err) {
-      const msg = err instanceof Error ? err.message : "";
+      // Supabase errors are plain objects (PostgrestError), not Error instances.
+      const msg = err instanceof Error ? err.message : String((err as { message?: string })?.message ?? "");
       if (msg === "UPLOAD_FAILED") setFormError(copy.errors.uploadFailed);
       else if (msg.includes("RATE_LIMITED")) setFormError(copy.errors.rateLimited);
       else if (msg.includes("JOB_NOT_PUBLISHED")) setFormError(copy.errors.notPublished);
