@@ -3,20 +3,24 @@ import { APPLICATION_STATUSES, type ApplicationStatus } from "@click26/shared";
 import { requireStaff } from "../../../lib/session";
 import { getAdminLocale } from "../../../lib/locale";
 import { dictFor, fill } from "../../../lib/i18n";
-import { GOVERNORATES, STATUS_CLASS, answerLabel, statusLabel } from "../../../lib/labels";
-import { PageHeader, cleanSearch, formatDate, initials, stars } from "../../../lib/ui";
+import { STATUS_CLASS, answerLabel, statusLabel } from "../../../lib/labels";
+import { applyFilters, parseFilters } from "../../../lib/applications-query";
+import { PageHeader, formatDate, initials, stars } from "../../../lib/ui";
+import { telHref } from "../../../lib/contact";
+import { FilterBar } from "../../../components/FilterBar";
 
 export const dynamic = "force-dynamic";
 
 const PAGE_SIZE = 20;
 
-type SearchParams = { q?: string; job?: string; status?: string; wilaya?: string; page?: string };
+type SearchParams = Record<string, string | undefined> & { page?: string };
 
 type Row = {
   id: string;
   reference: string | null;
   full_name: string;
   phone: string | null;
+  email: string | null;
   status: ApplicationStatus;
   score: number;
   created_at: string;
@@ -30,24 +34,20 @@ export default async function ApplicationsPage({ searchParams }: { searchParams:
   const d = dictFor(locale);
   const t = d.apps;
   const sp = await searchParams;
-  const q = cleanSearch(sp.q ?? "");
-  const job = sp.job ?? "";
-  const status = sp.status ?? "";
-  const wilaya = (GOVERNORATES as readonly string[]).includes(sp.wilaya ?? "") ? (sp.wilaya as string) : "";
+  const filters = parseFilters(sp);
   const page = Math.max(1, Number.parseInt(sp.page ?? "1", 10) || 1);
   const from = (page - 1) * PAGE_SIZE;
 
   const { supabase, canEdit } = await requireStaff();
 
-  let query = supabase
-    .from("applications")
-    .select("id, reference, full_name, phone, status, score, created_at, answers, cv_path, job:jobs(id, title)", { count: "exact" })
-    .order("created_at", { ascending: false })
-    .range(from, from + PAGE_SIZE - 1);
-  if (status && (APPLICATION_STATUSES as readonly string[]).includes(status)) query = query.eq("status", status);
-  if (job) query = query.eq("job_id", job);
-  if (wilaya) query = query.ilike("answers->>residence", `%${wilaya}%`);
-  if (q) query = query.or(`full_name.ilike.%${q}%,email.ilike.%${q}%,reference.ilike.%${q}%,phone.ilike.%${q}%`);
+  const query = applyFilters(
+    supabase
+      .from("applications")
+      .select("id, reference, full_name, phone, email, status, score, created_at, answers, cv_path, job:jobs(id, title)", { count: "exact" })
+      .order("created_at", { ascending: false })
+      .range(from, from + PAGE_SIZE - 1),
+    filters,
+  );
 
   const [{ data, count, error }, jobs] = await Promise.all([query, supabase.from("jobs").select("id, title").order("title")]);
 
@@ -68,7 +68,7 @@ export default async function ApplicationsPage({ searchParams }: { searchParams:
 
   const qs = (overrides: Record<string, string | number>) => {
     const p = new URLSearchParams();
-    const base: Record<string, string | number> = { q, job, status, wilaya, ...overrides };
+    const base: Record<string, string | number> = { ...filters, ...overrides };
     for (const [k, v] of Object.entries(base)) {
       if (v === "" || (k === "page" && v === 1)) continue;
       p.set(k, String(v));
@@ -76,30 +76,22 @@ export default async function ApplicationsPage({ searchParams }: { searchParams:
     const s = p.toString();
     return s ? `/applications?${s}` : "/applications";
   };
+  const exportHref = `/api/export/applications?${new URLSearchParams({ ...filters, lang: locale }).toString()}`;
 
   return (
     <>
-      <PageHeader title={t.title} subtitle={t.subtitle} />
+      <PageHeader
+        title={t.title}
+        subtitle={t.subtitle}
+        actions={<a className="btn" href={exportHref}>{d.actions.exportCsv}</a>}
+      />
 
-      <div className="toolbar">
-        <form method="get" action="/applications">
-          <input type="search" name="q" defaultValue={q} placeholder={t.search} aria-label={t.search} />
-          <select name="job" defaultValue={job} aria-label={t.allJobs}>
-            <option value="">{t.allJobs}</option>
-            {(jobs.data ?? []).map((j) => <option key={j.id} value={j.id}>{j.title}</option>)}
-          </select>
-          <select name="wilaya" defaultValue={wilaya} aria-label={t.allRegions}>
-            <option value="">{t.allRegions}</option>
-            {GOVERNORATES.map((g) => <option key={g} value={g}>{g}</option>)}
-          </select>
-          <select name="status" defaultValue={status} aria-label={t.allStatuses}>
-            <option value="">{t.allStatuses}</option>
-            {APPLICATION_STATUSES.map((s) => <option key={s} value={s}>{statusLabel(locale, s)}</option>)}
-          </select>
-          <button className="btn btn-primary" type="submit">{t.apply}</button>
-          {(q || job || status || wilaya) && <Link className="btn" href="/applications">{t.reset}</Link>}
-        </form>
-      </div>
+      <FilterBar
+        d={d}
+        filters={filters}
+        jobs={(jobs.data ?? []) as { id: string; title: string }[]}
+        statuses={APPLICATION_STATUSES.map((s) => ({ value: s, label: statusLabel(locale, s) }))}
+      />
 
       {error && <p className="err">{fill(t.loadError, { msg: error.message })}</p>}
 
@@ -130,8 +122,9 @@ export default async function ApplicationsPage({ searchParams }: { searchParams:
                       <div className="person">
                         <span className="avatar">{initials(a.full_name)}</span>
                         <div>
-                          <b>{a.full_name}</b>
-                          <small className="ltr">{a.phone || "—"}</small>
+                          <Link className="name-link" href={`/applications/${a.id}`}><b>{a.full_name}</b></Link>
+                          {a.phone ? <a className="ltr small-link" href={telHref(a.phone)} dir="ltr">{a.phone}</a> : <small className="ltr">—</small>}
+                          {a.email && <a className="ltr small-link" href={`mailto:${a.email}`} dir="ltr">{a.email}</a>}
                         </div>
                       </div>
                     </td>
@@ -142,7 +135,7 @@ export default async function ApplicationsPage({ searchParams }: { searchParams:
                     <td data-label={t.colStatus}><span className={`badge ${STATUS_CLASS[a.status]}`}>{statusLabel(locale, a.status)}</span></td>
                     <td data-label={t.colDate}>{formatDate(a.created_at, locale)}</td>
                     <td className="cell-actions">
-                      <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                      <div className="row-actions">
                         <Link className="btn btn-sm" href={`/applications/${a.id}`}>{t.viewFile}</Link>
                         {cv && <a className="btn btn-sm btn-soft" href={cv} target="_blank" rel="noreferrer">{t.cv}</a>}
                         {canEdit && <Link className="btn btn-sm" href={`/applications/${a.id}#interview`}>{t.schedule}</Link>}

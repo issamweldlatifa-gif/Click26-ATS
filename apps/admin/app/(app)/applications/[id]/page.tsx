@@ -12,6 +12,9 @@ import { dictFor } from "../../../../lib/i18n";
 import { STATUS_CLASS, answerLabel, interviewStatusLabel, statusLabel } from "../../../../lib/labels";
 import { PageHeader, formatDate, formatDateTime, initials, stars } from "../../../../lib/ui";
 import { scheduleInterview, updateScore, updateStatus } from "./actions";
+import { ContactActions } from "../../../../components/ContactActions";
+import { PrintButton } from "../../../../components/PrintButton";
+import { telHref } from "../../../../lib/contact";
 
 export const dynamic = "force-dynamic";
 
@@ -48,6 +51,7 @@ export default async function ApplicationPage({ params }: { params: Promise<{ id
       .filter((q) => answers[q.id] !== undefined)
       .map((q) => ({ label: q.label, value: String(answers[q.id]) })),
   ];
+  const upcoming = (interviews ?? []).find((i) => i.status === "scheduled" && new Date(i.scheduled_at) > new Date()) ?? null;
   const status = app.status as ApplicationStatus;
   const jobTitle = (app.job as { title?: string } | null)?.title ?? "";
 
@@ -57,7 +61,12 @@ export default async function ApplicationPage({ params }: { params: Promise<{ id
       <PageHeader
         title={app.full_name}
         subtitle={`${app.reference ?? ""} · ${jobTitle} · ${formatDate(app.created_at, locale)}`}
-        actions={<span className={`badge ${STATUS_CLASS[status]}`}>{statusLabel(locale, status)}</span>}
+        actions={
+          <>
+            <span className={`badge ${STATUS_CLASS[status]}`}>{statusLabel(locale, status)}</span>
+            <PrintButton label={d.actions.print} />
+          </>
+        }
       />
 
       <div className="two-col">
@@ -69,8 +78,19 @@ export default async function ApplicationPage({ params }: { params: Promise<{ id
               <small className="muted ltr">{app.email}</small>
             </div>
           </div>
+          <ContactActions
+            d={d}
+            locale={locale}
+            name={app.full_name}
+            email={app.email}
+            phone={app.phone}
+            jobTitle={jobTitle}
+            reference={app.reference}
+            interviewDate={upcoming ? formatDateTime(upcoming.scheduled_at, locale) : undefined}
+            interviewPlace={upcoming?.location || undefined}
+          />
           <dl className="kv">
-            <div className="kv-row"><dt>{t.phone}</dt><dd className="ltr">{app.phone || "—"}</dd></div>
+            <div className="kv-row"><dt>{t.phone}</dt><dd className="ltr">{app.phone ? <a href={telHref(app.phone)}>{app.phone}</a> : "—"}</dd></div>
             <div className="kv-row"><dt>{t.rating}</dt><dd><span className="stars">{stars(app.score)}</span> {fillOutOf(d.apps.outOf, app.score)}</dd></div>
           </dl>
 

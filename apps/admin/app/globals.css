@@ -199,3 +199,32 @@ textarea { resize: vertical; }
 .inline-form { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 .inline { display: inline-flex; align-items: center; gap: 6px; width: auto; }
 @media (max-width: 640px) { .header-actions { width: 100%; } .actions-bar .btn { flex: 1; } }
+
+/* ---------- Contact, filters, loading, print ---------- */
+.filter-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+.filter-bar input[type="search"] { flex: 1 1 220px; min-width: 0; }
+.filter-bar select { width: auto; }
+.filter-bar[aria-busy="true"] { opacity: .7; }
+.row-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+.row-actions:first-child { margin-top: 0; }
+.small-link { display: block; color: var(--blue-deep); font-size: 12px; }
+.name-link:hover b { text-decoration: underline; }
+.contact-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.contact-actions.compact { gap: 6px; }
+.mail-box { display: inline-flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.mail-box select { width: auto; padding: 6px 10px; font-size: 13px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; border: 1px solid var(--line); background: #fff; white-space: nowrap; }
+.chip:hover { border-color: var(--blue); color: var(--blue-deep); }
+.chip-phone { color: var(--ink); }
+.chip-wa { color: #15803d; border-color: #bbf7d0; background: #f0fdf4; }
+.chip-mail { color: var(--blue-deep); border-color: #bfdbfe; background: var(--blue-soft); }
+.page-loading { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 60px 0; color: var(--muted); }
+.spinner { width: 18px; height: 18px; border: 2px solid var(--line); border-top-color: var(--blue); border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media print {
+  .sidebar, .no-print, .toolbar, .filter-bar, .pager, .footer, .cell-actions, .header-actions { display: none !important; }
+  .shell { display: block; }
+  .content { padding: 0; }
+  body, html { background: #fff; }
+  .card { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+}
