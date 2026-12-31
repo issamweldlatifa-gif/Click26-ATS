@@ -16,11 +16,11 @@ export function TopBar({ locale, hrefFor }: { locale: Locale; hrefFor: (l: Local
   );
 }
 
-/** Yellow arrow: points forward in the reading direction (left in Arabic, right in French). */
-export function ForwardArrow() {
+/** Triple chevron from the approved reference. Points forward in the reading direction (flipped in Arabic). */
+export function ChevronsArrow() {
   return (
-    <svg className="hero-cta-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M5 12h14M13 6l6 6-6 6" />
+    <svg className="chevrons-arrow" viewBox="0 0 32 20" aria-hidden="true">
+      <path fill="currentColor" d="M0 0h6l8 10-8 10H0l8-10zM9 0h6l8 10-8 10H9l8-10zM18 0h6l8 10-8 10h-6l8-10z" />
     </svg>
   );
 }

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { createPublicClient, getPublishedJobBySlug } from "@click26/db";
 import { getCopy, isLocale, type Locale } from "@click26/shared";
 import { SiteFooter } from "../../../../components/SiteFooter";
-import { TopBar, ForwardArrow } from "../../../../components/TopBar";
+import { TopBar, ChevronsArrow } from "../../../../components/TopBar";
 
 export const dynamic = "force-dynamic";
 
@@ -51,7 +51,7 @@ export default async function JobDetailPage({ params }: { params: Promise<{ loca
 
           <Link className="btn-yellow" href={`/${typed}/jobs/${slug}/apply`}>
             <span>{t.fillForm}</span>
-            <ForwardArrow />
+            <ChevronsArrow />
           </Link>
         </article>
       </main>
