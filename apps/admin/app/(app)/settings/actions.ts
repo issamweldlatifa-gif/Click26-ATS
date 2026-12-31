@@ -32,3 +32,23 @@ export async function saveHero(formData: FormData) {
   if (error) throw new Error(error.message);
   revalidatePath("/settings");
 }
+
+const ROLES = ["admin", "recruiter", "viewer"] as const;
+
+/** Admin only. RLS ("admin update profiles") enforces this too; the check here gives a clear error. */
+export async function setStaffRole(formData: FormData) {
+  const { supabase, role } = await requireStaff();
+  if (role !== "admin") throw new Error("FORBIDDEN");
+
+  const id = String(formData.get("id") ?? "");
+  const next = String(formData.get("role") ?? "");
+  if (!(ROLES as readonly string[]).includes(next)) throw new Error("INVALID_ROLE");
+
+  const { data: { user } } = await supabase.auth.getUser();
+  // Prevents an admin from locking themselves out or removing their own rights by accident.
+  if (user?.id === id) throw new Error("CANNOT_CHANGE_OWN_ROLE");
+
+  const { error } = await supabase.from("profiles").update({ role: next }).eq("id", id);
+  if (error) throw new Error(error.message);
+  revalidatePath("/settings");
+}

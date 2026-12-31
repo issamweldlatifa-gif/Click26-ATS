@@ -44,16 +44,11 @@ export default async function Home({
           <Link href={`/${typed}`} className="logo-chip">
             <img src="/logo.jpg" alt="Click26" />
           </Link>
-          <nav className="nav" aria-label="main">
-            <Link href={`/${typed}`}>{t.nav.home}</Link>
-            <Link href="#">{t.nav.about}</Link>
-            <Link href="#">{t.nav.points}</Link>
-            <Link href="#jobs" aria-current="page">{t.nav.jobs}</Link>
+          {/* Only links with a real destination. About, pickup points, contact and tracking pages are not built yet. */}
+          <nav className="nav" aria-label={t.nav.home}>
+            <Link href={`/${typed}`} aria-current={!dept ? "page" : undefined}>{t.nav.home}</Link>
+            <Link href={`/${typed}#jobs`}>{t.nav.jobs}</Link>
           </nav>
-          <div className="actions">
-            <Link className="btn btn-ghost" href="#">{t.contact}</Link>
-            <Link className="btn btn-primary" href="#">{t.track}</Link>
-          </div>
         </div>
 
         <div className="container hero-body">

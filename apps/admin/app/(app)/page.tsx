@@ -1,122 +1,106 @@
 import Link from "next/link";
 import { requireStaff } from "../../lib/session";
 import { STATUS_CLASS, STATUS_LABELS } from "../../lib/labels";
-import { APPLICATION_STATUSES, type ApplicationStatus } from "@click26/shared";
-
-type SearchParams = { q?: string; job?: string; status?: string };
+import { PageHeader, formatDate, formatDateTime, initials, stars } from "../../lib/ui";
+import type { ApplicationStatus } from "@click26/shared";
 
 export const dynamic = "force-dynamic";
 
-function stars(n: number) {
-  return "★".repeat(n) + "☆".repeat(Math.max(0, 5 - n));
-}
+export default async function Dashboard() {
+  const { supabase, name, role } = await requireStaff();
+  const weekAgo = new Date(Date.now() - 7 * 24 * 3600 * 1000).toISOString();
+  const now = new Date().toISOString();
 
-export default async function Dashboard({ searchParams }: { searchParams: Promise<SearchParams> }) {
-  const { q = "", job = "", status = "" } = await searchParams;
-  const { supabase } = await requireStaff();
-  const search = q.replace(/[,()*%]/g, "").trim();
-
-  let query = supabase
-    .from("applications")
-    .select("id, reference, full_name, email, phone, status, score, created_at, job:jobs(id, title, location)")
-    .order("created_at", { ascending: false })
-    .limit(100);
-  if (status) query = query.eq("status", status);
-  if (job) query = query.eq("job_id", job);
-  if (search) query = query.or(`full_name.ilike.%${search}%,email.ilike.%${search}%,reference.ilike.%${search}%`);
-
-  const [{ data: rows, error }, total, fresh, interview, hired, jobs] = await Promise.all([
-    query,
-    supabase.from("applications").select("id", { count: "exact", head: true }),
-    supabase.from("applications").select("id", { count: "exact", head: true }).eq("status", "new"),
-    supabase.from("applications").select("id", { count: "exact", head: true }).in("status", ["shortlisted", "interview"]),
-    supabase.from("applications").select("id", { count: "exact", head: true }).eq("status", "hired"),
-    supabase.from("jobs").select("id, title").order("title"),
+  const [total, thisWeek, pending, shortlisted, hired, scheduled, upcoming, recent] = await Promise.all([
+    supabase.from("applications").select("id", { count: "exact", head: true }).then((r) => r.count ?? 0),
+    supabase.from("applications").select("id", { count: "exact", head: true }).gte("created_at", weekAgo).then((r) => r.count ?? 0),
+    supabase.from("applications").select("id", { count: "exact", head: true }).in("status", ["new", "screening"]).then((r) => r.count ?? 0),
+    supabase.from("applications").select("id", { count: "exact", head: true }).in("status", ["shortlisted", "interview"]).then((r) => r.count ?? 0),
+    supabase.from("applications").select("id", { count: "exact", head: true }).eq("status", "hired").then((r) => r.count ?? 0),
+    supabase.from("interviews").select("id", { count: "exact", head: true }).eq("status", "scheduled").then((r) => r.count ?? 0),
+    supabase
+      .from("interviews")
+      .select("id, scheduled_at, location, application:applications(id, full_name, job:jobs(title))")
+      .eq("status", "scheduled")
+      .gte("scheduled_at", now)
+      .order("scheduled_at", { ascending: true })
+      .limit(5),
+    supabase
+      .from("applications")
+      .select("id, full_name, status, created_at, job:jobs(title)")
+      .order("created_at", { ascending: false })
+      .limit(6),
   ]);
 
-  type Row = {
-    id: string;
-    reference: string | null;
-    full_name: string;
-    email: string;
-    phone: string | null;
-    status: ApplicationStatus;
-    score: number;
-    created_at: string;
-    job: { id: string; title: string; location: string } | null;
-  };
-  const list = (rows ?? []) as unknown as Row[];
+  type Upcoming = { id: string; scheduled_at: string; location: string | null; application: { id: string; full_name: string; job: { title: string } | null } | null };
+  type Recent = { id: string; full_name: string; status: ApplicationStatus; created_at: string; job: { title: string } | null };
+  const upcomingRows = (upcoming.data ?? []) as unknown as Upcoming[];
+  const recentRows = (recent.data ?? []) as unknown as Recent[];
 
   return (
     <>
-      <header className="header">
-        <div>
-          <h1>طلبات الترشح</h1>
-          <p>متابعة وفرز المترشحين لكل الوظائف المنشورة</p>
-        </div>
-      </header>
-
-      {error && <p className="err">تعذّر تحميل الطلبات: {error.message}</p>}
+      <PageHeader
+        title="لوحة التحكم"
+        subtitle={`مرحباً ${name || ""}، هذه نظرة عامة على التوظيف في المنستير وتونس`}
+      />
 
       <section className="stats">
-        <div className="stat"><span>إجمالي المترشحين</span><b>{total.count ?? 0}</b></div>
-        <div className="stat"><span>طلبات جديدة</span><b>{fresh.count ?? 0}</b><small className="blue">بانتظار الفرز</small></div>
-        <div className="stat"><span>مرشحون للمقابلة</span><b>{interview.count ?? 0}</b></div>
-        <div className="stat"><span>مقبولون نهائياً</span><b>{hired.count ?? 0}</b></div>
+        <div className="stat"><span>إجمالي المترشحين</span><b>{total}</b><small className="up">+{thisWeek} هذا الأسبوع</small></div>
+        <div className="stat"><span>بانتظار المراجعة</span><b>{pending}</b><small className="blue">بانتظار الفرز</small></div>
+        <div className="stat"><span>مرشحون للمقابلة</span><b>{shortlisted}</b><small>{scheduled} مجدولون</small></div>
+        <div className="stat"><span>مقبولون نهائياً</span><b>{hired}</b><small>من كل الوظائف</small></div>
       </section>
 
-      <form className="toolbar" method="get">
-        <input name="q" defaultValue={search} placeholder="بحث بالاسم، البريد، أو الرقم المرجعي..." aria-label="بحث" />
-        <select name="status" defaultValue={status} aria-label="الحالة">
-          <option value="">كل الحالات</option>
-          {APPLICATION_STATUSES.map((s) => (
-            <option key={s} value={s}>{STATUS_LABELS[s]}</option>
-          ))}
-        </select>
-        <select name="job" defaultValue={job} aria-label="الوظيفة">
-          <option value="">كل الوظائف</option>
-          {(jobs.data ?? []).map((j) => (
-            <option key={j.id} value={j.id}>{j.title}</option>
-          ))}
-        </select>
-        <button className="btn" type="submit">تطبيق</button>
-      </form>
+      <div className="two-col">
+        <section className="card">
+          <div className="card-head">
+            <h2>المقابلات القادمة</h2>
+            <Link className="btn btn-sm" href="/interviews">كل المقابلات</Link>
+          </div>
+          {upcomingRows.length === 0 ? (
+            <div className="empty">لا توجد مقابلات مجدولة.</div>
+          ) : (
+            <ul className="timeline list-pad">
+              {upcomingRows.map((i) => (
+                <li key={i.id}>
+                  <b>{i.application?.full_name ?? "—"}</b>
+                  <small className="muted">{formatDateTime(i.scheduled_at)} · {i.location || "بدون مكان"}</small>
+                  <small className="muted">{i.application?.job?.title ?? ""}</small>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
 
-      <div className="card">
-        <table>
-          <thead>
-            <tr>
-              <th>المرجع</th>
-              <th>المترشح</th>
-              <th>الوظيفة</th>
-              <th>التقييم</th>
-              <th>الحالة</th>
-              <th>تاريخ الطلب</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            {list.map((a) => (
-              <tr key={a.id}>
-                <td className="ref">{a.reference}</td>
-                <td>
-                  <b>{a.full_name}</b>
-                  <small className="muted ltr">{a.email}</small>
-                </td>
-                <td>{a.job?.title ?? "—"}</td>
-                <td><span className="stars">{stars(a.score)}</span></td>
-                <td><span className={`badge ${STATUS_CLASS[a.status]}`}>{STATUS_LABELS[a.status]}</span></td>
-                <td>{new Date(a.created_at).toLocaleDateString("ar-TN")}</td>
-                <td><Link className="btn" href={`/applications/${a.id}`}>عرض الملف</Link></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        {list.length === 0 && <div className="empty">لا توجد طلبات مطابقة.</div>}
-        <div className="footer">
-          <span>عرض {list.length} طلب</span>
-        </div>
+        <section className="card">
+          <div className="card-head">
+            <h2>آخر الطلبات</h2>
+            <Link className="btn btn-sm" href="/applications">كل الطلبات</Link>
+          </div>
+          {recentRows.length === 0 ? (
+            <div className="empty">لا توجد طلبات بعد.</div>
+          ) : (
+            <table className="cards-mobile">
+              <tbody>
+                {recentRows.map((a) => (
+                  <tr key={a.id}>
+                    <td className="cell-main">
+                      <div className="person">
+                        <span className="avatar">{initials(a.full_name)}</span>
+                        <div><b>{a.full_name}</b><small>{a.job?.title ?? "—"}</small></div>
+                      </div>
+                    </td>
+                    <td data-label="الحالة"><span className={`badge ${STATUS_CLASS[a.status]}`}>{STATUS_LABELS[a.status]}</span></td>
+                    <td data-label="التاريخ">{formatDate(a.created_at)}</td>
+                    <td className="cell-actions"><Link className="btn btn-sm" href={`/applications/${a.id}`}>عرض</Link></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </section>
       </div>
+      {role === "viewer" && <p className="muted" style={{ marginTop: 16 }}>وضع العرض فقط: دورك لا يسمح بتعديل البيانات.</p>}
     </>
   );
 }

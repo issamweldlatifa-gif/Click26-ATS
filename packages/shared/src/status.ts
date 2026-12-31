@@ -34,3 +34,13 @@ export const STATUS_LABELS_AR: Record<ApplicationStatus, string> = {
   rejected: "مرفوض",
   withdrawn: "منسحب",
 };
+
+/** Mirrors the interviews_status_check constraint in the database. */
+export const INTERVIEW_STATUSES = ["scheduled", "done", "cancelled"] as const;
+export type InterviewStatus = (typeof INTERVIEW_STATUSES)[number];
+
+export const INTERVIEW_STATUS_LABELS_AR: Record<InterviewStatus, string> = {
+  scheduled: "مجدولة",
+  done: "تمت",
+  cancelled: "ملغاة",
+};

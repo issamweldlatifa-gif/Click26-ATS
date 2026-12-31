@@ -25,3 +25,16 @@ export const ANSWER_LABELS: Record<string, string> = {
   hasLicense: "الأهلية القانونية",
   residence: "مكان الإقامة",
 };
+
+/** The 24 governorates of Tunisia, used by the wilaya filter. */
+export const GOVERNORATES = [
+  "تونس", "أريانة", "بن عروس", "منوبة", "نابل", "زغوان", "بنزرت", "باجة", "جندوبة", "الكاف",
+  "سليانة", "سوسة", "المنستير", "المهدية", "صفاقس", "القيروان", "القصرين", "سيدي بوزيد", "قابس",
+  "مدنين", "توزر", "قبلي", "قفصة", "تطاوين",
+] as const;
+
+export const ROLE_LABELS: Record<string, string> = {
+  admin: "مدير النظام",
+  recruiter: "مسيّر التوظيف",
+  viewer: "مشاهدة فقط",
+};

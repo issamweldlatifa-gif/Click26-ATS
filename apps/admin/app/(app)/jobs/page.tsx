@@ -21,7 +21,8 @@ export default async function JobsPage() {
         {canEdit && <Link className="btn btn-primary" href="/jobs/new">+ وظيفة جديدة</Link>}
       </header>
       <div className="card">
-        <table>
+        <div className="table-wrap">
+        <table className="cards-mobile">
           <thead>
             <tr><th>الوظيفة</th><th>القسم</th><th>المكان</th><th>العقد</th><th>الحالة</th><th></th></tr>
           </thead>
@@ -30,17 +31,18 @@ export default async function JobsPage() {
               const dept = (j.department as unknown as { name: string } | null)?.name;
               return (
                 <tr key={j.id}>
-                  <td><b>{j.title}</b><small className="muted ltr">/jobs/{j.slug}</small></td>
-                  <td>{dept ?? "—"}</td>
-                  <td>{j.location}</td>
-                  <td>{j.employment_type}</td>
-                  <td><span className={`badge ${j.status === "published" ? "hired" : "review"}`}>{JOB_STATUS_LABELS[j.status] ?? j.status}</span></td>
-                  <td><Link className="btn" href={`/jobs/${j.id}`}>{canEdit ? "تعديل" : "عرض"}</Link></td>
+                  <td className="cell-main"><b>{j.title}</b><small className="muted ltr">/jobs/{j.slug}</small></td>
+                  <td data-label="القسم">{dept ?? "—"}</td>
+                  <td data-label="المكان">{j.location}</td>
+                  <td data-label="العقد">{j.employment_type}</td>
+                  <td data-label="الحالة"><span className={`badge ${j.status === "published" ? "hired" : "review"}`}>{JOB_STATUS_LABELS[j.status] ?? j.status}</span></td>
+                  <td className="cell-actions"><Link className="btn btn-sm" href={`/jobs/${j.id}`}>{canEdit ? "تعديل" : "عرض"}</Link></td>
                 </tr>
               );
             })}
           </tbody>
         </table>
+        </div>
         {(jobs ?? []).length === 0 && <div className="empty">لا توجد وظائف بعد.</div>}
       </div>
     </>
