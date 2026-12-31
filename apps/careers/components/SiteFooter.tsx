@@ -8,15 +8,15 @@ export function SiteFooter({ locale }: { locale: Locale }) {
   return (
     <footer className="footer">
       <div className="container">
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <img src="/logo-light.png" alt="Click26" className="footer-logo" />
+        <div className="footer-brand">
+          <img src="/logo-dark.png" alt="Click26" className="footer-logo" />
           <span>{t.tagline}</span>
         </div>
-        <div style={{ display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
+        <div className="footer-meta">
           <span>{t.footerCity}</span>
           <span>•</span>
           <span>{t.footerCopy}</span>
-          <Link href={`/${other}`} style={{ marginInlineStart: 12, color: "#111", fontWeight: 600 }}>
+          <Link href={`/${other}`} className="footer-link">
             {getCopy(other).nav.home}
           </Link>
         </div>

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { createPublicClient, getHeroSettings } from "@click26/db";
 import { getCopy, isLocale, type Locale } from "@click26/shared";
 import { LangMenu } from "../../components/LangMenu";
+import { ChevronsArrow } from "../../components/TopBar";
 
 export const dynamic = "force-dynamic";
 
@@ -39,9 +40,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <p className="hero-desc">{t.heroDescription}</p>
         <Link className="hero-cta" href={`/${typed}/jobs`}>
           <span>{t.heroCta}</span>
-          <svg className="hero-cta-arrow" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M5 12h14M13 6l6 6-6 6" />
-          </svg>
+          <ChevronsArrow />
         </Link>
       </div>
     </section>
