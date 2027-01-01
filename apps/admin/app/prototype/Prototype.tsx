@@ -453,7 +453,7 @@ export default function Prototype() {
             <div className="pt-top-actions">
               <button type="button" className="pt-device-btn" aria-pressed={forceMobile} onClick={() => setForceMobile((f) => !f)}><Ico name={forceMobile ? "monitor" : "smartphone"} sm /><span className="pt-device-label">{forceMobile ? t.deviceDesktop : t.deviceMobile}</span></button>
               <button type="button" className="pt-iconbtn black" aria-label={t.prefsTitle} aria-expanded={prefsOpen} onClick={() => setPrefsOpen((o) => !o)}><Ico name="sliders" sm /></button>
-              <button type="button" className="pt-iconbtn black" aria-label={t.themeMode} onClick={() => setThemeMode(themeMode === "dark" ? "light" : "dark")}><Ico name={themeMode === "dark" ? "sun" : "moon"} sm /></button>
+              <button type="button" className="pt-iconbtn black pt-hide-sm" aria-label={t.themeMode} onClick={() => setThemeMode(themeMode === "dark" ? "light" : "dark")}><Ico name={themeMode === "dark" ? "sun" : "moon"} sm /></button>
               <button type="button" className="pt-iconbtn" aria-label={t.nav.interviews} onClick={() => setView("interviews")}><Ico name="bell" sm /><span className="pt-dot" /></button>
               <span className="pt-top-avatar" aria-hidden="true">Y</span>
             </div>
