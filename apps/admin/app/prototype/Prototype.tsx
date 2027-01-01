@@ -32,6 +32,14 @@ const ICON = {
   plus: "M12 5v14M5 12h14",
   file: "M6 3h9l4 4v14H6zM15 3v4h4",
   pin: "M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10zM12 13a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
+  users: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8",
+  userPlus: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 8v6M16 11h6",
+  check: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9 12l2 2 4-4",
+  trendUp: "M22 7l-8.5 8.5-5-5L2 17M16 7h6v6",
+  trendDown: "M22 17L13.5 8.5l-5 5L2 7M16 17h6v-6",
+  sliders: "M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4",
+  moon: "M20 13.5A8 8 0 1 1 10.5 4a6.5 6.5 0 0 0 9.5 9.5z",
+  sun: "M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",
 } as const;
 type IconName = keyof typeof ICON;
 
@@ -108,6 +116,32 @@ const T = {
       { name: "مشاهدة فقط", desc: "اطّلاع على التقارير والقوائم دون أي تعديل.", members: 3, perms: ["عرض الطلبات", "عرض الإحصائيات"] },
     ],
     membersCount: (n: number) => `${n} أعضاء`,
+    quickCreate: "إنشاء سريع",
+    suggestTitle: "عندك فكرة؟",
+    suggestText: "اقترح تحسيناً على لوحة التحكم وسنضيفه في النسخة القادمة.",
+    prefsTitle: "التفضيلات",
+    prefsSub: "خصّص مظهر لوحة التحكم حسب ذوقك.",
+    themePreset: "ثيم القالب",
+    fonts: "الخط",
+    themeMode: "وضع الثيم",
+    light: "فاتح", dark: "داكن", system: "النظام",
+    pageLayout: "تخطيط الصفحة",
+    centered: "مُركّز", full: "كامل العرض",
+    navbarBehavior: "سلوك الشريط العلوي",
+    sticky: "ثابت", scrollNav: "يتحرك",
+    sidebarStyle: "نمط الشريط الجانبي",
+    inset: "Inset", floating: "Floating", sidebarStyleName: "Sidebar",
+    collapseMode: "وضع الطيّ",
+    iconMode: "أيقونات", offCanvas: "Off-canvas",
+    restoreDefaults: "إعادة الافتراضي",
+    activityTitle: "نشاط الترشّحات",
+    activitySub: "الترشّحات الجديدة خلال آخر 30 يوماً",
+    viewReport: "عرض التقرير",
+    seriesNew: "طلبات جديدة",
+    seriesReview: "قيد الدراسة",
+    chartLabels: ["قبل 30 يوماً", "قبل 25", "قبل 20", "قبل 15", "قبل 10", "قبل 5", "اليوم"],
+    kpiSubs: ["مجموع الترشّحات منذ الإطلاق", "تنتظر أول قراءة", "مقابلات مجدولة قادمة", "عروض مقبولة من الكل"],
+    userEmail: "yassine@click26.tn",
   },
   fr: {
     mockNote: "Aperçu design — données fictives, l'admin actuel n'a pas changé.",
@@ -173,6 +207,32 @@ const T = {
       { name: "Lecture seule", desc: "Consultation des rapports et des listes, sans modification.", members: 3, perms: ["Voir les candidatures", "Voir les statistiques"] },
     ],
     membersCount: (n: number) => `${n} membres`,
+    quickCreate: "Quick Create",
+    suggestTitle: "Have something in mind?",
+    suggestText: "Suggest a feature or improvement and we'll add it in the next version.",
+    prefsTitle: "Preferences",
+    prefsSub: "Customize your dashboard layout preferences.",
+    themePreset: "Theme Preset",
+    fonts: "Fonts",
+    themeMode: "Theme Mode",
+    light: "Light", dark: "Dark", system: "System",
+    pageLayout: "Page Layout",
+    centered: "Centered", full: "Full Width",
+    navbarBehavior: "Navbar Behavior",
+    sticky: "Sticky", scrollNav: "Scroll",
+    sidebarStyle: "Sidebar Style",
+    inset: "Inset", floating: "Floating", sidebarStyleName: "Sidebar",
+    collapseMode: "Sidebar Collapse Mode",
+    iconMode: "Icon", offCanvas: "Off-canvas",
+    restoreDefaults: "Restore Defaults",
+    activityTitle: "Application activity",
+    activitySub: "New applications for the last 30 days",
+    viewReport: "View report",
+    seriesNew: "New applications",
+    seriesReview: "In review",
+    chartLabels: ["30 days ago", "25", "20", "15", "10", "5", "Today"],
+    kpiSubs: ["Total since launch", "Waiting for first reading", "Upcoming scheduled interviews", "Accepted offers overall"],
+    userEmail: "yassine@click26.tn",
   },
 } as const;
 
@@ -204,14 +264,27 @@ function avColor(name: string) {
 function initials(name: string) {
   return name.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]).join("").toUpperCase() || "•";
 }
-function Spark({ data, color }: { data: number[]; color: string }) {
-  const max = Math.max(...data), min = Math.min(...data);
-  const pts = data.map((v, i) => `${((i / (data.length - 1)) * 72).toFixed(1)},${(22 - ((v - min) / Math.max(1, max - min)) * 18).toFixed(1)}`).join(" ");
+const CHART_NEW = [4, 6, 5, 8, 7, 10, 9, 12, 8, 7, 11, 13, 10, 9, 14, 12, 10, 13, 15, 11, 12, 14, 13, 16, 12, 14, 15, 13, 17, 15];
+const CHART_REVIEW = [3, 4, 4, 5, 4, 6, 5, 6, 5, 5, 6, 7, 6, 6, 7, 6, 7, 7, 6, 8, 7, 7, 8, 7, 8, 8, 7, 8, 9, 8];
+function AreaChart() {
+  const W = 720, H = 240, PAD = 10;
+  const max = Math.max(...CHART_NEW, ...CHART_REVIEW) * 1.15;
+  const line = (data: number[]) => data.map((v, i) => `${(((i / (data.length - 1)) * (W - PAD * 2)) + PAD).toFixed(1)},${(H - PAD - (v / max) * (H - PAD * 2)).toFixed(1)}`).join(" ");
   return (
-    <svg className="pt-spark" width="72" height="26" viewBox="0 0 72 26" aria-hidden="true">
-      <polyline points={`${pts} 72,26 0,26`} fill={color} opacity="0.14" stroke="none" />
-      <polyline points={pts} fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    <svg className="pt-chart-svg" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
+      <polygon points={`${line(CHART_NEW)} ${W - PAD},${H} ${PAD},${H}`} fill="currentColor" opacity="0.07" />
+      <polyline points={line(CHART_REVIEW)} fill="none" stroke="#a3a3a3" strokeWidth="1.6" strokeDasharray="5 5" />
+      <polyline points={line(CHART_NEW)} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" />
     </svg>
+  );
+}
+function PrefSeg<T extends string>({ value, options, onChange }: { value: T; options: { v: T; label: string }[]; onChange: (v: T) => void }) {
+  return (
+    <div className="pt-pref-seg">
+      {options.map((o) => (
+        <button key={o.v} type="button" className={value === o.v ? "on" : ""} onClick={() => onChange(o.v)} aria-pressed={value === o.v}>{o.label}</button>
+      ))}
+    </div>
   );
 }
 function Stars({ score }: { score: number }) {
@@ -233,6 +306,14 @@ export default function Prototype() {
   const [savedMsg, setSavedMsg] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [paletteQ, setPaletteQ] = useState("");
+  const [prefsOpen, setPrefsOpen] = useState(false);
+  const [themeMode, setThemeMode] = useState<"light" | "dark" | "system">("light");
+  const [pageLayout, setPageLayout] = useState<"centered" | "full">("centered");
+  const [navbarMode, setNavbarMode] = useState<"sticky" | "scroll">("sticky");
+  const [sideStyle, setSideStyle] = useState<"sidebar" | "inset" | "floating">("sidebar");
+  const [collapse, setCollapse] = useState<"icon" | "offcanvas">("offcanvas");
+  const [fontChoice, setFontChoice] = useState<"c26" | "system">("c26");
+  const resetPrefs = () => { setThemeMode("light"); setPageLayout("centered"); setNavbarMode("sticky"); setSideStyle("sidebar"); setCollapse("offcanvas"); setFontChoice("c26"); };
 
   const counts = useMemo(() => [0, 1, 2, 3, 4].map((s) => cands.filter((c) => c.stage === s).length), [cands]);
   const newCount = counts[0] ?? 0;
@@ -255,7 +336,7 @@ export default function Prototype() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setPaletteOpen((o) => !o); }
-      if (e.key === "Escape") { setPaletteOpen(false); setSelectedId(null); }
+      if (e.key === "Escape") { setPaletteOpen(false); setSelectedId(null); setPrefsOpen(false); }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -289,37 +370,39 @@ export default function Prototype() {
   const maxJob = Math.max(1, ...jobGroups.map((j) => j.n));
 
   const kpis = [
-    { label: t.kpi.total, value: cands.length, delta: "+12%", cls: "up", spark: [3, 4, 4, 5, 6, 7, 8], color: "#1173c9" },
-    { label: t.kpi.fresh, value: newCount, delta: `+${newCount}`, cls: "mid", spark: [2, 3, 3, 4,  rolling(newCount), 5, 6], color: "#e8a10c" },
-    { label: t.kpi.interview, value: counts[2], delta: "+2", cls: "up", spark: [1, 2, 2, 3, 3, 4, 4], color: "#5b4bc4" },
-    { label: t.kpi.accepted, value: counts[3], delta: "✓", cls: "up", spark: [0, 1, 1, 2, 2, 3, 3], color: "#147a4d" },
+    { label: t.kpi.total, value: cands.length, delta: "+12.5%", cls: "up", icon: "users" as IconName, sub: t.kpiSubs[0] },
+    { label: t.kpi.fresh, value: newCount, delta: "-20%", cls: "down", icon: "userPlus" as IconName, sub: t.kpiSubs[1] },
+    { label: t.kpi.interview, value: counts[2], delta: "+8.4%", cls: "up", icon: "cal" as IconName, sub: t.kpiSubs[2] },
+    { label: t.kpi.accepted, value: counts[3], delta: "+18.2%", cls: "up", icon: "check" as IconName, sub: t.kpiSubs[3] },
   ];
-  function rolling(v: number) { return Math.max(1, v - 1); }
 
   const stageBadge = (s: Stage) => <span className={`pt-badge pt-b${s}`}>{t.stages[s]}</span>;
 
   return (
-    <div className="proto" dir={lang === "ar" ? "rtl" : "ltr"} lang={lang}>
+    <div className="proto" dir={lang === "ar" ? "rtl" : "ltr"} lang={lang} data-theme={themeMode} data-layout={pageLayout} data-navbar={navbarMode} data-side={sideStyle} data-collapse={collapse} data-font={fontChoice}>
       <div className="pt-shell">
         {/* Sidebar */}
         <div className="pt-side" aria-label={t.nav.main}>
           <div className="pt-logo">
             <span className="pt-logo-badge">C26</span>
-            <span><span className="pt-logo-name">Click26</span><br /><span className="pt-logo-sub">{t.team}</span></span>
+            <span className="pt-logo-text"><span className="pt-logo-name">Click26</span><br /><span className="pt-logo-sub">{t.team}</span></span>
           </div>
+          <button type="button" className="pt-quick" onClick={() => setView("jobs")}><span className="pt-quick-plus"><Ico name="plus" sm /></span><span className="pt-nav-label">{t.quickCreate}</span></button>
           <nav className="pt-nav">
             <div className="pt-section-label">{t.nav.main}</div>
             {NAV.map((n) => (
               <button key={n.view} type="button" className={`pt-navitem${view === n.view ? " on" : ""}`} onClick={() => setView(n.view)} aria-current={view === n.view ? "page" : undefined}>
-                <Ico name={n.icon} /><span>{n.label}</span>
+                <Ico name={n.icon} /><span className="pt-nav-label">{n.label}</span>
                 {typeof n.badge === "number" && n.badge > 0 ? <span className="pt-count">{n.badge}</span> : null}
               </button>
             ))}
           </nav>
+          <div className="pt-promo"><b>{t.suggestTitle}</b><p>{t.suggestText}</p></div>
           <div className="pt-side-foot">
             <div className="pt-user">
               <span className="pt-user-av">Y</span>
-              <span><span className="pt-user-name">Yassine</span><br /><span className="pt-user-role">{t.adminRole}</span></span>
+              <span className="pt-user-text"><span className="pt-user-name">Yassine</span><br /><span className="pt-user-role">{t.userEmail}</span></span>
+              <span className="pt-user-dots" aria-hidden="true">•••</span>
               <button type="button" className="pt-lang" onClick={() => setLang(lang === "ar" ? "fr" : "ar")}>{lang === "ar" ? "Français" : "العربية"}</button>
             </div>
           </div>
@@ -332,9 +415,24 @@ export default function Prototype() {
               <Ico name="search" sm /><span>{t.searchPh}</span><kbd>⌘K</kbd>
             </button>
             <div className="pt-top-actions">
+              <button type="button" className="pt-iconbtn black" aria-label={t.prefsTitle} aria-expanded={prefsOpen} onClick={() => setPrefsOpen((o) => !o)}><Ico name="sliders" sm /></button>
+              <button type="button" className="pt-iconbtn black" aria-label={t.themeMode} onClick={() => setThemeMode(themeMode === "dark" ? "light" : "dark")}><Ico name={themeMode === "dark" ? "sun" : "moon"} sm /></button>
               <button type="button" className="pt-iconbtn" aria-label={t.nav.interviews} onClick={() => setView("interviews")}><Ico name="bell" sm /><span className="pt-dot" /></button>
-              <button type="button" className="pt-btn pri pt-hide-btn" onClick={() => setView("jobs")}><Ico name="plus" sm />{t.newJob}</button>
+              <span className="pt-top-avatar" aria-hidden="true">Y</span>
             </div>
+            {prefsOpen && (
+              <div className="pt-prefs" role="dialog" aria-label={t.prefsTitle}>
+                <div className="pt-prefs-head"><b>{t.prefsTitle}</b><p>{t.prefsSub}</p></div>
+                <div className="pt-pref-row"><span>{t.themePreset}</span><button type="button" className="pt-pref-select"><span className="pt-pref-dot" />Default<span className="pt-pref-chev">⌄</span></button></div>
+                <div className="pt-pref-row"><span>{t.fonts}</span><PrefSeg value={fontChoice} options={[{ v: "c26", label: "C26" }, { v: "system", label: "System" }]} onChange={setFontChoice} /></div>
+                <div className="pt-pref-row"><span>{t.themeMode}</span><PrefSeg value={themeMode} options={[{ v: "light", label: t.light }, { v: "dark", label: t.dark }, { v: "system", label: t.system }]} onChange={setThemeMode} /></div>
+                <div className="pt-pref-row"><span>{t.pageLayout}</span><PrefSeg value={pageLayout} options={[{ v: "centered", label: t.centered }, { v: "full", label: t.full }]} onChange={setPageLayout} /></div>
+                <div className="pt-pref-row"><span>{t.navbarBehavior}</span><PrefSeg value={navbarMode} options={[{ v: "sticky", label: t.sticky }, { v: "scroll", label: t.scrollNav }]} onChange={setNavbarMode} /></div>
+                <div className="pt-pref-row"><span>{t.sidebarStyle}</span><PrefSeg value={sideStyle} options={[{ v: "inset", label: t.inset }, { v: "sidebar", label: t.sidebarStyleName }, { v: "floating", label: t.floating }]} onChange={setSideStyle} /></div>
+                <div className="pt-pref-row"><span>{t.collapseMode}</span><PrefSeg value={collapse} options={[{ v: "icon", label: t.iconMode }, { v: "offcanvas", label: t.offCanvas }]} onChange={setCollapse} /></div>
+                <button type="button" className="pt-pref-reset" onClick={resetPrefs}>{t.restoreDefaults}</button>
+              </div>
+            )}
           </div>
 
           <div className="pt-note"><Ico name="shield" sm /><span>{t.mockNote}</span></div>
@@ -348,14 +446,25 @@ export default function Prototype() {
               <div className="pt-kpis">
                 {kpis.map((k) => (
                   <div className="pt-kpi" key={k.label}>
+                    <span className="pt-kpi-tile"><Ico name={k.icon} sm /></span>
                     <span className="pt-kpi-label">{k.label}</span>
                     <div className="pt-kpi-row">
-                      <span><span className="pt-kpi-value">{k.value}</span>{" "}<span className={`pt-delta ${k.cls}`}>{k.delta}</span></span>
-                      <Spark data={k.spark} color={k.color} />
+                      <span className="pt-kpi-value">{k.value}</span>
+                      <span className={`pt-trend ${k.cls}`}><Ico name={k.cls === "down" ? "trendDown" : "trendUp"} sm />{k.delta}</span>
                     </div>
+                    <span className="pt-kpi-sub">{k.sub}</span>
                   </div>
                 ))}
               </div>
+              <section className="pt-panel pt-chart-card">
+                <div className="pt-panel-head">
+                  <span><h2>{t.activityTitle}</h2><p className="pt-mini-meta">{t.activitySub}</p></span>
+                  <button type="button" className="pt-btn sm" onClick={() => goStage(null)}>{t.viewReport}</button>
+                </div>
+                <div className="pt-chart-legend"><span><i className="pt-lg-solid" />{t.seriesNew}</span><span><i className="pt-lg-dash" />{t.seriesReview}</span></div>
+                <AreaChart />
+                <div className="pt-chart-axis">{t.chartLabels.map((l) => <span key={l}>{l}</span>)}</div>
+              </section>
               <div className="pt-grid2">
                 <section className="pt-panel">
                   <div className="pt-panel-head"><h2>{t.toProcess}</h2><button type="button" className="pt-linklike" onClick={() => goStage(0)}>{t.viewAll}</button></div>
