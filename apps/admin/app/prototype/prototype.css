@@ -583,3 +583,111 @@ body:has(.proto) { padding: 0 !important; }
   /* Bottom bar active pill — lavender like the reference */
   .proto .pt-bottombar button.on { background: #e3e7ff; color: #3348dd; }
 }
+
+/* Force-mobile preview: shows the phone dashboard (.pt-mdash) and the
+   phone shell at ANY viewport width, centred in a phone-width column.
+   Toggled from the prototype topbar ("عرض الهاتف"). */
+.proto .pt-device-btn {
+  display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+  border: 1px solid var(--line); background: var(--card); border-radius: 10px;
+  padding: 0 12px; min-height: 38px; font-weight: 600; font-size: 13px; color: var(--ink); cursor: pointer;
+}
+.proto .pt-device-btn:hover { border-color: #cfd5e1; }
+.proto .pt-device-btn[aria-pressed="true"] { background: #2242e8; border-color: #2242e8; color: #fff; }
+@media (max-width: 900px) { .proto .pt-device-label { display: none; } }
+
+.proto.pt-force-mobile .pt-side { display: none; }
+.proto.pt-force-mobile .pt-main { margin-inline-start: auto; margin-inline-end: auto; padding: 0 16px 96px; max-width: 540px; }
+.proto.pt-force-mobile .pt-topbar { margin: 0 -16px; padding: 12px 16px; }
+.proto.pt-force-mobile .pt-cmdk { width: auto; flex: 1; }
+.proto.pt-force-mobile .pt-cmdk kbd { display: none; }
+.proto.pt-force-mobile .pt-dash-head, .proto.pt-force-mobile .pt-dash-kpis { display: none; }
+.proto.pt-force-mobile .pt-grid2 { grid-template-columns: 1fr; }
+.proto.pt-force-mobile .pt-table th:nth-child(3), .proto.pt-force-mobile .pt-table td:nth-child(3),
+.proto.pt-force-mobile .pt-table th:nth-child(4), .proto.pt-force-mobile .pt-table td:nth-child(4),
+.proto.pt-force-mobile .pt-table th:nth-child(5), .proto.pt-force-mobile .pt-table td:nth-child(5) { display: none; }
+.proto.pt-force-mobile .pt-bottombar {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: min(540px, 100vw);
+  z-index: 40; background: var(--card); border-top: 1px solid var(--line);
+  border-inline-start: 1px solid var(--line); border-inline-end: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  box-shadow: 0 -8px 24px -16px rgba(16,24,40,.35);
+}
+.proto.pt-force-mobile .pt-bottombar button {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  min-width: 0; overflow: hidden; min-height: 58px; padding: 6px 1px; margin: 4px 3px;
+  border: 0; border-radius: 12px; background: none; color: var(--mute);
+  font-size: 10px; font-weight: 500; cursor: pointer;
+}
+.proto.pt-force-mobile .pt-bottombar button span { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.25; }
+.proto.pt-force-mobile .pt-bottombar button.on { background: #e3e7ff; color: #3348dd; font-weight: 700; }
+.proto.pt-force-mobile .pt-mdash { display: block; margin-top: 16px; }
+.proto.pt-force-mobile .pt-mdash-top { display: flex; align-items: center; justify-content: space-between; }
+.proto.pt-force-mobile .pt-mdash-logo {
+  width: 42px; height: 42px; border-radius: 13px; background: #2242e8; color: #fff;
+  display: grid; place-items: center; font-weight: 800; font-size: 13px; letter-spacing: .02em;
+}
+.proto.pt-force-mobile .pt-mdash-tools { display: flex; align-items: center; gap: 8px; }
+.proto.pt-force-mobile .pt-mdash-tools button {
+  width: 38px; height: 38px; border-radius: 999px; border: 0; background: var(--line2);
+  display: grid; place-items: center; color: var(--ink); cursor: pointer; position: relative;
+}
+.proto.pt-force-mobile .pt-mdash-dots { font-weight: 800; letter-spacing: 1px; font-size: 12px; line-height: 1; }
+.proto.pt-force-mobile .pt-mdash-avatar {
+  width: 38px; height: 38px; border-radius: 999px; background: #171717; color: #fff;
+  display: grid; place-items: center; font-weight: 700; font-size: 14px;
+}
+.proto.pt-force-mobile .pt-mdash-kpis {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 63%;
+  gap: 12px; overflow-x: auto; margin-top: 18px; padding-bottom: 6px;
+  scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+.proto.pt-force-mobile .pt-mdash-kpis::-webkit-scrollbar { display: none; }
+.proto.pt-force-mobile .pt-mdash-kpi {
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+  padding: 16px; scroll-snap-align: start; min-width: 0;
+}
+.proto.pt-force-mobile .pt-mdash-kpi-top { display: flex; justify-content: space-between; gap: 8px; color: var(--mute); font-size: 12.5px; font-weight: 600; }
+.proto.pt-force-mobile .pt-mdash-kpi-mid { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.proto.pt-force-mobile .pt-mdash-circle {
+  width: 44px; height: 44px; border-radius: 999px; background: #2242e8; color: #fff;
+  display: grid; place-items: center; flex: none;
+}
+.proto.pt-force-mobile .pt-mdash-circle svg { width: 20px; height: 20px; }
+.proto.pt-force-mobile .pt-mdash-kpi-mid b { font-size: 26px; letter-spacing: -.02em; line-height: 1; }
+.proto.pt-force-mobile .pt-mdash-inc { color: #16a34a; font-size: 12px; font-weight: 600; margin-top: 11px; display: block; }
+.proto.pt-force-mobile .pt-mdash-overview { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px; margin-top: 12px; }
+.proto.pt-force-mobile .pt-mdash-ov-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.proto.pt-force-mobile .pt-mdash-ov-head h2 { font-size: 19px; font-weight: 650; margin: 0; }
+.proto.pt-force-mobile .pt-mdash-period {
+  border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 7px 13px;
+  font-size: 12.5px; color: var(--mute); font-weight: 600; cursor: pointer;
+  display: inline-flex; gap: 6px; align-items: center; white-space: nowrap;
+}
+.proto.pt-force-mobile .pt-mdash-ov-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 15px; }
+.proto.pt-force-mobile .pt-mdash-blue { background: #2242e8; color: #fff; border-radius: 16px; padding: 16px; min-width: 0; }
+.proto.pt-force-mobile .pt-mdash-white { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; min-width: 0; }
+.proto.pt-force-mobile .pt-mdash-ov-label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+.proto.pt-force-mobile .pt-mdash-ov-label svg { width: 15px; height: 15px; }
+.proto.pt-force-mobile .pt-mdash-ov-value { display: inline-block; font-size: 27px; font-weight: 700; letter-spacing: -.02em; margin-top: 9px; line-height: 1.1; }
+.proto.pt-force-mobile .pt-mdash-pill { display: inline-flex; align-items: center; gap: 3px; font-size: 11.5px; font-weight: 700; border-radius: 7px; padding: 2px 8px; margin-top: 9px; }
+.proto.pt-force-mobile .pt-mdash-pill svg { width: 11px; height: 11px; }
+.proto.pt-force-mobile .pt-mdash-pill.up { background: rgba(34, 197, 94, .28); color: #bbf7d0; }
+.proto.pt-force-mobile .pt-mdash-pill.down { background: #fef2f2; color: #dc2626; }
+.proto.pt-force-mobile .pt-mdash-vs { display: block; font-size: 11px; opacity: .75; margin-top: 6px; }
+.proto.pt-force-mobile .pt-mdash-white .pt-mdash-vs { color: var(--mute); opacity: 1; }
+.proto.pt-force-mobile .pt-mdash h3 { font-size: 16.5px; font-weight: 650; margin: 22px 0 12px; }
+.proto.pt-force-mobile .pt-mdash-faces { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+.proto.pt-force-mobile .pt-mdash-faces::-webkit-scrollbar { display: none; }
+.proto.pt-force-mobile .pt-mdash-face {
+  border: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: 7px;
+  cursor: pointer; min-width: 62px; color: var(--ink); font-size: 12.5px; font-weight: 600; padding: 0;
+}
+.proto.pt-force-mobile .pt-mdash-face .pt-av { width: 54px; height: 54px; font-size: 16px; }
+.proto.pt-force-mobile .pt-mdash-actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 6px; }
+.proto.pt-force-mobile .pt-mdash-action {
+  border: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  cursor: pointer; color: var(--ink); font-size: 11.5px; font-weight: 600; text-align: center; padding: 0; line-height: 1.3;
+}
+.proto.pt-force-mobile .pt-mdash-action .pt-mdash-circle { width: 52px; height: 52px; }

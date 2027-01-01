@@ -40,6 +40,8 @@ const ICON = {
   sliders: "M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4",
   moon: "M20 13.5A8 8 0 1 1 10.5 4a6.5 6.5 0 0 0 9.5 9.5z",
   sun: "M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",
+  smartphone: "M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM12 18h.01",
+  monitor: "M4 4h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM2 20h20M12 16v4",
 } as const;
 type IconName = keyof typeof ICON;
 
@@ -142,6 +144,8 @@ const T = {
     chartLabels: ["قبل 30 يوماً", "قبل 25", "قبل 20", "قبل 15", "قبل 10", "قبل 5", "اليوم"],
     kpiSubs: ["مجموع الترشّحات منذ الإطلاق", "تنتظر أول قراءة", "مقابلات مجدولة قادمة", "عروض مقبولة من الكل"],
     userEmail: "yassine@click26.tn",
+    deviceMobile: "عرض الهاتف",
+    deviceDesktop: "عرض الحاسوب",
     mOverview: "نظرة عامة",
     mPeriod: (d: number) => `آخر ${d} يوم`,
     mVs: "مقارنة بالشهر الماضي",
@@ -247,6 +251,8 @@ const T = {
     chartLabels: ["30 days ago", "25", "20", "15", "10", "5", "Today"],
     kpiSubs: ["Total since launch", "Waiting for first reading", "Upcoming scheduled interviews", "Accepted offers overall"],
     userEmail: "yassine@click26.tn",
+    deviceMobile: "Mobile view",
+    deviceDesktop: "Desktop view",
     mOverview: "Overview",
     mPeriod: (d: number) => `Last ${d} days`,
     mVs: "vs last month",
@@ -342,6 +348,7 @@ export default function Prototype() {
   const [collapse, setCollapse] = useState<"icon" | "offcanvas">("offcanvas");
   const [fontChoice, setFontChoice] = useState<"c26" | "system">("c26");
   const [periodDays, setPeriodDays] = useState(30);
+  const [forceMobile, setForceMobile] = useState(false);
   const resetPrefs = () => { setThemeMode("light"); setPageLayout("centered"); setNavbarMode("sticky"); setSideStyle("sidebar"); setCollapse("offcanvas"); setFontChoice("c26"); };
 
   const counts = useMemo(() => [0, 1, 2, 3, 4].map((s) => cands.filter((c) => c.stage === s).length), [cands]);
@@ -408,7 +415,7 @@ export default function Prototype() {
   const stageBadge = (s: Stage) => <span className={`pt-badge pt-b${s}`}>{t.stages[s]}</span>;
 
   return (
-    <div className="proto" dir={lang === "ar" ? "rtl" : "ltr"} lang={lang} data-theme={themeMode} data-layout={pageLayout} data-navbar={navbarMode} data-side={sideStyle} data-collapse={collapse} data-font={fontChoice}>
+    <div className={`proto${forceMobile ? " pt-force-mobile" : ""}`} dir={lang === "ar" ? "rtl" : "ltr"} lang={lang} data-theme={themeMode} data-layout={pageLayout} data-navbar={navbarMode} data-side={sideStyle} data-collapse={collapse} data-font={fontChoice}>
       <div className="pt-shell">
         {/* Sidebar */}
         <div className="pt-side" aria-label={t.nav.main}>
@@ -444,6 +451,7 @@ export default function Prototype() {
               <Ico name="search" sm /><span>{t.searchPh}</span><kbd>⌘K</kbd>
             </button>
             <div className="pt-top-actions">
+              <button type="button" className="pt-device-btn" aria-pressed={forceMobile} onClick={() => setForceMobile((f) => !f)}><Ico name={forceMobile ? "monitor" : "smartphone"} sm /><span className="pt-device-label">{forceMobile ? t.deviceDesktop : t.deviceMobile}</span></button>
               <button type="button" className="pt-iconbtn black" aria-label={t.prefsTitle} aria-expanded={prefsOpen} onClick={() => setPrefsOpen((o) => !o)}><Ico name="sliders" sm /></button>
               <button type="button" className="pt-iconbtn black" aria-label={t.themeMode} onClick={() => setThemeMode(themeMode === "dark" ? "light" : "dark")}><Ico name={themeMode === "dark" ? "sun" : "moon"} sm /></button>
               <button type="button" className="pt-iconbtn" aria-label={t.nav.interviews} onClick={() => setView("interviews")}><Ico name="bell" sm /><span className="pt-dot" /></button>
