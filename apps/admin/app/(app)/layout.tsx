@@ -6,25 +6,25 @@ import { dictFor, logoSrc } from "../../lib/i18n";
 import { LangSwitch } from "../../lib/lang-switch";
 import { signOut } from "../login/actions";
 import { SideNav, type NavItem } from "../../components/SideNav";
-import {
-  LayoutDashboard,
-  Inbox,
-  CalendarClock,
-  Briefcase,
-  ShieldCheck,
-  LogOut,
-} from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
-const ICONS: Record<string, ReactNode> = {
-  home: <LayoutDashboard size={20} strokeWidth={2} />,
-  list: <Inbox size={20} strokeWidth={2} />,
-  cal: <CalendarClock size={20} strokeWidth={2} />,
-  jobs: <Briefcase size={20} strokeWidth={2} />,
-  shield: <ShieldCheck size={20} strokeWidth={2} />,
-  out: <LogOut size={20} strokeWidth={2} />,
-};
+const ICON = {
+  home: "M3 11l9-8 9 8v10h-6v-6H9v6H3z",
+  list: "M6 3h9l4 4v14H6zM9 12h7M9 16h7",
+  cal: "M4 6h16v15H4zM4 10h16M8 3v5M16 3v5",
+  jobs: "M4 8h16v12H4zM9 8V4h6v4",
+  shield: "M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z",
+  out: "M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10",
+} as const;
+
+function Ico({ name }: { name: keyof typeof ICON }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={ICON[name]} />
+    </svg>
+  );
+}
 
 export default async function AppLayout({ children }: { children: ReactNode }) {
   const locale = await getAdminLocale();
@@ -45,14 +45,14 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
     );
   }
 
-  const raw: { href: string; label: string; icon: keyof typeof ICONS }[] = [
+  const raw: { href: string; label: string; icon: keyof typeof ICON }[] = [
     { href: "/", label: d.nav.dashboard, icon: "home" },
     { href: "/applications", label: d.nav.applications, icon: "list" },
     { href: "/interviews", label: d.nav.interviews, icon: "cal" },
     { href: "/jobs", label: d.nav.jobs, icon: "jobs" },
     { href: "/settings", label: d.kit.rights, icon: "shield" },
   ];
-  const items: NavItem[] = raw.map((it) => ({ href: it.href, label: it.label, icon: ICONS[it.icon] }));
+  const items: NavItem[] = raw.map((it) => ({ href: it.href, label: it.label, icon: <Ico name={it.icon} /> }));
 
   return (
     <div className="shell">
