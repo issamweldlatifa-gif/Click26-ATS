@@ -108,15 +108,15 @@ export default async function ApplicationsPage({ searchParams }: { searchParams:
         regions={governorateOptions(locale)}
       />
 
-      <div className="chips" role="group" aria-label={t.allStatuses}>
+      <div className="chips" role="group" aria-label={k.viewList}>
+        <Link className={view === "list" ? "on" : ""} href={qs({ view: "list" })}>{k.viewList}</Link>
+        <Link className={view === "board" ? "on" : ""} href={qs({ view: "board" })}>{k.viewBoard}</Link>
+      </div>
+      <div className="chips" role="group" aria-label={t.allStatuses} hidden={view === "board"}>
         <Link className={filters.stage === "" ? "on" : ""} href={qs({ stage: "", page: 1 })}>{k.all}</Link>
         {k.st.map((label, i) => (
           <Link key={label} className={filters.stage === String(i) ? "on" : ""} href={qs({ stage: i, page: 1 })}>{label}</Link>
         ))}
-      </div>
-      <div className="chips" role="group" aria-label={k.viewList}>
-        <Link className={view === "list" ? "on" : ""} href={qs({ view: "list" })}>{k.viewList}</Link>
-        <Link className={view === "board" ? "on" : ""} href={qs({ view: "board" })}>{k.viewBoard}</Link>
       </div>
 
       {view === "list" ? (

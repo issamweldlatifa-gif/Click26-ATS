@@ -9,7 +9,7 @@ export function logoSrc(locale: AdminLocale, tone: "dark" | "light"): string {
 }
 
 export function parseLocale(v: string | undefined | null): AdminLocale {
-  return v === "fr" ? "fr" : "ar";
+  return v === "ar" ? "ar" : "fr";
 }
 
 const ar = {
@@ -45,6 +45,15 @@ const ar = {
     rate: "التقييم من 5",
     noCandidates: "لا توجد طلبات بهذه المعايير.",
     fileOpen: "فتح الملف",
+    overview: "نظرة عامة",
+    inProgress: "ملفات قيد المعالجة",
+    publishedOffers: "وظائف منشورة",
+    toReadN: "{n} طلبات بانتظار القراءة",
+    quickActions: "إجراءات سريعة",
+    qNewOffer: "وظيفة جديدة",
+    qEvaluate: "للتقييم",
+    qExport: "تصدير",
+    bellNew: "طلبات جديدة",
   },
   appTagline: "إدارة التوظيف والشراكات",
   logout: "تسجيل الخروج",
@@ -342,6 +351,15 @@ const fr: typeof ar = {
     rate: "Note sur 5",
     noCandidates: "Aucune candidature avec ces critères.",
     fileOpen: "Ouvrir le dossier",
+    overview: "Vue d'ensemble",
+    inProgress: "Dossiers en cours",
+    publishedOffers: "Offres publiées",
+    toReadN: "{n} candidature(s) à lire",
+    quickActions: "Actions rapides",
+    qNewOffer: "Nouvelle offre",
+    qEvaluate: "À évaluer",
+    qExport: "Exporter",
+    bellNew: "Nouvelles candidatures",
   },
   appTagline: "Gestion du recrutement et des partenariats",
   logout: "Se déconnecter",

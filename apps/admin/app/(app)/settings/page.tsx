@@ -62,48 +62,34 @@ export default async function SettingsPage() {
             <h2>{t.staffTitle}</h2>
             <span className="muted">{fill(t.accounts, { n: rows.length })}</span>
           </div>
-          <div className="table-wrap">
-            <table className="cards-mobile">
-              <thead>
-                <tr><th>{t.colMember}</th><th>{t.colRole}</th><th>{t.colAdded}</th><th>{t.colChange}</th></tr>
-              </thead>
-              <tbody>
-                {rows.map((p) => {
-                  const isMe = p.id === me.user?.id;
-                  return (
-                    <tr key={p.id}>
-                      <td className="cell-main">
-                        <div className="person">
-                          <span className="avatar">{initials(p.full_name || p.email || "?")}</span>
-                          <div>
-                            <b>{p.full_name || "—"} {isMe && <span className="badge muted">{t.you}</span>}</b>
-                            <small className="ltr">{p.email}</small>
-                          </div>
-                        </div>
-                      </td>
-                      <td data-label={t.colRole}><span className={`badge ${p.role === "admin" ? "hired" : p.role === "recruiter" ? "review" : "muted"}`}>{roleLabel(locale, p.role)}</span></td>
-                      <td data-label={t.colAdded}>{formatDate(p.created_at, locale)}</td>
-                      <td className="cell-actions">
-                        {isAdmin && !isMe ? (
-                          <form action={setStaffRole} className="inline-form">
-                            <input type="hidden" name="id" value={p.id} />
-                            <select name="role" defaultValue={p.role} aria-label={t.colRole} style={{ width: "auto" }}>
-                              <option value="admin">{roleLabel(locale, "admin")}</option>
-                              <option value="recruiter">{roleLabel(locale, "recruiter")}</option>
-                              <option value="viewer">{roleLabel(locale, "viewer")}</option>
-                            </select>
-                            <button className="btn btn-sm" type="submit">{d.save}</button>
-                          </form>
-                        ) : (
-                          <span className="muted">—</span>
-                        )}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+          {rows.map((p) => {
+            const isMe = p.id === me.user?.id;
+            return (
+              <div key={p.id} className="person person-static">
+                <span className="av">{initials(p.full_name || p.email || "?")}</span>
+                <span className="grow">
+                  <strong>{p.full_name || "—"} {isMe && <span className="badge muted">{t.you}</span>}</strong>
+                  <br />
+                  <span className="m ltr">{p.email}</span>
+                </span>
+                <span className={`tag ${p.role === "admin" ? "g" : p.role === "recruiter" ? "a" : ""}`}>{roleLabel(locale, p.role)}</span>
+                <span className="m">{formatDate(p.created_at, locale)}</span>
+                {isAdmin && !isMe ? (
+                  <form action={setStaffRole} className="inline-form">
+                    <input type="hidden" name="id" value={p.id} />
+                    <select name="role" defaultValue={p.role} aria-label={t.colRole}>
+                      <option value="admin">{roleLabel(locale, "admin")}</option>
+                      <option value="recruiter">{roleLabel(locale, "recruiter")}</option>
+                      <option value="viewer">{roleLabel(locale, "viewer")}</option>
+                    </select>
+                    <button className="btn btn-sm" type="submit">{d.save}</button>
+                  </form>
+                ) : (
+                  <span className="muted">—</span>
+                )}
+              </div>
+            );
+          })}
           <div className="footer">
             <span>{t.addStaffNote}</span>
           </div>

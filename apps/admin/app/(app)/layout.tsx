@@ -15,6 +15,7 @@ const ICON = {
   cal: "M4 6h16v15H4zM4 10h16M8 3v5M16 3v5",
   jobs: "M4 8h16v12H4zM9 8V4h6v4",
   shield: "M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z",
+  bell: "M6 17v-6a6 6 0 0112 0v6l2 2H4zM10 21h4",
   out: "M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10",
 } as const;
 
@@ -57,13 +58,35 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
   return (
     <div className="shell">
       <aside aria-label={d.nav.menu}>
-        <div className="logo"><img src={logoSrc(locale, "dark")} alt="Click26" height={34} /></div>
+        <div className="logo">
+          <picture className="lg">
+            <source media="(prefers-color-scheme:dark)" srcSet={logoSrc(locale, "dark")} />
+            <img src={logoSrc(locale, "light")} alt="Click26" />
+          </picture>
+        </div>
         <SideNav items={items} />
         <div className="side-foot">
           <LangSwitch locale={locale} />
         </div>
       </aside>
-      <main>{children}</main>
+      <main>
+        <div className="top">
+          <picture className="lg">
+            <source media="(prefers-color-scheme:dark)" srcSet={logoSrc(locale, "dark")} />
+            <img src={logoSrc(locale, "light")} alt="Click26" />
+          </picture>
+          <Link className="round" href="/applications?stage=0" aria-label={d.kit.bellNew}>
+            <Ico name="bell" />
+          </Link>
+          <form action={signOut}>
+            <button className="round" type="submit" aria-label={d.logout}>
+              <Ico name="out" />
+            </button>
+          </form>
+          <span className="av">{(staff.name || "?").trim().charAt(0).toUpperCase()}</span>
+        </div>
+        {children}
+      </main>
     </div>
   );
 }

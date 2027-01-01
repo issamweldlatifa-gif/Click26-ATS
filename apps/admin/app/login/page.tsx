@@ -1,15 +1,18 @@
 import { LoginForm } from "./LoginForm";
 import { getAdminLocale } from "../../lib/locale";
 import { dictFor, logoSrc } from "../../lib/i18n";
-import { LangSwitch } from "../../lib/lang-switch";
+import { LangPills } from "../../lib/lang-switch";
 
 export default async function LoginPage() {
   const locale = await getAdminLocale();
   const d = dictFor(locale);
   return (
-    <div className="login-page">
+    <div id="login">
       <div className="brand">
-        <img src={logoSrc(locale, "dark")} alt="Click26" height={44} />
+        <picture className="lg">
+          <source media="(prefers-color-scheme:dark)" srcSet={logoSrc(locale, "dark")} />
+          <img src={logoSrc(locale, "light")} alt="Click26" />
+        </picture>
         <p>{d.appTagline}</p>
         <svg className="net" viewBox="0 0 320 120" aria-hidden="true">
           <path d="M20 90L90 35L165 70L240 22L300 80M90 35L240 22M20 90L165 70L300 80" />
@@ -20,11 +23,11 @@ export default async function LoginPage() {
           <circle cx="300" cy="80" r="6" />
         </svg>
       </div>
-      <div className="login-sheet">
+      <div id="lf">
         <h1>{d.login.title}</h1>
         <p className="m">{d.kit.loginSub}</p>
         <LoginForm d={d} lang={locale} />
-        <div className="langs"><LangSwitch locale={locale} /></div>
+        <LangPills locale={locale} />
       </div>
     </div>
   );

@@ -21,6 +21,23 @@ function Chevron() {
   );
 }
 
+/** Two language pills side by side (modèle v3), French first. Each choice is a form that saves the cookie. */
+export function LangPills({ locale }: { locale: AdminLocale }) {
+  const order: AdminLocale[] = ["fr", "ar"];
+  return (
+    <div className="langs">
+      {order.map((l) => (
+        <form key={l} action={setAdminLocale}>
+          <input type="hidden" name="locale" value={l} />
+          <button type="submit" lang={l} className={l === locale ? "on" : ""} aria-current={l === locale ? "true" : undefined}>
+            {NAMES[l]}
+          </button>
+        </form>
+      ))}
+    </div>
+  );
+}
+
 /** Language button for the admin: globe + current language + chevron. Each choice is a form that saves the cookie. */
 export function LangSwitch({ locale }: { locale: AdminLocale }) {
   return (
