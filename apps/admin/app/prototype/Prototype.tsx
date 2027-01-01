@@ -142,6 +142,20 @@ const T = {
     chartLabels: ["قبل 30 يوماً", "قبل 25", "قبل 20", "قبل 15", "قبل 10", "قبل 5", "اليوم"],
     kpiSubs: ["مجموع الترشّحات منذ الإطلاق", "تنتظر أول قراءة", "مقابلات مجدولة قادمة", "عروض مقبولة من الكل"],
     userEmail: "yassine@click26.tn",
+    mOverview: "نظرة عامة",
+    mPeriod: (d: number) => `آخر ${d} يوم`,
+    mVs: "مقارنة بالشهر الماضي",
+    mToday: (n: number) => `${n} طلبات جديدة اليوم!`,
+    mNewLeads: "ترشّحات جديدة",
+    mNetwork: "المرشّحون",
+    mInc1: "+9.1% هذا الأسبوع",
+    mInc2: "+12.1% هذا الأسبوع",
+    mInc3: "+12% هذا الأسبوع",
+    mQuick: "إجراءات سريعة",
+    qaNew: "مرشّح جديد",
+    qaNote: "ملاحظة",
+    qaMail: "إرسال بريد",
+    qaAct: "تسجيل نشاط",
   },
   fr: {
     mockNote: "Aperçu design — données fictives, l'admin actuel n'a pas changé.",
@@ -233,6 +247,20 @@ const T = {
     chartLabels: ["30 days ago", "25", "20", "15", "10", "5", "Today"],
     kpiSubs: ["Total since launch", "Waiting for first reading", "Upcoming scheduled interviews", "Accepted offers overall"],
     userEmail: "yassine@click26.tn",
+    mOverview: "Overview",
+    mPeriod: (d: number) => `Last ${d} days`,
+    mVs: "vs last month",
+    mToday: (n: number) => `${n} nouvelles candidatures aujourd'hui !`,
+    mNewLeads: "Nouvelles candidatures",
+    mNetwork: "Candidats",
+    mInc1: "+9.1% this week",
+    mInc2: "+12.1% this week",
+    mInc3: "+12% this week",
+    mQuick: "Actions rapides",
+    qaNew: "Nouveau candidat",
+    qaNote: "Ajouter une note",
+    qaMail: "Send email",
+    qaAct: "Log activity",
   },
 } as const;
 
@@ -313,6 +341,7 @@ export default function Prototype() {
   const [sideStyle, setSideStyle] = useState<"sidebar" | "inset" | "floating">("sidebar");
   const [collapse, setCollapse] = useState<"icon" | "offcanvas">("offcanvas");
   const [fontChoice, setFontChoice] = useState<"c26" | "system">("c26");
+  const [periodDays, setPeriodDays] = useState(30);
   const resetPrefs = () => { setThemeMode("light"); setPageLayout("centered"); setNavbarMode("sticky"); setSideStyle("sidebar"); setCollapse("offcanvas"); setFontChoice("c26"); };
 
   const counts = useMemo(() => [0, 1, 2, 3, 4].map((s) => cands.filter((c) => c.stage === s).length), [cands]);
@@ -439,11 +468,71 @@ export default function Prototype() {
 
           {view === "dashboard" && (
             <>
-              <div className="pt-head">
+              {/* Mobile dashboard — copied from the CRM mobile-app reference */}
+              <section className="pt-mdash" aria-label={t.mOverview}>
+                <div className="pt-mdash-top">
+                  <span className="pt-mdash-logo">C26</span>
+                  <span className="pt-mdash-tools">
+                    <button type="button" aria-label={t.nav.interviews} onClick={() => setView("interviews")}><Ico name="bell" sm /></button>
+                    <button type="button" aria-label={t.prefsTitle} onClick={() => setPrefsOpen(true)}><span className="pt-mdash-dots">•••</span></button>
+                    <span className="pt-mdash-avatar" aria-hidden="true">Y</span>
+                  </span>
+                </div>
+                <div className="pt-mdash-kpis">
+                  {[
+                    { label: t.mNewLeads, value: newCount, icon: "file" as IconName, inc: t.mInc1 },
+                    { label: t.mNetwork, value: cands.length, icon: "users" as IconName, inc: t.mInc2 },
+                    { label: t.nav.interviews, value: counts[2], icon: "cal" as IconName, inc: t.mInc3 },
+                  ].map((k) => (
+                    <div className="pt-mdash-kpi" key={k.label}>
+                      <span className="pt-mdash-kpi-top"><span>{k.label}</span><span aria-hidden="true">•••</span></span>
+                      <span className="pt-mdash-kpi-mid"><span className="pt-mdash-circle"><Ico name={k.icon} /></span><b>{k.value}</b></span>
+                      <span className="pt-mdash-inc">{k.inc}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="pt-mdash-overview">
+                  <div className="pt-mdash-ov-head">
+                    <h2>{t.mOverview}</h2>
+                    <button type="button" className="pt-mdash-period" onClick={() => setPeriodDays((d) => (d === 30 ? 7 : d === 7 ? 90 : 30))}>{t.mPeriod(periodDays)}<span aria-hidden="true">⌄</span></button>
+                  </div>
+                  <div className="pt-mdash-ov-grid">
+                    <div className="pt-mdash-blue">
+                      <span className="pt-mdash-ov-label"><Ico name="check" sm />{t.kpi.accepted}</span>
+                      <b className="pt-mdash-ov-value">{counts[3]}</b><br />
+                      <span className="pt-mdash-pill up"><Ico name="trendUp" sm />4.6%</span>
+                      <span className="pt-mdash-vs">{t.mVs}</span>
+                    </div>
+                    <div className="pt-mdash-white">
+                      <span className="pt-mdash-ov-label"><Ico name="cal" sm />{t.kpi.interview}</span>
+                      <b className="pt-mdash-ov-value">{counts[2]}</b><br />
+                      <span className="pt-mdash-pill down"><Ico name="trendDown" sm />4.6%</span>
+                      <span className="pt-mdash-vs">{t.mVs}</span>
+                    </div>
+                  </div>
+                </div>
+                <h3>{t.mToday(newCount)}</h3>
+                <div className="pt-mdash-faces">
+                  {cands.slice(0, 4).map((c) => (
+                    <button key={c.id} type="button" className="pt-mdash-face" onClick={() => openCandidate(c.id)}>
+                      <span className="pt-av" style={{ ["--av" as string]: avColor(c.name) }}>{initials(c.name)}</span>
+                      <span>{c.name.split(/\s+/)[0]}</span>
+                    </button>
+                  ))}
+                </div>
+                <h3>{t.mQuick}</h3>
+                <div className="pt-mdash-actions">
+                  <button type="button" className="pt-mdash-action" onClick={() => setView("candidates")}><span className="pt-mdash-circle"><Ico name="userPlus" /></span><span>{t.qaNew}</span></button>
+                  <button type="button" className="pt-mdash-action" onClick={() => { const f = cands[0]; if (f) { openCandidate(f.id); setTab("track"); } }}><span className="pt-mdash-circle"><Ico name="file" /></span><span>{t.qaNote}</span></button>
+                  <button type="button" className="pt-mdash-action" onClick={() => { const f = cands[0]; if (f) openCandidate(f.id); }}><span className="pt-mdash-circle"><Ico name="mail" /></span><span>{t.qaMail}</span></button>
+                  <button type="button" className="pt-mdash-action" onClick={() => setView("interviews")}><span className="pt-mdash-circle"><Ico name="trendUp" /></span><span>{t.qaAct}</span></button>
+                </div>
+              </section>
+              <div className="pt-head pt-dash-head">
                 <div><h1>{t.hello}</h1><p>{t.helloSub(newCount)}</p></div>
                 <div className="pt-head-actions"><button type="button" className="pt-btn" onClick={() => goStage(null)}>{t.viewAll}</button></div>
               </div>
-              <div className="pt-kpis">
+              <div className="pt-kpis pt-dash-kpis">
                 {kpis.map((k) => (
                   <div className="pt-kpi" key={k.label}>
                     <span className="pt-kpi-tile"><Ico name={k.icon} sm /></span>

@@ -500,3 +500,86 @@ body:has(.proto) { padding: 0 !important; }
 .proto[data-theme="dark"] .pt-trend.down { background: #450a0a; color: #f87171; }
 .proto[data-theme="dark"] .pt-quick:hover, .proto[data-theme="dark"] .pt-iconbtn.black:hover { background: #e4e4e7; color: #09090b; }
 @media (max-width: 900px) { .proto .pt-prefs { inset-inline-end: 16px; top: 62px; } }
+
+/* =====================================================================
+   Mobile dashboard — copied from the CRM mobile-app reference the user
+   shared (royal-blue circles, filled-blue overview card, avatar row,
+   quick actions). Prototype only, phones (<900px) only.
+   ===================================================================== */
+.proto .pt-mdash { display: none; }
+@media (max-width: 900px) {
+  .proto .pt-dash-head, .proto .pt-dash-kpis { display: none; }
+  .proto .pt-mdash { display: block; margin-top: 16px; }
+  .proto .pt-mdash-top { display: flex; align-items: center; justify-content: space-between; }
+  .proto .pt-mdash-logo {
+    width: 42px; height: 42px; border-radius: 13px; background: #2242e8; color: #fff;
+    display: grid; place-items: center; font-weight: 800; font-size: 13px; letter-spacing: .02em;
+  }
+  .proto .pt-mdash-tools { display: flex; align-items: center; gap: 8px; }
+  .proto .pt-mdash-tools button {
+    width: 38px; height: 38px; border-radius: 999px; border: 0; background: var(--line2);
+    display: grid; place-items: center; color: var(--ink); cursor: pointer; position: relative;
+  }
+  .proto .pt-mdash-dots { font-weight: 800; letter-spacing: 1px; font-size: 12px; line-height: 1; }
+  .proto .pt-mdash-avatar {
+    width: 38px; height: 38px; border-radius: 999px; background: #171717; color: #fff;
+    display: grid; place-items: center; font-weight: 700; font-size: 14px;
+  }
+  .proto .pt-mdash-kpis {
+    display: grid; grid-auto-flow: column; grid-auto-columns: 63%;
+    gap: 12px; overflow-x: auto; margin-top: 18px; padding-bottom: 6px;
+    scroll-snap-type: x mandatory; scrollbar-width: none;
+  }
+  .proto .pt-mdash-kpis::-webkit-scrollbar { display: none; }
+  .proto .pt-mdash-kpi {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 16px; scroll-snap-align: start; min-width: 0;
+  }
+  .proto .pt-mdash-kpi-top { display: flex; justify-content: space-between; gap: 8px; color: var(--mute); font-size: 12.5px; font-weight: 600; }
+  .proto .pt-mdash-kpi-mid { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+  .proto .pt-mdash-circle {
+    width: 44px; height: 44px; border-radius: 999px; background: #2242e8; color: #fff;
+    display: grid; place-items: center; flex: none;
+  }
+  .proto .pt-mdash-circle svg { width: 20px; height: 20px; }
+  .proto .pt-mdash-kpi-mid b { font-size: 26px; letter-spacing: -.02em; line-height: 1; }
+  .proto .pt-mdash-inc { color: #16a34a; font-size: 12px; font-weight: 600; margin-top: 11px; display: block; }
+  .proto .pt-mdash-overview { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px; margin-top: 12px; }
+  .proto .pt-mdash-ov-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .proto .pt-mdash-ov-head h2 { font-size: 19px; font-weight: 650; margin: 0; }
+  .proto .pt-mdash-period {
+    border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 7px 13px;
+    font-size: 12.5px; color: var(--mute); font-weight: 600; cursor: pointer;
+    display: inline-flex; gap: 6px; align-items: center; white-space: nowrap;
+  }
+  .proto .pt-mdash-ov-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 15px; }
+  .proto .pt-mdash-blue { background: #2242e8; color: #fff; border-radius: 16px; padding: 16px; min-width: 0; }
+  .proto .pt-mdash-white { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; min-width: 0; }
+  .proto .pt-mdash-ov-label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+  .proto .pt-mdash-ov-label svg { width: 15px; height: 15px; }
+  .proto .pt-mdash-ov-value { display: inline-block; font-size: 27px; font-weight: 700; letter-spacing: -.02em; margin-top: 9px; line-height: 1.1; }
+  .proto .pt-mdash-pill { display: inline-flex; align-items: center; gap: 3px; font-size: 11.5px; font-weight: 700; border-radius: 7px; padding: 2px 8px; margin-top: 9px; }
+  .proto .pt-mdash-pill svg { width: 11px; height: 11px; }
+  .proto .pt-mdash-pill.up { background: rgba(34, 197, 94, .28); color: #bbf7d0; }
+  .proto .pt-mdash-pill.down { background: #fef2f2; color: #dc2626; }
+  .proto .pt-mdash-vs { display: block; font-size: 11px; opacity: .75; margin-top: 6px; }
+  .proto .pt-mdash-white .pt-mdash-vs { color: var(--mute); opacity: 1; }
+  .proto .pt-mdash h3 { font-size: 16.5px; font-weight: 650; margin: 22px 0 12px; }
+  .proto .pt-mdash-faces { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .proto .pt-mdash-faces::-webkit-scrollbar { display: none; }
+  .proto .pt-mdash-face {
+    border: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: 7px;
+    cursor: pointer; min-width: 62px; color: var(--ink); font-size: 12.5px; font-weight: 600; padding: 0;
+  }
+  .proto .pt-mdash-face .pt-av { width: 54px; height: 54px; font-size: 16px; }
+  .proto .pt-mdash-actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 6px; }
+  .proto .pt-mdash-action {
+    border: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: 8px;
+    cursor: pointer; color: var(--ink); font-size: 11.5px; font-weight: 600; text-align: center; padding: 0; line-height: 1.3;
+  }
+  .proto .pt-mdash-action .pt-mdash-circle, .proto .pt-mdash-action .pt-mdash-circle { width: 52px; height: 52px; }
+  .proto .pt-mdash-action:active .pt-mdash-circle { transform: scale(.94); }
+  .proto .pt-mdash-circle { transition: transform .12s; }
+  /* Bottom bar active pill — lavender like the reference */
+  .proto .pt-bottombar button.on { background: #e3e7ff; color: #3348dd; }
+}
