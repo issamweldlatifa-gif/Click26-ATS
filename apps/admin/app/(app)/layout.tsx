@@ -45,14 +45,14 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
     );
   }
 
-  const raw: { href: string; label: string; icon: keyof typeof ICON }[] = [
-    { href: "/", label: d.nav.dashboard, icon: "home" },
-    { href: "/applications", label: d.nav.applications, icon: "list" },
-    { href: "/interviews", label: d.nav.interviews, icon: "cal" },
-    { href: "/jobs", label: d.nav.jobs, icon: "jobs" },
-    { href: "/settings", label: d.kit.rights, icon: "shield" },
+  const raw: { href: string; label: string; shortLabel: string; icon: keyof typeof ICON }[] = [
+    { href: "/", label: d.nav.dashboard, shortLabel: d.navShort.dashboard, icon: "home" },
+    { href: "/applications", label: d.nav.applications, shortLabel: d.navShort.applications, icon: "list" },
+    { href: "/interviews", label: d.nav.interviews, shortLabel: d.navShort.interviews, icon: "cal" },
+    { href: "/jobs", label: d.nav.jobs, shortLabel: d.navShort.jobs, icon: "jobs" },
+    { href: "/settings", label: d.nav.settings, shortLabel: d.navShort.settings, icon: "shield" },
   ];
-  const items: NavItem[] = raw.map((it) => ({ href: it.href, label: it.label, icon: <Ico name={it.icon} /> }));
+  const items: NavItem[] = raw.map((it) => ({ href: it.href, label: it.label, shortLabel: it.shortLabel, icon: <Ico name={it.icon} /> }));
 
   return (
     <div className="shell">

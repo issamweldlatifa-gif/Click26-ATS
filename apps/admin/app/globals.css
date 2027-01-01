@@ -99,25 +99,38 @@ img { max-width: 100%; }
 aside {
   position: fixed; bottom: 0; left: 0; right: 0; z-index: 20;
   background: var(--card); border-top: 1px solid var(--line);
-  display: grid; grid-template-columns: repeat(5, 1fr);
+  /* minmax(0, 1fr): a plain 1fr track grows to fit its nowrap label, so five
+     long FR labels ("Entretiens planifiés"…) pushed the last item off-screen
+     and overlapped their neighbours. minmax(0, …) caps each column at 20%. */
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
   box-shadow: 0 -8px 24px -16px rgba(16, 28, 54, .4);
 }
 aside .logo { display: none; }
 
 .nav-item {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-  min-height: 60px; padding: 6px 2px; font-size: 10.5px; font-weight: 500; color: var(--mute);
-  text-decoration: none; border-radius: 8px; transition: color .15s, background .15s;
+  min-width: 0; overflow: hidden;
+  min-height: 58px; padding: 6px 1px; font-size: 10px; font-weight: 500; color: var(--mute);
+  text-decoration: none; border-radius: 12px; transition: color .15s, background .15s;
 }
 .nav-item svg { width: 24px; height: 24px; padding: 0; border-radius: 0; background: none !important; }
-.nav-item[aria-current="page"] { color: var(--blue); }
+/* Active: a pill contained inside its own cell (margins keep neighbours clear). */
+.nav-item[aria-current="page"] { color: var(--blue); font-weight: 700; background: var(--blue-soft); margin: 4px 3px; }
 .nav-item[aria-current="page"] svg { background: none !important; }
-.nav-item span { white-space: nowrap; }
+/* Phones show the short label only; it can never push the columns apart. */
+.nav-item .nav-label-full { display: none; }
+.nav-item .nav-label-short {
+  display: block; max-width: 100%; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; line-height: 1.25;
+}
 .nav-item:hover { color: var(--ink); }
+.nav-item[aria-current="page"]:hover { color: var(--blue); }
 .side-foot { display: none; }
+@media (max-width: 340px) { .nav-item { font-size: 9.5px; } }
 
 /* Mobile: clear the fixed bottom bar with body padding. */
-body { padding-bottom: 84px; }
+body { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
 
 main { padding: 16px; max-width: 1080px; margin: 0 auto; min-width: 0; }
 
@@ -142,7 +155,14 @@ main { padding: 16px; max-width: 1080px; margin: 0 auto; min-width: 0; }
     border-radius: 10px; padding: 11px 12px;
   }
   .nav-item svg { width: 20px; height: 20px; padding: 0; background: none !important; }
-  .nav-item[aria-current="page"] { background: rgba(255, 255, 255, .11); color: #fff; }
+  /* Desktop sidebar shows the full labels again. */
+  .nav-item .nav-label-short { display: none; }
+  .nav-item .nav-label-full {
+    display: block; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .nav-item[aria-current="page"] { background: rgba(255, 255, 255, .11); color: #fff; margin: 0; }
+  .nav-item:hover { color: #e6edf8; }
+  .nav-item[aria-current="page"]:hover { color: #fff; }
   .side-foot { display: block; margin-top: auto; padding: 12px; }
   main { padding: 28px; max-width: none; }
 }
@@ -180,7 +200,7 @@ button:hover, .btn:hover { filter: brightness(.97); }
 .link { border: 0; background: none; color: var(--blue); padding: 14px 0; text-decoration: none; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
 .inline { display: inline-flex; align-items: center; gap: 6px; width: auto; }
 
-.actions-bar { position: sticky; bottom: 84px; display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; padding: 14px 0; }
+.actions-bar { position: sticky; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; padding: 14px 0; }
 .form-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
 .row-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .inline-form { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
@@ -380,7 +400,7 @@ tr:last-child td { border-bottom: 0; }
 .login-card h1 { font-size: 20px; margin: 16px 0 6px; }
 .login-logo { height: 40px; }
 
-.login-page { display: flex; flex-direction: column; min-height: 100vh; background: var(--navy); margin-bottom: -84px; padding-bottom: 84px; }
+.login-page { display: flex; flex-direction: column; min-height: 100vh; background: var(--navy); margin-bottom: calc(-80px - env(safe-area-inset-bottom, 0px)); padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
 .login-page .brand { background: none; border-radius: 0; padding: 30px 28px 20px; color: #fff; }
 .login-page .brand p { color: #b9c6de; margin: 8px 0 0; }
 .login-page .net { width: 100%; height: 120px; margin-top: 14px; stroke-width: 1.5; }

@@ -50,6 +50,9 @@ const ar = {
   logout: "تسجيل الخروج",
   switchTo: "Français",
   nav: { menu: "القائمة الرئيسية", dashboard: "لوحة التحكم", applications: "طلبات الترشح", jobs: "الوظائف المفتوحة", interviews: "المقابلات المجدولة", settings: "الإعدادات والصلاحيات" },
+  /* Short labels for the phone bottom bar (5 narrow columns): the full nav
+     labels above are shown in the desktop sidebar. */
+  navShort: { dashboard: "الرئيسية", applications: "الطلبات", interviews: "المقابلات", jobs: "الوظائف", settings: "الصلاحيات" },
   roles: { admin: "مدير النظام", recruiter: "مسيّر التوظيف", viewer: "مشاهدة فقط" },
   noAccessTitle: "لا تملك صلاحية الوصول",
   noAccessNote: "حسابك مسجّل لكن لم يتم تفعيل دور له بعد. تواصل مع مدير النظام.",
@@ -344,6 +347,7 @@ const fr: typeof ar = {
   logout: "Se déconnecter",
   switchTo: "العربية",
   nav: { menu: "Menu principal", dashboard: "Tableau de bord", applications: "Candidatures", jobs: "Offres ouvertes", interviews: "Entretiens planifiés", settings: "Paramètres et droits" },
+  navShort: { dashboard: "Accueil", applications: "Candidatures", interviews: "Entretiens", jobs: "Offres", settings: "Droits" },
   roles: { admin: "Administrateur", recruiter: "Recruteur", viewer: "Lecture seule" },
   noAccessTitle: "Accès non autorisé",
   noAccessNote: "Votre compte existe, mais aucun rôle ne lui a encore été attribué. Contactez l'administrateur.",
