@@ -61,8 +61,13 @@
   --hero-fade-bottom: rgba(0, 0, 0, 0.9);
 }
 
+/* Click26 brand font (C26), as used by the candidates design model. */
+@font-face { font-family: "C26"; font-weight: 400; src: url("/fonts/c26-400.woff") format("woff"); font-display: swap; }
+@font-face { font-family: "C26"; font-weight: 600; src: url("/fonts/c26-600.woff") format("woff"); font-display: swap; }
+@font-face { font-family: "C26"; font-weight: 700; src: url("/fonts/c26-700.woff") format("woff"); font-display: swap; }
+
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Arabic", "Noto Sans", sans-serif; -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: "C26", system-ui, -apple-system, "Segoe UI", "Noto Sans Arabic", "Noto Sans", sans-serif; -webkit-text-size-adjust: 100%; }
 a { color: inherit; text-decoration: none; }
 h1, h2, h3 { color: var(--ink); }
 .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }

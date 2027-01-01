@@ -55,7 +55,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
   const items: NavItem[] = raw.map((it) => ({ href: it.href, label: it.label, icon: <Ico name={it.icon} /> }));
 
   return (
-    <>
+    <div className="shell">
       <aside aria-label={d.nav.menu}>
         <div className="logo"><img src={logoSrc(locale, "dark")} alt="Click26" height={34} /></div>
         <SideNav items={items} />
@@ -64,6 +64,6 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
         </div>
       </aside>
       <main>{children}</main>
-    </>
+    </div>
   );
 }
