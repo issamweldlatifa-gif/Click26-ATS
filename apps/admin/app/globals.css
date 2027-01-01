@@ -71,7 +71,6 @@ body {
   font-size: 15px; line-height: 1.55;
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
-  padding-bottom: 84px; /* clear the mobile bottom bar */
 }
 a { color: inherit; text-decoration: none; }
 h1, h2, h3 { line-height: 1.3; color: var(--ink); }
@@ -92,8 +91,11 @@ img { max-width: 100%; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .no-print { }
 
-/* ---------- Shell: sidebar (desktop) / bottom bar (mobile) ---------- */
-.shell { display: grid; grid-template-columns: var(--sidebar-w, 220px) minmax(0, 1fr); min-height: 100vh; }
+/* ---------- Shell: sidebar (desktop) / bottom bar (mobile) ----------
+   Matches the design model: the <aside> is position:fixed (out of flow) in
+   both cases. On phones it is a fixed bottom bar; on desktop it is a fixed
+   navy sidebar. The body padding makes room, so there is no grid wrapper. */
+.shell { display: block; }
 
 /* The aside is the navigation. Mobile = fixed bottom bar; desktop = navy sidebar. */
 aside {
@@ -115,9 +117,13 @@ aside .logo { display: none; }
 .nav-item span { white-space: nowrap; }
 .side-foot { display: none; }
 
+/* Mobile: clear the fixed bottom bar with body padding. */
+body { padding-bottom: 84px; }
+
 main { padding: 16px; max-width: 1080px; margin: 0 auto; min-width: 0; }
 
 @media (min-width: 820px) {
+  /* Desktop: clear the fixed navy sidebar with body padding. */
   body { padding: 0 0 0 220px; }
   aside {
     top: 0; bottom: auto; right: auto; left: 0;
