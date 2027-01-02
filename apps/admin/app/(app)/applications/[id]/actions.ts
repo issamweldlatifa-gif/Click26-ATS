@@ -94,3 +94,28 @@ export async function scheduleInterview(formData: FormData) {
   revalidatePath("/");
   redirect(`/applications/${id}`);
 }
+
+/**
+ * Permanently delete a candidate (admins only — the RLS DELETE policy is is_admin()).
+ * Interviews, status history and notes cascade; the CV file is removed best-effort.
+ */
+export async function deleteApplication(formData: FormData) {
+  const { supabase, role } = await requireStaff();
+  if (role !== "admin") throw new Error("FORBIDDEN");
+  const id = String(formData.get("id") ?? "");
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) throw new Error("INVALID_ID");
+
+  const { data: app } = await supabase.from("applications").select("cv_path").eq("id", id).maybeSingle();
+  const { error } = await supabase.from("applications").delete().eq("id", id);
+  if (error) throw new Error(error.message);
+
+  const cvPath = (app as { cv_path?: string | null } | null)?.cv_path;
+  if (cvPath) {
+    const removed = await supabase.storage.from("cvs").remove([cvPath]);
+    if (removed.error) console.error("CV cleanup failed:", removed.error.message);
+  }
+
+  revalidatePath("/applications");
+  revalidatePath("/");
+  redirect("/applications");
+}

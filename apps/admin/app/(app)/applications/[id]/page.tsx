@@ -12,8 +12,9 @@ import { dictFor } from "../../../../lib/i18n";
 import { answerLabel, interviewStatusLabel, statusLabel } from "../../../../lib/labels";
 import { formatDateTime, initials } from "../../../../lib/ui";
 import { STAGE_OF, STAGE_TAG } from "../../../../lib/stages";
-import { scheduleInterview, updateEvaluation, updateStatus } from "./actions";
+import { deleteApplication, scheduleInterview, updateEvaluation, updateStatus } from "./actions";
 import { ContactActions } from "../../../../components/ContactActions";
+import { DeleteCandidate } from "./DeleteCandidate";
 import { telHref, whatsappHref } from "../../../../lib/contact";
 
 export const dynamic = "force-dynamic";
@@ -50,7 +51,7 @@ export default async function ApplicationPage({
   const d = dictFor(locale);
   const t = d.detail;
   const k = d.kit;
-  const { supabase, canEdit } = await requireStaff();
+  const { supabase, canEdit, role } = await requireStaff();
 
   const { data: app } = await supabase
     .from("applications")
@@ -333,6 +334,16 @@ export default async function ApplicationPage({
           </div>
         </div>
       )}
+      {role === "admin" && (
+        <section className="card danger-zone">
+          <h2>{t.deleteTitle}</h2>
+          <p className="m">{t.deleteText}</p>
+          <div className="row">
+            <DeleteCandidate action={deleteApplication} id={id} buttonLabel={t.deleteButton} confirmText={t.deleteConfirm} />
+          </div>
+        </section>
+      )}
+
     </>
   );
 }

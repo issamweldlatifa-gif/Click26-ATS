@@ -88,6 +88,8 @@ button:disabled{opacity:.5}
 .btn-soft{background:var(--soft)}
 .btn-block{width:100%}
 .logout-btn{background:var(--rs);color:var(--r)}
+.btn-danger{background:var(--rs);color:var(--r);border-color:transparent}
+.danger-zone{border:1.5px solid var(--rs)}
 button,.btn,.chip,.chips a,.tabs a,.nav-item,.back-btn,a.round{
   transition:transform var(--dur) var(--ease),filter var(--dur) var(--ease),background-color var(--dur) var(--ease),color var(--dur) var(--ease);
 }

@@ -175,6 +175,10 @@ const ar = {
     noScores: "لم يتم تقييم أي معيار بعد.",
     upcomingTitle: "المقابلة القادمة",
     noUpcomingCard: "لا توجد مقابلة قادمة.",
+    deleteTitle: "حذف المترشح",
+    deleteText: "سيتم حذف هذا المترشح نهائياً مع سجلّ حالته ومقابلاته وملف سيرته الذاتية. لا يمكن التراجع عن هذا الإجراء.",
+    deleteButton: "حذف نهائي",
+    deleteConfirm: "تأكيد الحذف النهائي لهذا المترشح؟",
   },
   interviews: {
     title: "المقابلات المجدولة",
@@ -479,6 +483,10 @@ const fr: typeof ar = {
     noScores: "Aucune note enregistrée pour l'instant.",
     upcomingTitle: "Prochain entretien",
     noUpcomingCard: "Aucun entretien prévu.",
+    deleteTitle: "Supprimer le candidat",
+    deleteText: "Ce candidat sera définitivement supprimé, avec son historique, ses entretiens et son CV. Cette action est irréversible.",
+    deleteButton: "Supprimer définitivement",
+    deleteConfirm: "Confirmer la suppression définitive de ce candidat ?",
   },
   interviews: {
     title: "Entretiens planifiés",
