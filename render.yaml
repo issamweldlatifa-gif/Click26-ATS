@@ -1,0 +1,39 @@
+# Render Blueprint: two web services from the same monorepo.
+# The Supabase URL and publishable key are public by design (they ship in the browser bundle).
+# Never put SUPABASE_SECRET_KEY here: no app needs it.
+services:
+  - type: web
+    name: click26-careers
+    runtime: node
+    rootDir: .
+    plan: starter
+    autoDeploy: false
+    buildCommand: npm ci && npm run build -w @click26/careers
+    startCommand: npm run start -w @click26/careers
+    healthCheckPath: /ar
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        value: https://odvqyajmtijxkfbgmhpa.supabase.co
+      - key: NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+        value: sb_publishable_8EXAlgVxzc7xHr4QOsIJjQ_YLEsFXwg
+
+  - type: web
+    name: click26-admin
+    runtime: node
+    rootDir: .
+    plan: starter
+    autoDeploy: false
+    buildCommand: npm ci && npm run build -w @click26/admin
+    startCommand: npm run start -w @click26/admin
+    healthCheckPath: /login
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: APP_PUBLIC_URL
+        value: https://click26-ats-1.onrender.com
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        value: https://odvqyajmtijxkfbgmhpa.supabase.co
+      - key: NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+        value: sb_publishable_8EXAlgVxzc7xHr4QOsIJjQ_YLEsFXwg
