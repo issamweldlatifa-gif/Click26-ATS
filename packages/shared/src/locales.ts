@@ -1,6 +1,6 @@
-export const LOCALES = ["ar", "fr"] as const;
+export const LOCALES = ["fr", "ar"] as const;
 export type Locale = (typeof LOCALES)[number];
-export const DEFAULT_LOCALE: Locale = "ar";
+export const DEFAULT_LOCALE: Locale = "fr";
 
 /** Arabic is right-to-left; French is left-to-right. */
 export const LOCALE_DIR: Record<Locale, "rtl" | "ltr"> = {
