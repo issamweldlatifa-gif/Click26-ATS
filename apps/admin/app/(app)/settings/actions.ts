@@ -33,11 +33,11 @@ export async function saveHero(formData: FormData) {
     if (!ext || file.size > MAX_BYTES) throw new Error("INVALID_IMAGE");
     // The browser-supplied type can be faked; check the file signature (magic bytes) as well.
     if (!(await hasImageSignature(file, file.type))) throw new Error("INVALID_IMAGE");
-    // Standardize the hero photo (1920x1080 JPEG): the original upload can be a
-    // multi-megapixel phone photo stored at full size, making the hero huge and slow.
+    // Shrink oversized uploads while keeping the photo's own proportions: a
+    // multi-megapixel phone photo stored at full size makes the hero huge and slow.
     const resized = await sharp(Buffer.from(await file.arrayBuffer()))
       .rotate()
-      .resize(1920, 1080, { fit: "cover", position: "center" })
+      .resize({ width: 1920, height: 1920, fit: "inside", withoutEnlargement: true })
       .jpeg({ quality: 82 })
       .toBuffer();
     const path = `hero/${Date.now()}.jpg`;

@@ -33,7 +33,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <section className="hero-screen">
-      <Image className="hero-bg-img" src={heroImage} alt="" fill priority sizes="100vw" />
+      <div className="hero-img-wrap"><Image className="hero-bg-img" src={heroImage} alt="" fill priority sizes="100vw" /></div>
       <header className="hero-top">
         <Link href={`/${typed}`} className="hero-logo" aria-label="Click26">
           <BrandLogo locale={typed} />
