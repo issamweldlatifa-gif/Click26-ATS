@@ -1,7 +1,7 @@
 /* =====================================================================
    Click26 careers. Two themes, switched by data-theme on <html>:
-   - day (default): white pages, the hero photo stays clear at the top.
-   - night: dark pages, the hero photo is darkened.
+   - night (default): dark pages, the hero photo is darkened.
+   - day: white pages, the hero photo stays clear at the top.
    All colours live in the token blocks below.
    ===================================================================== */
 :root,
@@ -89,9 +89,8 @@ h1, h2, h3 { color: var(--ink); }
 :root[data-theme="dark"] .brand-night { display: block; }
 
 /* ---------- Theme switch (sun / moon) ---------- */
-.theme-switch { position: relative; width: 62px; height: var(--ctrl-h); padding: 0; border: 0; border-radius: 999px; background: #fbbf24; cursor: pointer; flex-shrink: 0; }
+.theme-switch { position: relative; width: 62px; height: var(--ctrl-h); padding: 0; border: 0; border-radius: 999px; background: #fbbf24; cursor: pointer; flex-shrink: 0; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
 .theme-switch:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-.theme-switch { box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
 .theme-switch[aria-checked="true"] { background: #4a433e; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
 .theme-switch .ts-icon { position: absolute; top: 50%; width: 15px; height: 15px; transform: translateY(-50%); }
 .theme-switch .ts-moon { left: 9px; color: #8a7f78; }
@@ -250,7 +249,6 @@ h1, h2, h3 { color: var(--ink); }
 @media (max-width: 480px) {
   .lang-name { display: none; }
   .lang-code { display: inline; }
-  .lang-btn { padding: 0 12px; }
   .topbar-inner, .hero-top { gap: 8px; }
 }
 @media (max-width: 640px) {

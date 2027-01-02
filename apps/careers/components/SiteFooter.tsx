@@ -15,7 +15,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
       <div className="container footer-compact">
         <div className="footer-brand-row">
           <BrandLogo locale={locale} className="footer-logo" />
-          <span className="footer-copy">{t.footerCopy}</span>
+          <span className="footer-copy">{t.footerCopy} {new Date().getFullYear()}</span>
         </div>
         <nav className="footer-legal" aria-label={f.legal}>
           <Link href={`/${locale}/privacy`}>{f.privacy}</Link>
