@@ -65,3 +65,43 @@ export async function saveJob(formData: FormData) {
   revalidatePath("/jobs");
   redirect("/jobs");
 }
+
+/** Publish or unpublish an offer from the jobs list (draft = hidden from the careers site). */
+export async function setJobStatus(formData: FormData) {
+  const { supabase, canEdit } = await requireStaff();
+  if (!canEdit) throw new Error("FORBIDDEN");
+  const id = String(formData.get("id") ?? "");
+  const status = String(formData.get("status") ?? "") as JobStatus;
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) throw new Error("INVALID_ID");
+  if (!(JOB_STATUSES as readonly string[]).includes(status)) throw new Error("INVALID_STATUS");
+
+  const payload: { status: JobStatus; published_at?: string } = { status };
+  if (status === "published") {
+    const { data: existing } = await supabase.from("jobs").select("published_at").eq("id", id).maybeSingle();
+    payload.published_at = existing?.published_at ?? new Date().toISOString();
+  }
+  const { error } = await supabase.from("jobs").update(payload).eq("id", id);
+  if (error) throw new Error(error.message);
+  revalidatePath("/jobs");
+  revalidatePath("/");
+}
+
+/**
+ * Permanently delete an offer (admins only — the RLS DELETE policy is is_admin()).
+ * Refused while the offer has candidates: applications reference jobs with RESTRICT,
+ * and candidates must never be deleted as a side effect of deleting an offer.
+ */
+export async function deleteJob(formData: FormData) {
+  const { supabase, role } = await requireStaff();
+  if (role !== "admin") throw new Error("FORBIDDEN");
+  const id = String(formData.get("id") ?? "");
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) throw new Error("INVALID_ID");
+
+  const { count } = await supabase.from("applications").select("id", { count: "exact", head: true }).eq("job_id", id);
+  if ((count ?? 0) > 0) throw new Error("JOB_HAS_APPLICATIONS");
+
+  const { error } = await supabase.from("jobs").delete().eq("id", id);
+  if (error) throw new Error(error.message);
+  revalidatePath("/jobs");
+  revalidatePath("/");
+}

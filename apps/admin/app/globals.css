@@ -136,6 +136,8 @@ input[type=checkbox]{width:18px;height:18px;min-height:0;padding:0;accent-color:
 }
 .person:first-of-type{border-top:0}
 a.person{text-decoration:none;color:inherit}
+.person .grow{text-decoration:none;color:inherit}
+.person .row{margin-top:0}
 .person-static{cursor:default}
 .grow{flex:1;min-width:0}
 .av{
