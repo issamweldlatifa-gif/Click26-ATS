@@ -6,6 +6,7 @@ const nextConfig = {
   experimental: { serverActions: { bodySizeLimit: "6mb" } },
   transpilePackages: ["@click26/db", "@click26/shared", "@click26/ui"],
   poweredByHeader: false,
+  images: { remotePatterns: [{ protocol: "https", hostname: "*.supabase.co", pathname: "/storage/**" }] },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

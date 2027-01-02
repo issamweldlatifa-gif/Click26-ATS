@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import sharp from "sharp";
 import { requireStaff } from "../../../lib/session";
 
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -32,11 +33,19 @@ export async function saveHero(formData: FormData) {
     if (!ext || file.size > MAX_BYTES) throw new Error("INVALID_IMAGE");
     // The browser-supplied type can be faked; check the file signature (magic bytes) as well.
     if (!(await hasImageSignature(file, file.type))) throw new Error("INVALID_IMAGE");
-    const path = `hero/${Date.now()}.${ext}`;
-    const { error: upErr } = await supabase.storage.from("site-assets").upload(path, file, {
-      contentType: file.type,
-      upsert: false,
-    });
+    // Standardize the hero photo (1920x1080 JPEG): the original upload can be a
+    // multi-megapixel phone photo stored at full size, making the hero huge and slow.
+    const resized = await sharp(Buffer.from(await file.arrayBuffer()))
+      .rotate()
+      .resize(1920, 1080, { fit: "cover", position: "center" })
+      .jpeg({ quality: 82 })
+      .toBuffer();
+    const path = `hero/${Date.now()}.jpg`;
+    const { error: upErr } = await supabase.storage.from("site-assets").upload(
+      path,
+      new Blob([new Uint8Array(resized)], { type: "image/jpeg" }),
+      { contentType: "image/jpeg", upsert: false },
+    );
     if (upErr) throw new Error(upErr.message);
     value.image_url = supabase.storage.from("site-assets").getPublicUrl(path).data.publicUrl;
   }

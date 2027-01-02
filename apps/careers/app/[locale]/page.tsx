@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { createCachedPublicClient, getHeroSettings } from "@click26/db";
 import { getCopy, isLocale, type Locale } from "@click26/shared";
@@ -31,7 +32,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const heroImage = hero.image_url && /^https:\/\/[a-z0-9-]+\.supabase\.co\/storage\//i.test(hero.image_url) ? hero.image_url : "/hero.jpeg";
 
   return (
-    <section className="hero-screen" style={{ backgroundImage: `url("${heroImage}")` }}>
+    <section className="hero-screen">
+      <Image className="hero-bg-img" src={heroImage} alt="" fill priority sizes="100vw" />
       <header className="hero-top">
         <Link href={`/${typed}`} className="hero-logo" aria-label="Click26">
           <BrandLogo locale={typed} />

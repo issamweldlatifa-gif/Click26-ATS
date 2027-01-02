@@ -51,20 +51,11 @@ export function ApplyForm({
   const errText = (key: string) => (errors[key] ? copy.errors[errors[key] as keyof Copy["errors"]] : null);
   const errorCount = Object.keys(errors).length;
 
-  // A job replaces a built-in question by reusing its answer key in its own form_schema
-  // (e.g. the Gérant form asks experience / availableNow / hasLicense / summary itself).
-  const schemaIds = useMemo(() => new Set(questions.map((q) => q.id)), [questions]);
-  const showExperience = !schemaIds.has("experience");
-  const showAvailable = !schemaIds.has("availableNow");
-  const showLicense = !schemaIds.has("hasLicense");
-  const showSummary = !schemaIds.has("summary");
-  const showReadiness = showExperience || showAvailable || showLicense || showSummary;
-
-  // Section numbers depend on which sections are shown (readiness built-ins, job questions).
+  // The application form is the job's own questionnaire (form_schema) — the Gérant
+  // questionnaire is the single form used for every job; there are no built-in defaults.
   const hasQuestions = questions.length > 0;
-  const nReadiness = showReadiness ? 2 : 0;
-  const nQuestions = (showReadiness ? 2 : 1) + 1;
-  const nCv = nQuestions + (hasQuestions ? 1 : 0);
+  const nQuestions = 2;
+  const nCv = hasQuestions ? 3 : 2;
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -77,10 +68,6 @@ export function ApplyForm({
     if (!isValidPhone(get("phone"))) next.phone = "phone";
     if (!get("residence")) next.residence = "required";
     if (!isValidEmail(get("email"))) next.email = "email";
-    if (showExperience && !get("experience")) next.experience = "experience";
-    if (showAvailable && !get("availableNow")) next.availableNow = "required";
-    if (showLicense && !get("hasLicense")) next.hasLicense = "required";
-    if (showSummary && get("summary").length < 20) next.summary = "summary";
 
     const cv = fd.get("cv");
     if (!(cv instanceof File) || !isAcceptableCv(cv) || cv.size > CV_MAX_BYTES) next.cv = "cv";
@@ -116,13 +103,10 @@ export function ApplyForm({
         p_email: get("email"),
         p_phone: get("phone"),
         p_linkedin: null,
-        p_cover_letter: get("summary") || answers.summary || null,
+        p_cover_letter: answers.summary || null,
         p_cv_path: path,
         p_answers: {
           ...answers,
-          ...(showExperience ? { experience: get("experience") } : {}),
-          ...(showAvailable ? { availableNow: get("availableNow") } : {}),
-          ...(showLicense ? { hasLicense: get("hasLicense") } : {}),
           residence: get("residence"),
           locale,
         },
@@ -179,36 +163,6 @@ export function ApplyForm({
           </Field>
         </div>
       </Section>
-
-      {showReadiness && (
-        <Section n={nReadiness} title={copy.s2}>
-          {showExperience && (
-            <Field label={copy.experience} error={errText("experience")} required>
-              <select name="experience" defaultValue="">
-                <option value="" disabled>
-                  {copy.experiencePh}
-                </option>
-                {copy.expOptions.map((o) => (
-                  <option key={o.value} value={o.value}>
-                    {o.label}
-                  </option>
-                ))}
-              </select>
-            </Field>
-          )}
-          {showAvailable && (
-            <ChoiceGroup name="availableNow" label={copy.availableNow} options={copy.availableOptions} error={errText("availableNow")} required />
-          )}
-          {showLicense && (
-            <ChoiceGroup name="hasLicense" label={copy.hasLicense} options={copy.licenseOptions} error={errText("hasLicense")} required />
-          )}
-          {showSummary && (
-            <Field label={copy.summary} error={errText("summary")} required>
-              <textarea name="summary" rows={4} placeholder={copy.summaryPh} />
-            </Field>
-          )}
-        </Section>
-      )}
 
       {hasQuestions && (
         <Section n={nQuestions} title={copy.s2b}>
