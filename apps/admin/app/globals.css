@@ -55,6 +55,7 @@ h2{font-size:17px;line-height:24px;font-weight:600;letter-spacing:-.01em;margin-
 h2.sec{margin:24px 0 12px}
 [lang=ar] h1,[lang=ar] h2{letter-spacing:0}
 .m{color:var(--mute);font-size:13px;line-height:20px}
+.mt8{margin-top:8px}.mt16{margin-top:16px}.mb12{margin-bottom:12px}.mb16{margin-bottom:16px}.mtneg8{margin-top:-8px}.ms8{margin-inline-start:8px}.blk{display:block}.fw6{font-weight:600}
 .muted{color:var(--mute)}
 .err{color:var(--r);margin:8px 0}
 .ok{color:var(--g);margin:8px 0}

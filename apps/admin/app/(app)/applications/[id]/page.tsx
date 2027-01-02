@@ -179,14 +179,14 @@ export default async function ApplicationPage({
         <div className="two">
           <section className="card">
             <h2>{t.rateTitle} {app.score > 0 && <span className="tag">{app.score}/5</span>}</h2>
-            <p className="m" style={{ marginTop: -8, marginBottom: 12 }}>{t.scoreLabel}</p>
+            <p className="m mtneg8 mb12">{t.scoreLabel}</p>
             {(app.scores as Record<string, number> | null) &&
             (Object.keys(app.scores as Record<string, number>).length > 0 ? (
               t.criteria.map((label, i) => {
                 const key = CRITERIA[i];
                 const val = Number((app.scores as Record<string, number>)[key] ?? 0);
                 return (
-                  <div key={label} style={{ marginBottom: 16 }}>
+                  <div key={label} className="mb16">
                     <strong>{label}</strong>
                     {canEdit ? (
                       // Each criterion is its own form; hidden inputs carry the other
@@ -215,7 +215,7 @@ export default async function ApplicationPage({
                         {Array.from({ length: 5 }, (_, n) => (
                           <span key={n} className={n < val ? "on" : ""} aria-hidden="true">★</span>
                         ))}
-                        <span className="m" style={{ marginLeft: 8 }}>{val}/5</span>
+                        <span className="m ms8">{val}/5</span>
                       </div>
                     )}
                   </div>
@@ -225,10 +225,10 @@ export default async function ApplicationPage({
               <p className="m">{t.noScores}</p>
             ))}
             {canEdit && (
-              <label htmlFor="note" style={{ display: "block", marginTop: 16, fontWeight: 600 }}>{t.evalNote}</label>
+              <label htmlFor="note" className="blk mt16 fw6">{t.evalNote}</label>
             )}
             {canEdit ? (
-              <form action={updateEvaluation} className="stack" style={{ marginTop: 8 }}>
+              <form action={updateEvaluation} className="stack mt8">
                 <input type="hidden" name="id" value={id} />
                 {/* Hidden inputs carry the current ratings so submitting the note keeps them. */}
                 {CRITERIA.map((key) => (
@@ -246,7 +246,7 @@ export default async function ApplicationPage({
                 </div>
               </form>
             ) : (
-              <p className="m" style={{ marginTop: 8 }}>{(app.note as string | null) || "—"}</p>
+              <p className="m mt8">{(app.note as string | null) || "—"}</p>
             )}
           </section>
 

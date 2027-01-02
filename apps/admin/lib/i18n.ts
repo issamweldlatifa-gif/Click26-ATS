@@ -1,4 +1,4 @@
-/** Admin UI copy. Arabic (RTL) is the default; French (LTR) is available from the language switch. */
+/** Admin UI copy. French (LTR) is the default; Arabic (RTL) is available from the language switch. */
 export const ADMIN_LOCALES = ["ar", "fr"] as const;
 export type AdminLocale = (typeof ADMIN_LOCALES)[number];
 export const ADMIN_LOCALE_COOKIE = "click26_admin_lang";
@@ -15,7 +15,7 @@ export function parseLocale(v: string | undefined | null): AdminLocale {
 const ar = {
   kit: {
     toReadFirst: "{n} طلب ينتظر أول قراءة",
-    statTotal: "الكل",
+    statTotal: "المجموع",
     statNew: "جديدة",
     statInterview: "في مقابلة",
     statAccepted: "مقبولة",
@@ -25,7 +25,6 @@ const ar = {
     byJob: "الطلبات حسب الوظيفة",
     st: ["جديد", "قيد الدراسة", "مقابلة", "مقبول", "مرفوض"],
     expInsuff: "خبرة غير كافية",
-    years: "{n} سنة",
     viewList: "عرض القائمة",
     viewBoard: "عرض المسار",
     all: "الكل",
@@ -77,8 +76,8 @@ const ar = {
   pageOf: "صفحة {page} من {pages}",
   dash: {
     title: "لوحة التحكم",
-    greet: "مرحباً {name}، هذه نظرة عامة على التوظيف في المنستير وتونس",
-    total: "الترشحات",
+    greet: "مرحباً {name}، هذه نظرة عامة على التوظيف في المنستير وتونس.",
+    total: "طلبات الترشح",
     hello: "مرحباً، {name}",
     helloAnon: "مرحباً بك",
     city: "المنستير",
@@ -103,9 +102,9 @@ const ar = {
     newToday: "جديدة اليوم",
     view: "عرض",
     pipeTitle: "مسار الترشيحات",
-    pipeNew: "جديدة",
+    pipeNew: "جديد",
     pipeScreen: "قيد الفرز",
-    pipeInterview: "مرشح للمقابلة",
+    pipeInterview: "مقبول للمقابلة",
     pipeHired: "مقبول",
   },
   apps: {
@@ -128,7 +127,7 @@ const ar = {
     viewFile: "عرض الملف",
     cv: "CV",
     schedule: "تحديد موعد",
-    showing: "عرض {from}–{to} من أصل {total} مترشح",
+    showing: "عرض {from}–{to} من أصل {total}",
     noMatch: "لا توجد طلبات مطابقة.",
     outOf: "{n} من 5",
     loadError: "تعذّر تحميل الطلبات: {msg}",
@@ -222,7 +221,7 @@ const ar = {
     fDesc: "الوصف *",
     fReq: "المتطلبات *",
     formSection: "أسئلة الاستمارة الخاصة بالوظيفة",
-    formNote: "تظهر هذه الأسئلة للمترشح بعد الأسئلة الأساسية.",
+    formNote: "تظهر هذه الأسئلة في استمارة الترشح لهذه الوظيفة.",
     qPlaceholder: "نص السؤال",
     optionsHint: "الخيارات مفصولة بفاصلة",
     required: "إجباري",
@@ -264,9 +263,9 @@ const ar = {
   forgot: {
     title: "نسيت كلمة المرور",
     note: "أدخل بريدك المهني وسنرسل لك رابطاً لاختيار كلمة مرور جديدة.",
-    send: "إرسال رابط التعيين",
+    send: "إرسال رابط إعادة تعيين كلمة المرور",
     errEmail: "أدخل البريد الإلكتروني",
-    sent: "إذا كان البريد مسجّلاً، ستصلك رسالة فيها رابط تعيين كلمة المرور.",
+    sent: "إذا كان البريد مسجّلاً، ستصلك رسالة فيها رابط إعادة تعيين كلمة المرور.",
     backLogin: "العودة لتسجيل الدخول",
     linkError: "الرابط غير صالح أو منتهٍ. اطلب رابطاً جديداً.",
   },
@@ -277,7 +276,7 @@ const ar = {
     newPass: "كلمة المرور الجديدة",
     confirm: "تأكيد كلمة المرور",
     save: "حفظ كلمة المرور",
-    errShort: "كلمة المرور يجب أن تكون 10 أحرف على الأقل",
+    errShort: "يجب أن تكون كلمة المرور 10 أحرف على الأقل",
     errMismatch: "كلمتا المرور غير متطابقتين",
     errExpired: "الرابط منتهي أو غير صالح، اطلب رابطاً جديداً",
     errUpdate: "تعذّر تحديث كلمة المرور، حاول مرة أخرى",
@@ -285,7 +284,7 @@ const ar = {
   actions: {
     exportCsv: "تصدير Excel (CSV)",
     print: "طباعة / حفظ PDF",
-    loading: "جاري التحميل…",
+    loading: "جارٍ التحميل…",
     call: "اتصال",
     whatsapp: "واتساب",
     email: "إرسال بريد",
@@ -340,7 +339,6 @@ const fr: typeof ar = {
     byJob: "Candidatures par offre",
     st: ["Nouveau", "En étude", "Entretien", "Accepté", "Refusé"],
     expInsuff: "Expérience insuffisante",
-    years: "{n} an(s)",
     viewList: "Vue liste",
     viewBoard: "Vue pipeline",
     all: "Toutes",
@@ -390,7 +388,7 @@ const fr: typeof ar = {
   pageOf: "Page {page} sur {pages}",
   dash: {
     title: "Tableau de bord",
-    greet: "Bonjour {name}, voici un aperçu du recrutement à Monastir et en Tunisie",
+    greet: "Bonjour {name}, voici un aperçu du recrutement à Monastir et en Tunisie.",
     total: "Candidatures",
     hello: "Bonjour, {name}",
     helloAnon: "Bonjour",
@@ -401,7 +399,7 @@ const fr: typeof ar = {
     shortlisted: "Candidats en entretien",
     scheduled: "{n} planifiés",
     hired: "Recrutés",
-    hiredSub: "Toutes offres",
+    hiredSub: "Toutes les offres",
     upcoming: "Entretiens à venir",
     allInterviews: "Tous les entretiens",
     noUpcoming: "Aucun entretien planifié.",
@@ -418,8 +416,8 @@ const fr: typeof ar = {
     pipeTitle: "Parcours des candidatures",
     pipeNew: "Nouvelles",
     pipeScreen: "En cours de tri",
-    pipeInterview: "Retenus pour entretien",
-    pipeHired: "Recrutés",
+    pipeInterview: "Présélectionnées",
+    pipeHired: "Recrutées",
   },
   apps: {
     title: "Gestion des candidatures",
@@ -441,7 +439,7 @@ const fr: typeof ar = {
     viewFile: "Voir le dossier",
     cv: "CV",
     schedule: "Planifier",
-    showing: "Affichage {from}–{to} sur {total} candidats",
+    showing: "Affichage {from}–{to} sur {total} candidat(s)",
     noMatch: "Aucune candidature ne correspond.",
     outOf: "{n} sur 5",
     loadError: "Impossible de charger les candidatures : {msg}",
@@ -535,7 +533,7 @@ const fr: typeof ar = {
     fDesc: "Description *",
     fReq: "Exigences *",
     formSection: "Questions spécifiques à l'offre",
-    formNote: "Ces questions s'affichent après les questions de base.",
+    formNote: "Ces questions apparaissent dans le formulaire de candidature de cette offre.",
     qPlaceholder: "Texte de la question",
     optionsHint: "Options séparées par une virgule",
     required: "Obligatoire",
@@ -630,7 +628,7 @@ const fr: typeof ar = {
     rejected: "Refusé",
     withdrawn: "Désisté",
   },
-  jobStatuses: { draft: "Brouillon", published: "Publiée", closed: "Fermée" },
+  jobStatuses: { draft: "Non publiée", published: "Publiée", closed: "Fermée" },
   interviewStatuses: { scheduled: "Planifié", done: "Réalisé", cancelled: "Annulé" },
   answers: {
     experience: "Expérience",
